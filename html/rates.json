@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-11-30 17:17",
+  "updated_at": "2026-12-01 06:29",
   "note": "한국상품권협회가 공시 가격을 모아 검증한 참고 정보이며, 실제 거래 가격은 수량·권종·상품권 상태에 따라 다를 수 있습니다. 거래 전에 조건을 꼭 확인하시기 바랍니다.",
   "face": 100000,
   "collect_health": {
@@ -27,7 +27,7 @@
         "rate": 3.78,
         "shop": "고고상품권"
       },
-      "dir": "up"
+      "dir": "flat"
     },
     {
       "brand": "롯데",
@@ -41,21 +41,21 @@
         "rate": 3.57,
         "shop": "고고상품권"
       },
-      "dir": "up"
+      "dir": "flat"
     },
     {
       "brand": "현대",
       "bestBuy": {
-        "price": 96500,
-        "rate": 3.5,
-        "shop": "월드티켓상품권"
+        "price": 96550,
+        "rate": 3.45,
+        "shop": "미래상품권"
       },
       "bestSell": {
         "price": 96520,
         "rate": 3.48,
         "shop": "고고상품권"
       },
-      "dir": "flat"
+      "dir": "up"
     },
     {
       "brand": "갤러리아",
@@ -101,17 +101,17 @@
         },
         {
           "brand": "신세계",
-          "buy": 96250,
-          "buyRate": 3.75,
-          "sell": 96150,
-          "sellRate": 3.85
+          "buy": 96400,
+          "buyRate": 3.6,
+          "sell": 96200,
+          "sellRate": 3.8
         },
         {
           "brand": "현대",
-          "buy": 96500,
-          "buyRate": 3.5,
-          "sell": 96350,
-          "sellRate": 3.65
+          "buy": 96600,
+          "buyRate": 3.4,
+          "sell": 96450,
+          "sellRate": 3.55
         },
         {
           "brand": "갤러리아",
@@ -138,8 +138,8 @@
           "brand": "롯데",
           "buy": 96500,
           "buyRate": 3.5,
-          "sell": 96400,
-          "sellRate": 3.6
+          "sell": 96420,
+          "sellRate": 3.58
         },
         {
           "brand": "신세계",
@@ -201,8 +201,8 @@
           "brand": "롯데",
           "buy": 96500,
           "buyRate": 3.5,
-          "sell": 96420,
-          "sellRate": 3.58
+          "sell": 96400,
+          "sellRate": 3.6
         },
         {
           "brand": "신세계",
@@ -215,8 +215,8 @@
           "brand": "현대",
           "buy": 96550,
           "buyRate": 3.45,
-          "sell": 96450,
-          "sellRate": 3.55
+          "sell": 96500,
+          "sellRate": 3.5
         },
         {
           "brand": "갤러리아",
