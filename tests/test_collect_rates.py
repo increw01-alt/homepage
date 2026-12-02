@@ -277,6 +277,70 @@ class TestDailyHistory(unittest.TestCase):
             cr.update_daily_history(self._result(f"{d} 09:00", buy=96500 - i * 100))
         self.assertNotIn("hist_gapnote", cr.build_history_chart())
 
+    def test_30일_통계_카드와_요약_문장(self):
+        # 96500, 96400, 96300 → 최저 96300 / 최고 96500 / 중앙값 96400
+        for i, d in enumerate(["2026-10-17", "2026-10-18", "2026-10-19"]):
+            cr.update_daily_history(self._result(f"{d} 09:00", buy=96500 - i * 100))
+        html = cr.build_history_chart()
+        self.assertIn("hist_stats", html)
+        self.assertIn("<i>최저</i>96,300원", html)
+        self.assertIn("<i>최고</i>96,500원", html)
+        self.assertIn("<i>중앙값</i>96,400원", html)
+        # 날짜가 박힌 인용 가능 문장 + 집계 주체(협회) 명시
+        self.assertIn("10/17~10/19 집계 3일 기준", html)
+        self.assertIn("한국상품권협회가 매시간 수집한", html)
+
+    def test_중앙값은_짝수_개수에서_가운데_두_값의_평균(self):
+        for i, d in enumerate(["2026-10-16", "2026-10-17", "2026-10-18", "2026-10-19"]):
+            cr.update_daily_history(self._result(f"{d} 09:00", buy=96000 + i * 100))
+        # 96000,96100,96200,96300 → 중앙값 96150
+        self.assertIn("<i>중앙값</i>96,150원", cr.build_history_chart())
+
+
+class TestRatesCsv(unittest.TestCase):
+    """일별 이력 CSV 내보내기 (화면 링크·Dataset distribution 대상)."""
+
+    def setUp(self):
+        import tempfile, json
+        self.tmp = tempfile.mkdtemp()
+        self._daily, self._csv = cr.DAILY_HISTORY_PATH, cr.CSV_PATH
+        cr.DAILY_HISTORY_PATH = os.path.join(self.tmp, "daily.json")
+        cr.CSV_PATH = os.path.join(self.tmp, "rates.csv")
+        self.json = json
+
+    def tearDown(self):
+        cr.DAILY_HISTORY_PATH, cr.CSV_PATH = self._daily, self._csv
+
+    def _write_days(self, days):
+        with open(cr.DAILY_HISTORY_PATH, "w", encoding="utf-8") as f:
+            self.json.dump({"days": days}, f, ensure_ascii=False)
+
+    def test_헤더와_값과_빈칸(self):
+        self._write_days([
+            {"d": "2026-10-17", "신세계": {"buy": 96500, "sell": 96400}},
+            {"d": "2026-10-18", "롯데": {"buy": 96000}},
+        ])
+        self.assertTrue(cr.write_rates_csv())
+        with open(cr.CSV_PATH, encoding="utf-8-sig") as f:
+            lines = f.read().splitlines()
+        self.assertEqual(lines[0].split(",")[:3], ["날짜", "신세계 살때", "신세계 팔때"])
+        self.assertEqual(len(lines[0].split(",")), 1 + 2 * len(cr.BRANDS))
+        self.assertEqual(lines[1].split(",")[:3], ["2026-10-17", "96500", "96400"])
+        row2 = lines[2].split(",")
+        self.assertEqual(row2[0], "2026-10-18")
+        self.assertEqual(row2[1:3], ["", ""])          # 신세계 없음 → 빈칸 (추정값 금지)
+        self.assertEqual(row2[3], "96000")              # 롯데 살때
+        # 엑셀 호환 BOM
+        with open(cr.CSV_PATH, "rb") as f:
+            self.assertEqual(f.read(3), b"\xef\xbb\xbf")
+
+    def test_이력을_못_읽으면_기존_CSV를_보존(self):
+        with open(cr.CSV_PATH, "w", encoding="utf-8") as f:
+            f.write("기존 내용")
+        self.assertFalse(cr.write_rates_csv())          # daily.json 없음
+        with open(cr.CSV_PATH, encoding="utf-8") as f:
+            self.assertEqual(f.read(), "기존 내용")
+
 
 if __name__ == "__main__":
     unittest.main()

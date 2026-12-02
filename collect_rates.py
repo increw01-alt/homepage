@@ -141,6 +141,10 @@ DAILY_CHART_DAYS = 30                       # 추이 차트에 보여줄 기간
 DAILY_CHART_BRANDS = ["신세계", "롯데", "현대"]  # 선 3개까지가 읽기 한계
 DAILY_CHART_COLORS = {"신세계": "#1f4fa3", "롯데": "#c0392b", "현대": "#2e8b57"}
 
+# 일별 이력 CSV — 화면의 'CSV 내려받기' 링크와 Dataset JSON-LD distribution 이 가리킨다.
+CSV_PATH = os.path.join(BASE_DIR, "html", "rates_daily_history.csv")
+CSV_URL = "https://koreagiftcard.co.kr/rates_daily_history.csv"
+
 
 def append_history(result):
     """브랜드별 최저 살때를 시각별로 기록한다(히어로 트렌드 차트용, 14일 보관).
@@ -399,6 +403,31 @@ def build_history_chart():
                     f'집계가 일시 중단됐던 기간입니다. 빈 구간은 추정값으로 채우지 않고 '
                     f'그대로 비워 둡니다.</p>')
 
+    # 30일 요약 통계 — 차트와 같은 일별 이력에서 최저·최고·중앙값을 계산한다.
+    # 날짜가 박힌 문장도 함께 넣는다 (검색·AI 가 인용하는 것은 그래프가 아니라 문장이다).
+    stat_cards, stat_frags = [], []
+    for b in DAILY_CHART_BRANDS:
+        vs = [e[b]["buy"] for e in usable if b in e and e[b].get("buy")]
+        if len(vs) < 3:
+            continue
+        sv = sorted(vs)
+        n2 = len(sv)
+        med = sv[n2 // 2] if n2 % 2 else round((sv[n2 // 2 - 1] + sv[n2 // 2]) / 2)
+        stat_cards.append(
+            f'<div class="hist_stat"><b style="color:{DAILY_CHART_COLORS[b]}">{esc(b)}</b>'
+            f'<span><i>최저</i>{won(sv[0])}</span>'
+            f'<span><i>최고</i>{won(sv[-1])}</span>'
+            f'<span><i>중앙값</i>{won(med)}</span></div>')
+        stat_frags.append(f'{esc(b)} {won(sv[0])}~{won(sv[-1])}(중앙값 {won(med)})')
+    stats_html = ""
+    if stat_cards:
+        stats_html = (
+            f'<div class="hist_stats">{"".join(stat_cards)}</div>'
+            f'<p class="hist_stats_txt">{dlabel(usable[0]["d"])}~{dlabel(usable[-1]["d"])} '
+            f'집계 {len(usable)}일 기준, 백화점 상품권 10만원권 최저 살때는 '
+            f'{", ".join(stat_frags)} 범위에서 움직였습니다. '
+            f'한국상품권협회가 매시간 수집한 공시 가격의 하루 마지막 값으로 계산합니다.</p>')
+
     period = f'{dlabel(usable[0]["d"])}~{dlabel(usable[-1]["d"])} · {len(usable)}일 · 기간 대비 변동'
     data = {"x": [round(px(ord_(e["d"])), 1) for e in usable],
             "d": [dlabel(e["d"]) for e in usable],
@@ -411,8 +440,37 @@ def build_history_chart():
         f'data-chart="{esc(json.dumps(data, ensure_ascii=False, separators=(",", ":")))}">'
         f'<defs>{"".join(defs)}</defs>{"".join(grid)}{"".join(gap_marks)}{"".join(areas)}{"".join(lines)}'
         f'{"".join(dots)}{"".join(axis)}</svg>'
-        f'<div class="hist_tip" hidden></div></div>{gap_note}')
+        f'<div class="hist_tip" hidden></div></div>{gap_note}{stats_html}')
 
+
+
+def write_rates_csv():
+    """일별 시세 이력 전체를 CSV 로 내보낸다 (수집 시작일부터, 브랜드별 살때·팔때).
+
+    - 화면의 'CSV 내려받기' 링크와 Dataset JSON-LD 의 distribution 이 이 파일을 가리킨다.
+    - 엑셀이 한글 헤더를 깨뜨리지 않도록 UTF-8 BOM 으로 저장한다.
+    - 이력을 못 읽으면 기존 CSV 를 덮어쓰지 않는다 (조용한 소실 방지).
+    """
+    try:
+        with open(DAILY_HISTORY_PATH, encoding="utf-8") as f:
+            days = json.load(f).get("days", [])
+    except Exception as e:
+        print(f"::warning::CSV 생성 생략 — 일별 이력 읽기 실패: {e}")
+        return False
+    if not days:
+        return False
+    lines = ["날짜," + ",".join(f"{b} 살때,{b} 팔때" for b in BRANDS)]
+    for e in days:
+        row = [e.get("d", "")]
+        for b in BRANDS:
+            v = e.get(b) or {}
+            row.append("" if v.get("buy") is None else str(v["buy"]))
+            row.append("" if v.get("sell") is None else str(v["sell"]))
+        lines.append(",".join(row))
+    with open(CSV_PATH, "w", encoding="utf-8-sig", newline="\n") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"[완료] 일별 시세 CSV {len(days)}일 → {os.path.basename(CSV_PATH)}")
+    return True
 
 
 def build_trend(max_points=24):
@@ -668,6 +726,13 @@ def build_prerender(data):
              "description": "백화점 상품권 10만원권 기준"}
             for name in ("살때 가격", "팔때 가격")
         ],
+        # 화면의 'CSV 내려받기' 링크와 같은 파일 — 규칙 9(JSON-LD = 화면) 준수.
+        "distribution": [{
+            "@type": "DataDownload",
+            "encodingFormat": "text/csv",
+            "contentUrl": CSV_URL,
+            "name": "백화점 상품권 일별 시세 이력 (CSV)",
+        }],
     }
     modified = iso_modified_date(data.get("updated_at"))
     if modified:
@@ -728,6 +793,7 @@ def main():
         with open(OUT_PATH, encoding="utf-8") as f:
             apply_prerender(json.load(f))
         update_sitemap_lastmod()
+        write_rates_csv()
         return
 
     shops, health = collect()
@@ -767,6 +833,7 @@ def main():
     # 방향(dir)을 저장 뒤에 넣으면 rates.json 에 빠져 JS 렌더러만 화살표를 못 그린다.
     append_history(result)      # 히어로 트렌드 차트용 이력 (시간별, 14일)
     update_daily_history(result)  # 30일 추이 차트용 이력 (일별, 무기한)
+    write_rates_csv()           # 일별 이력 → 내려받기용 CSV
     annotate_direction(result)  # 직전 대비 방향 — 프리렌더와 JS 가 같은 값을 쓰도록 데이터에 담는다
 
     # newline="\n" — 윈도우 로컬과 리눅스 Actions 가 교차 실행돼도 개행 diff 가 없게

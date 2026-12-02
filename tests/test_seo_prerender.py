@@ -54,6 +54,19 @@ class TestSeoPrerender(unittest.TestCase):
         self.assertEqual([v['name'] for v in data['variableMeasured']], ['살때 가격', '팔때 가격'])
         self.assertTrue(all('10만원권' in v['description'] for v in data['variableMeasured']))
 
+    def test_dataset_distribution_csv_matches_visible_link(self):
+        # 규칙 9: Dataset 의 distribution(CSV)은 화면의 내려받기 링크와 같은 파일이어야 한다.
+        for data in (self.rates, {}):
+            dist = ld(cr.build_prerender(data)['ratesJsonld'])['distribution']
+            self.assertEqual(len(dist), 1)
+            self.assertEqual(dist[0]['@type'], 'DataDownload')
+            self.assertEqual(dist[0]['encodingFormat'], 'text/csv')
+            self.assertEqual(dist[0]['contentUrl'],
+                             'https://koreagiftcard.co.kr/rates_daily_history.csv')
+        page = (ROOT / 'html/상품권시세.html').read_text(encoding='utf-8')
+        self.assertIn('href="/rates_daily_history.csv" download', page)
+        self.assertTrue((ROOT / 'html/rates_daily_history.csv').exists())
+
     def test_dataset_license_matches_visible_notice(self):
         # Search Console 'license 누락' 경고(2026-11-21) 대응: Dataset 에 license 가 있고,
         # 규칙 9에 따라 같은 라이선스가 화면 안내 문구에도 표기되어야 한다.
