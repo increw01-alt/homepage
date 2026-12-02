@@ -150,6 +150,18 @@ class TestVisibleSeo(unittest.TestCase):
         self.assertLess(source.index('<p class="kgc-market-intro">'), source.index('<div class="kgc-vouchers"'))
         self.assertNotIn('document.getElementById("ratesNote").innerHTML', source)
 
+    def test_stale_collection_notice_script_present(self):
+        # 수집 파이프라인이 멈추면 프리렌더도 멈추므로, 지연 안내는 브라우저 쪽
+        # 스니펫이 담당한다. 두 페이지 모두에 있어야 한다.
+        for page, json_name, el_id in [('상품권딜', 'deals.json', 'updatedAt'),
+                                       ('상품권시세', 'rates.json', 'ratesUpdatedAt')]:
+            source = (ROOT / 'html' / (page + '.html')).read_text(encoding='utf-8')
+            self.assertIn('수집 점검 중 (마지막 집계 후', source)
+            snippet = source[source.index('수집 지연 감지'):]
+            self.assertIn(f"fetch('{json_name}'", snippet)
+            self.assertIn(f"getElementById('{el_id}')", snippet)
+            self.assertIn('hours < 24', snippet)
+
 
 if __name__ == '__main__':
     unittest.main()

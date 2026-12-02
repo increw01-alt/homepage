@@ -1888,6 +1888,27 @@
                 .catch(function () { /* 프리렌더 유지 */ });
         })();
     </script>
+    <script>
+        // 수집 지연 감지 — 마지막 집계(updated_at, KST)가 24시간보다 오래되면 기준 시각 옆에
+        // 안내를 붙인다. 수집 파이프라인이 멈추면 서버 렌더(프리렌더)도 함께 멈추므로,
+        // 방문자 브라우저에서 계산해야 멈춘 상태를 표시할 수 있다.
+        (function () {
+            fetch('rates.json', { cache: 'no-store' })
+                .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+                .then(function (d) {
+                    var m = String(d.updated_at || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+                    if (!m) return;
+                    var hours = (Date.now() - Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 9, +m[5])) / 36e5;
+                    var el = document.getElementById('ratesUpdatedAt');
+                    if (hours < 24 || !el) return;
+                    var note = document.createElement('span');
+                    note.style.cssText = 'color:#c0392b;font-weight:600;';
+                    note.textContent = ' · 수집 점검 중 (마지막 집계 후 ' + Math.floor(hours) + '시간 경과)';
+                    el.appendChild(note);
+                })
+                .catch(function () { /* 파일 더블클릭 등 fetch 불가 환경은 무시 */ });
+        })();
+    </script>
     <!-- 모바일 하단 고정 상담 바 -->
     <div class="kgc-sticky-cta" role="region" aria-label="빠른 상담">
         <a class="kgc-cta-chat" href="https://koreagiftcard.channel.io/home?page=시세-고정바" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채널톡 상담</a>
