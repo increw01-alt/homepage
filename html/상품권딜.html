@@ -782,6 +782,20 @@
             .seo_labels { grid-template-columns: 1fr; gap: 8px; }
         }
     </style>
+    <script src="/js/chat-track.js" defer></script>
+    <style>
+        /* 모바일 하단 고정 상담 바 */
+        .kgc-sticky-cta { display: none; }
+        @media (max-width: 768px) {
+            body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+            .kgc-sticky-cta { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid #e3e8ef; box-shadow: 0 -6px 18px rgba(29,32,69,.08); }
+            body:has(.mob_menu_wrap.on) .kgc-sticky-cta { display: none; }
+            .kgc-sticky-cta a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-radius: 10px; font-size: 1.55rem; font-weight: 700; text-decoration: none; }
+            .kgc-sticky-cta .kgc-cta-chat { background: #1D2045; color: #fff; }
+            .kgc-sticky-cta .kgc-cta-tel { background: #fff; color: #1D2045; border: 1px solid #d9e0ea; }
+            .kgc-sticky-cta svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+        }
+    </style>
 </head>
 
 <body>
@@ -789,10 +803,8 @@
     <header>
         <div id="gnb">
             <div class="pc_navi_wrap row_c padding_LR">
-                <div class="logo" onclick="location.href='/'" style="cursor: pointer;">
-                    <img class="pc_logo" src="img/logo/logo.png" alt="한국상품권협회 로고">
-                    <img class="pc_logo_white" src="img/logo/logo_white.png" alt="한국상품권협회 로고">
-                </div><!-- logo -->
+                <div class="logo"><a href="/" aria-label="한국상품권협회 홈"><img class="pc_logo" src="img/logo/logo.png" alt="한국상품권협회 로고">
+                    <img class="pc_logo_white" src="img/logo/logo_white.png" alt="한국상품권협회 로고"></a></div><!-- logo -->
 
                 <ul class="menu">
                     <li class="main-menu has-submenu">
@@ -859,7 +871,7 @@
                     </li>
                 </ul><!-- nav menu -->
 
-                <a href="https://koreagiftcard.channel.io/home?page=상품권핫딜" target="_blank"
+                <a href="https://koreagiftcard.channel.io/home?page=핫딜-헤더" target="_blank"
                     class="navi_btn">
                     <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                     <p>채널톡 상담</p>
@@ -878,7 +890,7 @@
                 </div><!-- logo -->
 
                 <div class="mob_nav_btn">
-                    <a href="https://koreagiftcard.channel.io/home?page=상품권핫딜" target="_blank"
+                    <a href="https://koreagiftcard.channel.io/home?page=핫딜-헤더" target="_blank"
                         class="navi_btn">
                         <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                     </a><!-- nav btn -->
@@ -964,7 +976,7 @@
                             <h2>시세 트렌드</h2>
                             <span class="hc_sub">최근 7일 추이</span>
                         </div>
-                        <div class="trend_body" id="trendChart"><!--PR:trendChart--><div class="trend_legend"><span class="lg b">최고 할인율</span><span class="lg a">평균 할인율</span></div><svg class="trend_svg" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="최근 7일 상품권 할인율 추이 (최고·평균)"><defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#097cff" stop-opacity="0.16"/><stop offset="1" stop-color="#097cff" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="17.9" x2="270" y2="17.9" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="20.9" font-size="8.5" fill="#a6adba" text-anchor="end">8.0%</text><line x1="30" y1="51.0" x2="270" y2="51.0" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="54.0" font-size="8.5" fill="#a6adba" text-anchor="end">5.7%</text><line x1="30" y1="84.1" x2="270" y2="84.1" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="87.1" font-size="8.5" fill="#a6adba" text-anchor="end">3.3%</text><path class="t_area" d="M30.0,17.9 C32.2,17.9 38.8,17.9 43.3,17.9 C47.8,17.9 52.2,17.9 56.7,17.9 C61.2,17.9 65.6,17.9 70.0,17.9 C74.4,17.9 78.8,17.9 83.3,17.9 C87.8,17.9 92.2,14.4 96.7,17.9 C101.2,21.4 105.6,35.6 110.0,39.1 C114.4,42.6 118.8,39.1 123.3,39.1 C127.8,39.1 132.2,39.1 136.7,39.1 C141.1,39.1 145.6,39.1 150.0,39.1 C154.4,39.1 158.9,39.1 163.3,39.1 C167.8,39.1 172.2,39.1 176.7,39.1 C181.1,39.1 185.6,39.1 190.0,39.1 C194.4,39.1 198.9,39.1 203.3,39.1 C207.8,39.1 212.2,39.1 216.7,39.1 C221.1,39.1 225.6,39.1 230.0,39.1 C234.4,39.1 238.9,39.1 243.3,39.1 C247.8,39.1 252.2,39.1 256.7,39.1 C261.1,39.1 267.8,39.1 270.0,39.1 L270.0,94 L30.0,94 Z" fill="url(#trendFill)"/><path class="t_avg" d="M30.0,81.0 C32.2,81.0 38.8,81.0 43.3,81.0 C47.8,81.0 52.2,81.0 56.7,81.0 C61.2,81.0 65.6,81.0 70.0,81.0 C74.4,81.0 78.8,81.0 83.3,81.0 C87.8,81.0 92.2,80.5 96.7,81.0 C101.2,81.5 105.6,83.6 110.0,84.1 C114.4,84.6 118.8,84.1 123.3,84.1 C127.8,84.1 132.2,84.1 136.7,84.1 C141.1,84.1 145.6,84.1 150.0,84.1 C154.4,84.1 158.9,84.1 163.3,84.1 C167.8,84.1 172.2,84.1 176.7,84.1 C181.1,84.1 185.6,84.1 190.0,84.1 C194.4,84.1 198.9,84.1 203.3,84.1 C207.8,84.1 212.2,84.1 216.7,84.1 C221.1,84.1 225.6,84.1 230.0,84.1 C234.4,84.1 238.9,87.7 243.3,84.1 C247.8,80.5 252.2,66.0 256.7,62.4 C261.1,58.8 267.8,62.4 270.0,62.4" fill="none" stroke="#9dc4f2" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><circle class="t_avg_dot" cx="270.0" cy="62.4" r="2.4" fill="#9dc4f2"/><path class="t_line" d="M30.0,17.9 C32.2,17.9 38.8,17.9 43.3,17.9 C47.8,17.9 52.2,17.9 56.7,17.9 C61.2,17.9 65.6,17.9 70.0,17.9 C74.4,17.9 78.8,17.9 83.3,17.9 C87.8,17.9 92.2,14.4 96.7,17.9 C101.2,21.4 105.6,35.6 110.0,39.1 C114.4,42.6 118.8,39.1 123.3,39.1 C127.8,39.1 132.2,39.1 136.7,39.1 C141.1,39.1 145.6,39.1 150.0,39.1 C154.4,39.1 158.9,39.1 163.3,39.1 C167.8,39.1 172.2,39.1 176.7,39.1 C181.1,39.1 185.6,39.1 190.0,39.1 C194.4,39.1 198.9,39.1 203.3,39.1 C207.8,39.1 212.2,39.1 216.7,39.1 C221.1,39.1 225.6,39.1 230.0,39.1 C234.4,39.1 238.9,39.1 243.3,39.1 C247.8,39.1 252.2,39.1 256.7,39.1 C261.1,39.1 267.8,39.1 270.0,39.1" pathLength="100" fill="none" stroke="#097cff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle class="t_halo" cx="270.0" cy="39.1" r="7" fill="#097cff" opacity="0"/><circle class="t_dot" cx="270.0" cy="39.1" r="3.4" fill="#097cff"/></svg><div class="trend_axis"><span>11.25</span><span>오늘 19:55</span></div><div class="trend_delta">전일과 비슷한 수준입니다</div><!--/PR:trendChart--></div>
+                        <div class="trend_body" id="trendChart"><!--PR:trendChart--><div class="trend_legend"><span class="lg b">최고 할인율</span><span class="lg a">평균 할인율</span></div><svg class="trend_svg" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="최근 7일 상품권 할인율 추이 (최고·평균)"><defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#097cff" stop-opacity="0.16"/><stop offset="1" stop-color="#097cff" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="17.9" x2="270" y2="17.9" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="20.9" font-size="8.5" fill="#a6adba" text-anchor="end">8.0%</text><line x1="30" y1="51.0" x2="270" y2="51.0" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="54.0" font-size="8.5" fill="#a6adba" text-anchor="end">5.7%</text><line x1="30" y1="84.1" x2="270" y2="84.1" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="87.1" font-size="8.5" fill="#a6adba" text-anchor="end">3.3%</text><path class="t_area" d="M30.0,17.9 C32.5,17.9 40.0,17.9 45.0,17.9 C50.0,17.9 55.0,17.9 60.0,17.9 C65.0,17.9 70.0,14.4 75.0,17.9 C80.0,21.4 85.0,35.6 90.0,39.1 C95.0,42.6 100.0,39.1 105.0,39.1 C110.0,39.1 115.0,39.1 120.0,39.1 C125.0,39.1 130.0,39.1 135.0,39.1 C140.0,39.1 145.0,39.1 150.0,39.1 C155.0,39.1 160.0,39.1 165.0,39.1 C170.0,39.1 175.0,39.1 180.0,39.1 C185.0,39.1 190.0,39.1 195.0,39.1 C200.0,39.1 205.0,39.1 210.0,39.1 C215.0,39.1 220.0,39.1 225.0,39.1 C230.0,39.1 235.0,39.1 240.0,39.1 C245.0,39.1 250.0,39.1 255.0,39.1 C260.0,39.1 267.5,39.1 270.0,39.1 L270.0,94 L30.0,94 Z" fill="url(#trendFill)"/><path class="t_avg" d="M30.0,81.0 C32.5,81.0 40.0,81.0 45.0,81.0 C50.0,81.0 55.0,81.0 60.0,81.0 C65.0,81.0 70.0,80.5 75.0,81.0 C80.0,81.5 85.0,83.6 90.0,84.1 C95.0,84.6 100.0,84.1 105.0,84.1 C110.0,84.1 115.0,84.1 120.0,84.1 C125.0,84.1 130.0,84.1 135.0,84.1 C140.0,84.1 145.0,84.1 150.0,84.1 C155.0,84.1 160.0,84.1 165.0,84.1 C170.0,84.1 175.0,84.1 180.0,84.1 C185.0,84.1 190.0,84.1 195.0,84.1 C200.0,84.1 205.0,84.1 210.0,84.1 C215.0,84.1 220.0,84.1 225.0,84.1 C230.0,84.1 235.0,87.7 240.0,84.1 C245.0,80.5 250.0,66.0 255.0,62.4 C260.0,58.8 267.5,62.4 270.0,62.4" fill="none" stroke="#9dc4f2" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><circle class="t_avg_dot" cx="270.0" cy="62.4" r="2.4" fill="#9dc4f2"/><path class="t_line" d="M30.0,17.9 C32.5,17.9 40.0,17.9 45.0,17.9 C50.0,17.9 55.0,17.9 60.0,17.9 C65.0,17.9 70.0,14.4 75.0,17.9 C80.0,21.4 85.0,35.6 90.0,39.1 C95.0,42.6 100.0,39.1 105.0,39.1 C110.0,39.1 115.0,39.1 120.0,39.1 C125.0,39.1 130.0,39.1 135.0,39.1 C140.0,39.1 145.0,39.1 150.0,39.1 C155.0,39.1 160.0,39.1 165.0,39.1 C170.0,39.1 175.0,39.1 180.0,39.1 C185.0,39.1 190.0,39.1 195.0,39.1 C200.0,39.1 205.0,39.1 210.0,39.1 C215.0,39.1 220.0,39.1 225.0,39.1 C230.0,39.1 235.0,39.1 240.0,39.1 C245.0,39.1 250.0,39.1 255.0,39.1 C260.0,39.1 267.5,39.1 270.0,39.1" pathLength="100" fill="none" stroke="#097cff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle class="t_halo" cx="270.0" cy="39.1" r="7" fill="#097cff" opacity="0"/><circle class="t_dot" cx="270.0" cy="39.1" r="3.4" fill="#097cff"/></svg><div class="trend_axis"><span>11.25</span><span>12.01 19:55</span></div><div class="trend_delta">7일 최고 8% · 최저 6.5%</div><!--/PR:trendChart--></div>
                     </div>
                 </div>
             </div><!-- deal hero -->
@@ -987,7 +999,7 @@
                   <div class="kgb-title">상품권 <b>구입</b> + <b>판매</b> 상담</div>
                   <div class="kgb-sub">구입부터 판매까지 한 번에 안내받고 빠르게 진행하세요</div>
                   <div class="kgb-note">신용카드 · 소액결제 · 상품권 상담 가능</div>
-                  <a class="kgb-cta" href="https://koreagiftcard.channel.io/home?page=%EC%83%81%ED%92%88%EA%B6%8C%ED%95%AB%EB%94%9C" target="_blank" rel="noopener">
+                  <a class="kgb-cta" href="https://koreagiftcard.channel.io/home?page=핫딜-배너" target="_blank" rel="noopener">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="#1B64DA" stroke="none"><path d="M20 4H4v12h4v4l5-4h7V4z"></path></svg>
                     구입문의 상담하기
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B64DA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
@@ -1251,7 +1263,7 @@
                     <p>컬쳐랜드·도서문화상품권 같은 인기 상품권이 <b>6% 이상 고할인으로 복귀하는 순간</b>을
                         매시간 자동으로 감지합니다. 월초 특가는 보통 며칠 만에 조기 마감되니 알림으로 받아보시면 유리합니다.</p>
                     <a class="alert_btn" href="/deals_rss.xml" target="_blank" rel="noopener">핫딜 알림 RSS 구독</a>
-                    <a class="alert_btn" href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/" target="_blank" rel="noopener">채널톡 소식·상담 받기</a>
+                    <a class="alert_btn" href="https://koreagiftcard.channel.io/home?page=핫딜-알림" target="_blank" rel="noopener">채널톡 소식·상담 받기</a>
                     <p class="alert_hint">채널톡에서는 1:1 상담과 함께 주요 딜 소식과 사기 예방 안내를
                         받아보실 수 있습니다.</p>
                 </div>
@@ -1302,6 +1314,7 @@
                 <div class="left">
                     <p>사업자등록번호 : 625-88-02085</p>
                     <p>경기도 광명시 일직로 43, B동 27층 2707호 <span>&#40;일직동,GIDC&#41;</span></p>
+                    <p class="foot_nav" style="display:flex;gap:14px;flex-wrap:wrap;"><a href="/">홈</a><a href="/introduce">협회 소개</a><a href="/상품권딜">상품권 핫딜</a><a href="/상품권시세">백화점상품권 시세</a></p>
                 </div><!-- left -->
 
                 <div class="right">
@@ -1575,6 +1588,11 @@
             })
             .catch(() => { /* promos.json 없거나 실패 시 조용히 무시 */ });
     </script>
+    <!-- 모바일 하단 고정 상담 바 -->
+    <div class="kgc-sticky-cta" role="region" aria-label="빠른 상담">
+        <a class="kgc-cta-chat" href="https://koreagiftcard.channel.io/home?page=핫딜-고정바" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채널톡 상담</a>
+        <a class="kgc-cta-tel" href="tel:1800-2434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
+    </div>
 </body>
 
 </html>

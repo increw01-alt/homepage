@@ -162,6 +162,29 @@
         y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
     })(window, document, "clarity", "script", "xi25t80w4n");
   </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-W2Y87NWC7W"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-W2Y87NWC7W');
+    </script>
+    <script src="/js/chat-track.js" defer></script>
+    <style>
+        /* 모바일 하단 고정 상담 바 */
+        .kgc-sticky-cta { display: none; }
+        @media (max-width: 768px) {
+            body { padding-bottom: calc(64px + env(safe-area-inset-bottom)); }
+            .kgc-sticky-cta { display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 9000; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: rgba(255,255,255,.97); border-top: 1px solid #e3e8ef; box-shadow: 0 -6px 18px rgba(29,32,69,.08); }
+            body:has(.mob_menu_wrap.on) .kgc-sticky-cta { display: none; }
+            .kgc-sticky-cta a { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; border-radius: 10px; font-size: 1.55rem; font-weight: 700; text-decoration: none; }
+            .kgc-sticky-cta .kgc-cta-chat { background: #1D2045; color: #fff; }
+            .kgc-sticky-cta .kgc-cta-tel { background: #fff; color: #1D2045; border: 1px solid #d9e0ea; }
+            .kgc-sticky-cta svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+        }
+    </style>
 </head>
 
 
@@ -170,10 +193,8 @@
   <header>
       <div id="gnb">
           <div class="pc_navi_wrap row_c padding_LR">
-              <div class="logo" onclick="location.href='/'" style="cursor: pointer;">
-                  <img class="pc_logo" src="img/logo/logo.png" alt="한국상품권협회 로고">
-                  <img class="pc_logo_white" src="img/logo/logo_white.png" alt="한국상품권협회 로고">
-              </div><!-- logo -->
+              <div class="logo"><a href="/" aria-label="한국상품권협회 홈"><img class="pc_logo" src="img/logo/logo.png" alt="한국상품권협회 로고">
+                  <img class="pc_logo_white" src="img/logo/logo_white.png" alt="한국상품권협회 로고"></a></div><!-- logo -->
 
               <ul class="menu">
                   <li class="main-menu has-submenu">
@@ -240,7 +261,7 @@
                   </li>
               </ul><!-- nav menu -->
 
-              <a href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/" target="_blank"
+              <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-헤더" target="_blank"
                   class="navi_btn">
                   <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                   <p>채널톡 상담</p>
@@ -259,7 +280,7 @@
               </div><!-- logo -->
 
               <div class="mob_nav_btn">
-                  <a href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/" target="_blank"
+                  <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-헤더" target="_blank"
                       class="navi_btn">
                       <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                   </a><!-- nab btn -->
@@ -281,6 +302,10 @@
 
           ChannelIO('boot', {
               "pluginKey": "11aaed06-5686-491b-8e9b-5f8848a5b94d"
+          }, function (error) {
+              // 모바일에서는 하단 고정 상담 바와 겹치지 않도록 기본 채널톡 버튼을 숨긴다
+              if (error) return;
+              if (window.matchMedia('(max-width: 768px)').matches) ChannelIO('hideChannelButton');
           });
       </script>
   </header>
@@ -337,7 +362,7 @@
   </section><!-- sec-1 -->
 
   <div class="cht_banner row_c padding_LR">
-    <a href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/" target="_blank"
+    <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-배너" target="_blank"
       class="banner_link"></a>
   </div>
 
@@ -519,7 +544,7 @@
           상품권 구입+판매=현금화 절차가 궁금하다면 지금 바로 한국상품권협회에 문의하세요.<br>
           채널톡 1:1 상담으로 오늘 중 개인 상황에 맞는 안내를 받으실 수 있습니다.
         </p>
-        <a href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/" target="_blank">
+        <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-가이드" target="_blank">
           1:1 채널톡 상담 바로가기
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 6 15 12 9 18"/>
@@ -677,7 +702,7 @@
 
           <!-- 카드 3 -->
           <div class="installment_card swiper-slide">
-            <a href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/" target="_blank">
+            <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-카드" target="_blank">
               <img src="img/installment/card03.png" alt="채널톡 상담">
             </a>
           </div>
@@ -778,7 +803,7 @@
       </div>
     </section>
     <section class="row_c padding_LR">
-      <a class="kv_work_btn giftcard" href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/"
+      <a class="kv_work_btn giftcard" href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-본문1"
         target="_blank">
         <div class="left">
           <span>지금 채널톡에서</span>
@@ -906,7 +931,7 @@
 
   <!-- CTA -->
   <section class="row_c padding_LR">
-    <a class="kv_work_btn giftcard" href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/"
+    <a class="kv_work_btn giftcard" href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-본문2"
       target="_blank">
       <div class="left">
         <span>지금 상담하시면 오늘 안에,</span>
@@ -946,6 +971,7 @@
               <div class="left">
                   <p>사업자등록번호 : 625-88-02085</p>
                   <p>경기도 광명시 일직로 43, B동 27층 2707호 <span>&#40;일직동,GIDC&#41;</span></p>
+                    <p class="foot_nav" style="display:flex;gap:14px;flex-wrap:wrap;"><a href="/">홈</a><a href="/introduce">협회 소개</a><a href="/상품권딜">상품권 핫딜</a><a href="/상품권시세">백화점상품권 시세</a></p>
               </div><!-- left -->
 
               <div class="right">
@@ -955,6 +981,11 @@
           </div><!-- bot -->
       </div><!-- wrap -->
   </footer>
+    <!-- 모바일 하단 고정 상담 바 -->
+    <div class="kgc-sticky-cta" role="region" aria-label="빠른 상담">
+        <a class="kgc-cta-chat" href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-고정바" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채널톡 상담</a>
+        <a class="kgc-cta-tel" href="tel:1800-2434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
+    </div>
 </body>
 
 

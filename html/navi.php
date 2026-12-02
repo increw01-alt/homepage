@@ -1,10 +1,8 @@
 <header>
     <div id="gnb">
         <div class="pc_navi_wrap row_c padding_LR">
-            <div class="logo" onclick="location.href='/'" style="cursor: pointer;">
-                <img class="pc_logo" src="img/logo/logo.png" alt="한국상품권협회 로고">
-                <img class="pc_logo_white" src="img/logo/logo_white.png" alt="한국상품권협회 로고">
-            </div><!-- logo -->
+            <div class="logo"><a href="/" aria-label="한국상품권협회 홈"><img class="pc_logo" src="img/logo/logo.png" alt="한국상품권협회 로고">
+                <img class="pc_logo_white" src="img/logo/logo_white.png" alt="한국상품권협회 로고"></a></div><!-- logo -->
 
             <ul class="menu">
                 <li class="main-menu has-submenu">

@@ -389,6 +389,16 @@ def build_history_chart():
         legend.append(f'<span class="hist_key"><i style="background:{c}"></i>'
                       f'<b>{esc(b)}</b><span class="hist_val">{won(last)}</span>{mark}</span>')
 
+    # 공백 구간이 있으면 차트 아래에 사유 한 줄을 붙인다 (추정값 미사용 원칙 고지)
+    gap_note = ""
+    if gaps:
+        ranges = ", ".join(
+            f'{dlabel(_date.fromordinal(g0 + 1).isoformat())}~{dlabel(_date.fromordinal(g1 - 1).isoformat())}'
+            for g0, g1 in gaps)
+        gap_note = (f'<p class="hist_gapnote">※ {ranges} 구간은 수집 시스템 점검 등으로 '
+                    f'집계가 일시 중단됐던 기간입니다. 빈 구간은 추정값으로 채우지 않고 '
+                    f'그대로 비워 둡니다.</p>')
+
     period = f'{dlabel(usable[0]["d"])}~{dlabel(usable[-1]["d"])} · {len(usable)}일 · 기간 대비 변동'
     data = {"x": [round(px(ord_(e["d"])), 1) for e in usable],
             "d": [dlabel(e["d"]) for e in usable],
@@ -401,7 +411,7 @@ def build_history_chart():
         f'data-chart="{esc(json.dumps(data, ensure_ascii=False, separators=(",", ":")))}">'
         f'<defs>{"".join(defs)}</defs>{"".join(grid)}{"".join(gap_marks)}{"".join(areas)}{"".join(lines)}'
         f'{"".join(dots)}{"".join(axis)}</svg>'
-        f'<div class="hist_tip" hidden></div></div>')
+        f'<div class="hist_tip" hidden></div></div>{gap_note}')
 
 
 

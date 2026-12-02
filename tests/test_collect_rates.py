@@ -268,6 +268,14 @@ class TestDailyHistory(unittest.TestCase):
         self.assertIn("데이터 없음 10/4~10/9", html)
         self.assertIn("hist_gapline", html)
         self.assertIn('data-chart="', html)
+        # 공백 사유 한 줄 — 추정값 미사용 고지
+        self.assertIn("hist_gapnote", html)
+        self.assertIn("10/4~10/9 구간은 수집 시스템 점검 등으로", html)
+
+    def test_공백이_없으면_사유_문단도_없다(self):
+        for i, d in enumerate(["2026-10-17", "2026-10-18", "2026-10-19"]):
+            cr.update_daily_history(self._result(f"{d} 09:00", buy=96500 - i * 100))
+        self.assertNotIn("hist_gapnote", cr.build_history_chart())
 
 
 if __name__ == "__main__":
