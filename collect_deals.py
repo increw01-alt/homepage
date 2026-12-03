@@ -1104,6 +1104,13 @@ def apply_prerender(data):
     print(f"[완료] 상품권딜.html 프리렌더 갱신 ({len(parts)}개 구간)")
 
 
+def deals_content_changed(prev_data, deals):
+    """딜 목록(판매처·상품·가격·할인율·링크)이 직전 deals.json 과 다르면 True.
+    구글은 sitemap lastmod 를 실제 내용이 바뀐 때만 갱신하라고 권고한다 — 수집 시각만
+    바뀐 실행에서 날짜를 올리면 lastmod 신뢰도가 떨어진다."""
+    return (prev_data or {}).get("deals") != json.loads(json.dumps(deals, ensure_ascii=False))
+
+
 def update_sitemap_lastmod():
     """sitemap.xml 의 /상품권딜 lastmod 를 KST 오늘 날짜로. 날짜가 바뀐 첫 실행에서만
     실제로 변경되므로 하루 1회만 커밋 diff 가 생긴다. 변경 시 True 반환."""
@@ -1398,8 +1405,12 @@ def main():
     # 시세 이력 기록 + 프리렌더(SEO) + 사이트맵 갱신 + 색인 통지
     append_history(result)
     apply_prerender(result)
-    if update_sitemap_lastmod():
-        ping_indexnow()
+    # lastmod·IndexNow 는 딜 내용이 실제로 바뀐 실행에서만 (날짜만 올리는 갱신은 하지 않는다)
+    if deals_content_changed(prev_data, deals):
+        if update_sitemap_lastmod():
+            ping_indexnow()
+    else:
+        print("[유지] 딜 내용 변동 없음 — sitemap lastmod 갱신 생략")
 
     # 콘솔 요약 출력
     print(f"[완료] {out_path} 생성")
@@ -1420,6 +1431,6 @@ if __name__ == "__main__":
         # API 수집 없이 기존 html/deals.json 으로 프리렌더만 다시 실행 (로컬 점검용)
         with open(os.path.join(BASE_DIR, "html", "deals.json"), encoding="utf-8") as f:
             apply_prerender(json.load(f))
-        update_sitemap_lastmod()
+        # 딜 내용이 바뀌지 않으므로 sitemap lastmod 는 건드리지 않는다
     else:
         main()
