@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-03 18:47",
+  "updated_at": "2026-12-03 19:07",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
     "live_items": 19,
     "live_zero_streak": 0,
     "auto_items": 0,
     "naver_shop_api": "disabled",
-    "new_alerts": 0,
+    "new_alerts": 3,
     "live_cached": 0,
     "manual_expiring": [],
-    "manual_expired": 14
+    "manual_expired": 2
   },
   "summary": {
     "columns": [
@@ -33,8 +33,8 @@
       {
         "seller": "옥션",
         "rates": [
-          null,
-          3.3,
+          6.9,
+          6.9,
           null,
           null,
           null
@@ -43,8 +43,8 @@
       {
         "seller": "지마켓",
         "rates": [
-          null,
-          3.3,
+          6.9,
+          6.9,
           null,
           null,
           null
@@ -57,50 +57,90 @@
       "category": "컬쳐랜드 문화상품권",
       "items": [
         {
-          "seller": "11번가",
-          "rate": 5.2,
-          "title": "컬쳐랜드 상품권(모바일문화상품권) 5만원",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9315309544",
-          "price": 47400,
+          "seller": "옥션",
+          "rate": 6.9,
+          "title": "(특가) 컬쳐랜드 모바일 문화상품권 5만원권 /컬쳐캐시 충전",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DE917950563",
+          "price": 46550,
           "face": 50000
         },
         {
-          "seller": "11번가",
-          "rate": 5.2,
-          "title": "컬쳐랜드 상품권(모바일문화상품권) 3만원",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9315307642",
-          "price": 28440,
+          "seller": "지마켓",
+          "rate": 6.9,
+          "title": "(특가) 컬쳐랜드 모바일 문화상품권 5만원권 /컬쳐캐시 충전",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4339623390",
+          "price": 46550,
+          "face": 50000
+        },
+        {
+          "seller": "옥션",
+          "rate": 6.4,
+          "title": "(컬쳐랜드) 모바일문화상품권 3만원권 /컬쳐캐시 충전",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF572768739",
+          "price": 28080,
           "face": 30000
         },
         {
-          "seller": "11번가",
-          "rate": 5.2,
-          "title": "컬쳐랜드 상품권(모바일문화상품권) 1만원",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9315303869",
-          "price": 9480,
-          "face": 10000
+          "seller": "지마켓",
+          "rate": 6.4,
+          "title": "(컬쳐랜드) 모바일문화상품권 3만원권 /컬쳐캐시 충전",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4763896952",
+          "price": 28080,
+          "face": 30000
         },
         {
-          "seller": "11번가",
-          "rate": 5.0,
-          "title": "[10만원권]컬쳐랜드 모바일 상품권 최대 10% 할인",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1541978801",
-          "price": 95000,
-          "face": 100000
+          "seller": "옥션",
+          "rate": 6.4,
+          "title": "(컬쳐랜드) 모바일문화상품권 50만원권 /컬쳐캐시 충전",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF572787258",
+          "price": 468000,
+          "face": 500000
         },
         {
-          "seller": "11번가",
-          "rate": 4.0,
-          "title": "컬쳐랜드상품권(모바일문화상품권) 5만원",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F5320358371",
-          "price": 48000,
-          "face": 50000
+          "seller": "지마켓",
+          "rate": 6.4,
+          "title": "(컬쳐랜드) 모바일문화상품권 50만원권 /컬쳐캐시 충전",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4763904098",
+          "price": 468000,
+          "face": 500000
         }
       ]
     },
     {
       "category": "도서문화상품권 (북앤라이프)",
       "items": [
+        {
+          "seller": "옥션",
+          "rate": 6.9,
+          "title": "(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF355391843",
+          "price": 46550,
+          "face": 50000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 6.9,
+          "title": "(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551232530",
+          "price": 46550,
+          "face": 50000
+        },
+        {
+          "seller": "옥션",
+          "rate": 6.4,
+          "title": "(북앤라이프) 도서문화상품권 3만원권 / 온라인전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DE917052511",
+          "price": 28080,
+          "face": 30000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 6.4,
+          "title": "(북앤라이프) 도서문화상품권 3만원권 / 온라인전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4333465835",
+          "price": 28080,
+          "face": 30000
+        },
         {
           "seller": "11번가",
           "rate": 6.0,
@@ -115,38 +155,6 @@
           "title": "북앤라이프 5만원권",
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9203481517",
           "price": 47500,
-          "face": 50000
-        },
-        {
-          "seller": "11번가",
-          "rate": 4.5,
-          "title": "[5만원권] 도서문화상품권 북앤라이프 카드결제가능",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F3154193285",
-          "price": 47750,
-          "face": 50000
-        },
-        {
-          "seller": "11번가",
-          "rate": 3.5,
-          "title": "[10만원권] 모바일 도서문화상품권 / 카드결제 가능 / 문화상품권 / 북앤라이프",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1678554466",
-          "price": 96500,
-          "face": 100000
-        },
-        {
-          "seller": "옥션",
-          "rate": 3.3,
-          "title": "(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF355391843",
-          "price": 48350,
-          "face": 50000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 3.3,
-          "title": "(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551232530",
-          "price": 48350,
           "face": 50000
         }
       ]
@@ -224,12 +232,44 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805680463",
           "price": 97000,
           "face": 100000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 3.0,
+          "title": "(Google Play 기프트코드) 3만원권 / 구글 기프트카드",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541984448",
+          "price": 29100,
+          "face": 30000
         }
       ]
     },
     {
       "category": "에그머니",
       "items": [
+        {
+          "seller": "지마켓",
+          "rate": 10.0,
+          "title": "(특가) (에그머니) 온라인게임상품권 5만원",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043",
+          "price": 45000,
+          "face": 50000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 10.0,
+          "title": "(특가) (에그머니) 온라인게임상품권 50만원",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551559109",
+          "price": 450000,
+          "face": 500000
+        },
+        {
+          "seller": "옥션",
+          "rate": 10.0,
+          "title": "(특가) (에그머니) 온라인게임상품권 5만원",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356726343",
+          "price": 45000,
+          "face": 50000
+        },
         {
           "seller": "11번가",
           "rate": 8.0,
@@ -245,30 +285,6 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F4213530651",
           "price": 27600,
           "face": 30000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 6.5,
-          "title": "(특가) (에그머니) 온라인게임상품권 5만원",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043",
-          "price": 46750,
-          "face": 50000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 6.5,
-          "title": "(특가) (에그머니) 온라인게임상품권 50만원",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551559109",
-          "price": 467500,
-          "face": 500000
-        },
-        {
-          "seller": "옥션",
-          "rate": 6.5,
-          "title": "(특가) (에그머니) 온라인게임상품권 5만원",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356726343",
-          "price": 46750,
-          "face": 50000
         }
       ]
     },

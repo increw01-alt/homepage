@@ -1,6 +1,36 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-03 19:07",
+   "category": "컬쳐랜드 문화상품권",
+   "seller": "옥션",
+   "title": "(특가) 컬쳐랜드 모바일 문화상품권 5만원권 /컬쳐캐시 충전",
+   "rate": 6.9,
+   "price": 46550,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DE917950563"
+  },
+  {
+   "ts": "2026-12-03 19:07",
+   "category": "도서문화상품권 (북앤라이프)",
+   "seller": "옥션",
+   "title": "(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용",
+   "rate": 6.9,
+   "price": 46550,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF355391843"
+  },
+  {
+   "ts": "2026-12-03 19:07",
+   "category": "에그머니",
+   "seller": "지마켓",
+   "title": "(특가) (에그머니) 온라인게임상품권 5만원",
+   "rate": 10.0,
+   "price": 45000,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043"
+  },
+  {
    "ts": "2026-12-03 18:16",
    "category": "도서문화상품권 (북앤라이프)",
    "seller": "11번가",
