@@ -913,40 +913,71 @@ def build_prerender(data):
         return (mark.replace('class="mall_logo"', f'class="mall_logo" width="64" height="20"{loading}', 1)
                 .replace('class="platform_logo"', f'class="platform_logo" width="42" height="12"{loading}', 1))
 
-    parts = {}
-    parts["updatedAt"] = esc(data.get("updated_at") or "-")
-    parts["dealNote"] = esc(data.get("note") or "")
+    # 본문 상품권 아이콘과 분류 탭은 브라우저 렌더러에서도 같은 이름을 쓴다.
+    brand_icons = {
+        "컬쳐랜드": "cultureland-icon", "도서문화상품권": "booknlife",
+        "롯데": "lotte", "현대백화점": "hyundai", "신세계": "shinsegae",
+        "구글플레이": "googleplay", "에그머니": "eggmoney",
+    }
+    category_tabs = {
+        "컬쳐랜드": "culture", "도서문화상품권": "culture", "에그머니": "culture",
+        "롯데": "dept", "현대백화점": "dept", "신세계": "dept", "이마트": "dept",
+    }
 
-    # 오늘의 최고 할인 TOP 3 — 같은 딜 반복을 피하기 위해 "카테고리별 대표(최고) 딜"로 다양화
-    all_items = [it for g in data.get("deals", []) for it in g.get("items", [])]
+    def brand_mark(cat, css_class, size, *, eager=False, ticker=False):
+        icon = brand_icons.get(cat)
+        legacy = TICKER_LOGO.get(cat) if ticker else None
+        chip = f'<i class="brand-letter" aria-hidden="true">{esc(cat[:1])}</i>'
+        image = ""
+        if icon or legacy:
+            webp = f"img/seo/brands/{icon}.webp" if icon else legacy
+            loading = "" if eager else ' loading="lazy"'
+            image = (f'<img width="{size}" height="{size}"{loading} src="{legacy or webp}"'
+                     f' alt="{esc(cat)}" onerror="this.closest(\'.brand-media\').remove()">')
+            if legacy and webp != legacy:
+                image = f'<picture><source srcset="{webp}">{image}</picture>'
+            image = f'<span class="brand-media">{image}</span>'
+        return f'<span class="{css_class}">{image}{chip}</span>'
+
+    def seller_label(name, *, eager=False):
+        logo_label = f'<span>{esc(name)}</span>' if name in MALL_LOGO else ""
+        return (f'<span class="mall-badge{seller_class(name, ns)}">'
+                f'{sized_seller_mark(name, eager=eager)}{logo_label}</span>')
+
+    parts = {}
+    updated_at = esc(data.get("updated_at") or "-")
+    groups = data.get("deals", [])
+    all_items = [it for g in groups for it in g.get("items", [])]
+    parts["updatedAt"] = updated_at
+    parts["dealNote"] = (
+        f'<span id="ftcStats">상품권 {len(groups)}종 · 딜 {len(all_items)}건 · '
+        f'한국상품권협회 집계 {updated_at}</span>'
+        f'<span id="existingDealNote">{esc(data.get("note") or "")}</span>')
+
+    # 카테고리별 대표(최고) 딜 중 할인율 상위 3건. 동률일 때는 앞선 항목을 유지한다.
     cat_best = []
-    for g in data.get("deals", []):
+    for g in groups:
         if g.get("items"):
-            best_it = max(g["items"], key=lambda d: d["rate"])  # 동률이면 앞선 항목 (JS reduce 와 동일)
-            # split(" ") — JS 의 split(' ') 과 동일한 U+0020 단일 구분 (split() 은 탭·NBSP 도 갈라 어긋남)
+            best_it = max(g["items"], key=lambda d: d["rate"])
             cat_best.append((g["category"].split(" ")[0], best_it))
     cat_best.sort(key=lambda t: t[1]["rate"], reverse=True)
     rows = []
     for i, (cat, it) in enumerate(cat_best[:3]):
-        face_small = f'<small>{fmt_face(it["face"])}</small>' if it.get("face") else ""
-        price_small = f'<small>{it["price"]:,}원</small>' if it.get("price") else ""
+        face = f'<span class="sc-face">{fmt_face(it["face"])}</span>' if it.get("face") else ""
+        price = f'<small>{it["price"]:,}원</small>' if it.get("price") else ""
         rows.append(
-            f'<a class="hot3_row" href="{esc(it["url"])}" target="_blank"'
+            f'<a class="sc-row" href="{esc(it["url"])}" target="_blank"'
             f' rel="nofollow sponsored noopener" title="{esc(it["title"])}">'
-            f'<span class="medal m{i + 1}">{i + 1}</span>'
-            f'<span class="h3_seller{seller_class(it["seller"], ns)}">{sized_seller_mark(it["seller"], eager=True)}</span>'
-            f'<div class="h3_main"><b>{esc(cat)}</b>{face_small}</div>'
-            f'<div class="h3_val"><b>{fmt_rate(it["rate"])}%</b>{price_small}</div>'
-            f'<span class="go">{CHEVRON_SVG}</span></a>')
+            f'<span class="sc-medal m{i + 1}">{i + 1}</span>'
+            f'{brand_mark(cat, "sc-brand-thumb", 30, eager=True)}'
+            f'<div class="sc-info"><b>{esc(cat)}{face}</b>'
+            f'<div class="sc-meta">{seller_label(it["seller"], eager=True)}<small>판매가 기준</small></div></div>'
+            f'<div class="sc-val"><b>{fmt_rate(it["rate"])}%↓</b>{price}</div></a>')
     parts["bestStrip"] = "".join(rows)
 
-    # 라이브 시세 스트림 티커 — 카테고리별 대표 딜 카드 (마퀴 무한롤링용 2행 복제)
+    # 티커는 같은 행을 한 번 더 그려 끊김 없이 이어서 표시한다.
     cards = []
     for cat, it in cat_best:
-        logo = TICKER_LOGO.get(cat)
-        img = (f'<img class="kgt-logo" width="28" height="24" loading="lazy" src="{logo}" alt="{esc(cat)}" onerror="this.remove()">'
-               if logo else "")
-        chip = f'<i style="background:{TICKER_CHIP.get(cat, "#6B7684")};">{esc(cat[:1])}</i>'
         if it.get("price"):
             sub = f'{it["price"]:,}원'
         elif it.get("face"):
@@ -954,10 +985,12 @@ def build_prerender(data):
         else:
             sub = esc(it["seller"])
         cards.append(
-            f'<div class="kgt-card"><div class="kgt-brand">{img}{chip}<span>{esc(cat)}</span></div>'
-            f'<div class="kgt-rate"><b>{fmt_rate(it["rate"])}%↓</b><span>{sub}</span></div></div>')
-    row = f'<div class="kgt-row">{"".join(cards)}</div>'
-    parts["tickerCards"] = row + row
+            f'<div class="t-item">{brand_mark(cat, "t-logo", 22, eager=True, ticker=True)}'
+            f'<span class="t-cat">{esc(cat)}</span><span class="t-rate">{fmt_rate(it["rate"])}%↓</span>'
+            f'<span class="t-price">{sub}</span><span class="t-mall">({esc(it["seller"])})</span></div>')
+    ticker_items = "".join(cards)
+    parts["tickerCards"] = (f'<div class="ticker-row">{ticker_items}</div>'
+                            f'<div class="ticker-row" aria-hidden="true">{ticker_items}</div>')
 
     # 시세 트렌드 · 통계 (프리렌더 전용 — JS 는 이 구간을 다시 그리지 않음)
     parts["trendChart"] = build_trend()
@@ -991,30 +1024,39 @@ def build_prerender(data):
             f'{sized_seller_mark(row["seller"])}</span></th>{"".join(tds)}</tr>')
     parts["summaryBody"] = "".join(body_rows)
 
-    # 카테고리별 딜 목록 — "최고" 배지는 1위 한 건만, pill 은 할인율에 비례한 농도
+    # 카테고리별 딜 목록. 집계 시각은 개별 판매처 표시와 분리한다.
     groups_html = []
-    for gi, group in enumerate(data.get("deals", [])):
+    for gi, group in enumerate(groups):
+        category = group["category"]
+        cat = category.split(" ")[0]
         sorted_items = sorted(group["items"], key=lambda d: d["rate"], reverse=True)
         items_html = []
         for idx, it in enumerate(sorted_items):
             is_top = idx == 0
-            best_tag = '<span class="best_tag">최고</span>' if is_top else ""
+            best_tag = '<span class="b-chip b-top">최고 할인</span>' if is_top else ""
+            price = it.get("price")
+            face = it.get("face")
+            price_html = f'<div class="p-now">{price:,}원</div>' if price else ""
+            savings_html = f'<div class="p-save">−{face - price:,}원 절약</div>' if face and price and face > price else ""
+            face_html = f'<div>액면가 {face:,}원</div>' if face else ""
             items_html.append(
-                f'<a class="deal_item{" top" if is_top else ""}" href="{esc(it["url"])}"'
+                f'<a class="d-card{" is-top" if is_top else ""}" href="{esc(it["url"])}"'
                 f' target="_blank" rel="nofollow sponsored noopener">'
-                f'<span class="rank">{idx + 1}</span>'
-                f'<span class="seller{seller_class(it["seller"], ns)}">{sized_seller_mark(it["seller"])}</span>'
-                f'<span class="rate_pill{pill_class(it["rate"])}">{fmt_rate(it["rate"])}%</span>'
-                f'<span class="d_title">{esc(it["title"])}</span>'
-                f'{item_price(it)}'
-                f'{best_tag}<span class="go">{CHEVRON_SVG}</span></a>')
-        intro = CATEGORY_INTRO.get(group["category"])
-        intro_html = f'<p class="cat_intro">{esc(intro)}</p>' if intro else ""
+                f'<span class="d-rank">{idx + 1}</span>{brand_mark(cat, "d-brand-thumb", 34)}'
+                f'<div class="d-info"><div class="d-name">{esc(it["title"])}</div>'
+                f'<div class="d-badges">{seller_label(it["seller"])}{best_tag}'
+                f'<span class="d-sub">판매가 기준 · 협회 집계 {updated_at}</span></div></div>'
+                f'<span class="rate-pill">{fmt_rate(it["rate"])}%</span>'
+                f'<div class="d-price-box">{price_html}{savings_html}{face_html}</div>'
+                f'<span class="d-move-btn">딜 보러가기 {CHEVRON_SVG}</span></a>')
+        intro = CATEGORY_INTRO.get(category)
+        intro_html = f'<p class="cat-desc">{esc(intro)}</p>' if intro else ""
         groups_html.append(
-            f'<div class="deal_group" id="dealcat-{gi}">'
-            f'<h3 class="deal_cat_title">{esc(cat_heading(group["category"]))}</h3>'
-            f'{intro_html}'
-            f'<div class="deal_list">{"".join(items_html)}</div></div>')
+            f'<div class="cat-block" id="dealcat-{gi}" data-category="{esc(category)}"'
+            f' data-deal-tab="{category_tabs.get(cat, "life")}">'
+            f'<div class="cat-title-row">{brand_mark(cat, "cat-brand-box", 42)}'
+            f'<h3>{esc(cat_heading(category))}</h3></div>{intro_html}'
+            f'<div class="deal-list">{"".join(items_html)}</div></div>')
     parts["dealGroups"] = "".join(groups_html)
 
     # meta description — 카테고리별 최고 할인율을 담아 검색 스니펫 품질을 높인다

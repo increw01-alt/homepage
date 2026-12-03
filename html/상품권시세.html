@@ -266,368 +266,560 @@
     <style>
         @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
 
-        #sec-1, #sec-2 {
-            --deal-navy: #0A1E3F;
-            --deal-action: #0664d4;
-            --deal-highlight: #00f9ff;
-            --deal-surface: #fff;
-            --deal-tint: #f4faff;
-            --deal-line: #e6ebf2;
-            --deal-line-strong: #d9e0ea;
-            --deal-muted: #4e5867;
-            --deal-on-dark: rgba(255, 255, 255, .84);
-            --deal-dark-line: rgba(255, 255, 255, .28);
-            --deal-radius: 8px;
-            --deal-shell: 1184px;
-            --deal-gutter: clamp(18px, 4vw, 48px);
-            color: var(--deal-navy);
-            font: 400 16px/1.65 Pretendard, sans-serif;
-            word-break: keep-all;
-            overflow-wrap: anywhere;
+        /* 상품권딜 v2 시안 — 페이지 본문에만 적용 */
+        .rates-page {
+          --po-color: #097CFF;
+          --po-color-2: #097CFF;
+          --po-color-3: #00f9ff;
+          --navy-deep: #0A1E3F;
+          --navy-mid: #17457f;
+          --brand-navy: #1D2045;
+          --brand-action: #0664d4;
+          --box-bg: #f4faff;
+          --surface: #fff;
+          --page-bg: #fafafa;
+          --line: #e6ebf2;
+          --line-strong: #d9e0ea;
+          --light-font: #222;
+          --muted: #4e5867;
+          --on-dark: rgba(255, 255, 255, .84);
+          --dark-line: rgba(255, 255, 255, .28);
+          --rate-alert: #b92f20;
+          --radius: 8px;
+          --shell: 1280px;
+          --gutter: clamp(18px, 4vw, 48px);
         }
-        #sec-1, #sec-2 { max-width: none; padding: 0; }
-        #sec-1 { margin-top: 82px; }
-        #sec-1 *, #sec-2 * { box-sizing: border-box; }
-        #sec-1 :is(.kgc-market-grid, .kgc-feature-bar, .deal_wrap), #sec-2 .kv_work_btn {
-            width: min(var(--deal-shell), calc(100% - 2 * var(--deal-gutter)));
-            margin-inline: auto;
+        .rates-page *, .rates-page *::before, .rates-page *::after { box-sizing: border-box; }
+        .rates-page * { margin: 0; }
+        .rates-page {
+          font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+          font-size: 16px;
+          line-height: 1.65;
+          letter-spacing: -.015em;
+          word-break: keep-all;
+          overflow-wrap: anywhere;
+          color: var(--light-font);
+          background: var(--page-bg);
         }
-        #sec-1 :is(h1, h2, h3) {
-            font-weight: 800;
-            line-height: 1.25;
-            letter-spacing: -.025em;
+        .rates-page h1, .rates-page h2, .rates-page h3 { font-weight: 800; line-height: 1.25; letter-spacing: -.025em; }
+        .rates-page h2 { font-size: clamp(24px, 2.5vw, 34px); color: var(--navy-deep); }
+        .rates-page h3 { font-size: 20px; color: var(--navy-deep); }
+        .rates-page small { font-size: 14px; }
+        .rates-page a { color: inherit; font-family: inherit; font-size: inherit; text-decoration: none; }
+        .rates-page button, .rates-page input, .rates-page select { font: inherit; }
+        .rates-page button { cursor: pointer; }
+        .rates-page a, .rates-page button { transition: background-color .16s, border-color .16s, color .16s; }
+        .rates-page :focus-visible { outline: 2px solid var(--brand-action); outline-offset: 3px; }
+        .rates-page #hero-sec :focus-visible, .rates-page #installment-banner :focus-visible {
+          outline-color: var(--po-color-3);
         }
-        #sec-1 h2 { font-size: clamp(22px, 2.3vw, 32px); }
-        #sec-1 a, #sec-2 a { font-family: inherit; transition: color .16s, background-color .16s; }
-        #sec-1 :is(a, summary, .rate_scroll, .hist_plot):focus-visible, #sec-2 a:focus-visible {
-            outline: 2px solid var(--deal-action);
-            outline-offset: 3px;
+        .rates-page img { display: block; max-width: 100%; }
+        .rates-page .row_c { width: 100%; max-width: var(--shell); margin-inline: auto; }
+        .rates-page .padding_LR { padding-inline: var(--gutter); }
+        .rates-page .h-btn, .rates-page .showcase-cta, .rates-page .co-btn, .rates-page .ib-nav a {
+          display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+          min-height: 44px; padding: 8px 14px; border: 1px solid transparent; border-radius: var(--radius);
+          font-size: 14px; font-weight: 700; line-height: 1.35; text-align: center;
+        }
+        .rates-page .h-btn.solid, .rates-page .ib-nav a[href*="channel.io"] {
+          background: var(--brand-action); color: var(--surface);
+        }
+        .rates-page .h-btn.solid:hover, .rates-page .ib-nav a[href*="channel.io"]:hover {
+          background: var(--navy-mid);
+        }
+        /* 히어로 */
+        .rates-page #hero-sec { position: relative; isolation: isolate; background: var(--navy-deep); color: var(--surface); }
+        .rates-page .hero-slides, .rates-page .hero-slide, .rates-page .hero-overlay { position: absolute; inset: 0; }
+        .rates-page .hero-slides { z-index: -2; }
+        .rates-page .hero-slide {
+          background-size: cover; background-position: center right;
+          opacity: 0; transition: opacity 1.4s ease-in-out;
+        }
+        .rates-page .hero-slide.active { opacity: 1; }
+        .rates-page .hero-overlay { z-index: -1; background: rgba(6, 18, 38, .83); }
+        .rates-page .hero-inner {
+          display: grid; grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+          grid-template-areas: "copy deals" "slides deals";
+          align-items: center; gap: 22px 36px;
+          padding-block: 50px 44px;
+        }
+        .rates-page .hero-copy { grid-area: copy; align-self: end; }
+        .rates-page .sub_title {
+          display: flex; align-items: baseline; gap: 8px; margin-bottom: 14px;
+          font-size: 14px; font-weight: 700; letter-spacing: .07em; color: var(--on-dark);
+        }
+        .rates-page .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--po-color-3); flex: none; }
+        .rates-page .hero-copy h1 { font-size: clamp(32px, 3.1vw, 46px); margin-bottom: 18px; }
+        .rates-page .hero-copy .cyan { color: var(--po-color-3); }
+        .rates-page .hashtag_wrap { display: flex; flex-wrap: wrap; gap: 5px 14px; margin-bottom: 14px; }
+        .rates-page .hashtag { display: flex; align-items: center; gap: 5px; font-size: 14px; font-weight: 700; }
+        .rates-page .hashtag svg { flex: none; }
+        .rates-page :is(.hero-desc, .kgc-market-intro) { max-width: 58ch; color: var(--on-dark); }
+        .rates-page .hero-desc + .hero-desc { margin-top: 4px; }
+        .rates-page .hero-btns, .rates-page .slide-dots { display: flex; align-items: stretch; flex-wrap: wrap; gap: 8px; }
+        .rates-page .hero-btns { margin-top: 22px; }
+        .rates-page .h-btn.outline { background: var(--surface); color: var(--navy-deep); }
+        .rates-page .h-btn.outline:hover { background: var(--box-bg); color: var(--brand-action); }
+        .rates-page .h-btn.ghost { background: transparent; border-color: var(--dark-line); color: var(--surface); }
+        .rates-page .h-btn.ghost:hover { background: var(--navy-deep); border-color: var(--surface); }
+        .rates-page .slide-dots { grid-area: slides; align-self: start; }
+        .rates-page .s-dot {
+          min-height: 44px; padding: 5px 10px; font-size: 14px; font-weight: 700;
+          border: 1px solid var(--dark-line); border-radius: var(--radius);
+          background: transparent; color: var(--on-dark); line-height: 1.35;
+        }
+        .rates-page .s-dot.active, .rates-page .s-dot:hover { color: var(--surface); border-color: var(--po-color-3); background: var(--navy-deep); }
+        /* 쇼케이스 */
+        .rates-page .showcase-box {
+          grid-area: deals; min-width: 0; background: var(--surface); color: var(--navy-deep);
+          border-radius: var(--radius); padding: 20px;
+        }
+        .rates-page .showcase-box :focus-visible { outline-color: var(--brand-action); }
+        .rates-page .sc-head { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; justify-content: space-between; }
+        .rates-page .sc-head h2 { font-size: 20px; }
+        .rates-page .sc-head small { color: var(--muted); }
+        .rates-page .sc-top3 { margin-block: 12px; border-block: 1px solid var(--line); }
+        .rates-page .sc-row {
+          display: grid; grid-template-columns: 20px 30px minmax(0, 1fr) max-content;
+          column-gap: 8px; align-items: start; padding: 10px 4px;
+          line-height: 1.4;
+        }
+        .rates-page .sc-row + .sc-row { border-top: 1px solid var(--line); }
+        .rates-page .sc-row:hover { background: var(--box-bg); }
+        .rates-page .sc-medal { grid-column: 1; font-size: 14px; font-weight: 700; text-align: center; padding-top: 3px; color: var(--muted); }
+        .rates-page .sc-medal.m1 { color: var(--brand-action); }
+        .rates-page .sc-brand-thumb { grid-column: 2; width: 30px; height: 30px; object-fit: contain; background: var(--surface); }
+        .rates-page .sc-info { grid-column: 3; min-width: 0; }
+        .rates-page .sc-info b { display: block; font-size: 16px; }
+        .rates-page .sc-meta { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; color: var(--muted); }
+        .rates-page .sc-mall { color: var(--navy-deep); font-size: 14px; font-weight: 700; }
+        .rates-page .sc-val { grid-column: 4; text-align: right; font-variant-numeric: tabular-nums; }
+        .rates-page .sc-val b { display: block; font-size: 26px; line-height: 1.08; color: var(--brand-action); font-weight: 800; }
+        .rates-page .sc-val small { font-weight: 700; }
+        .rates-page .showcase-cta { width: 100%; border-color: var(--line-strong); color: var(--brand-action); }
+        .rates-page .showcase-cta:hover { background: var(--box-bg); border-color: var(--po-color); }
+        .rates-page .floating-brands { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
+        .rates-page .fb-chip img { width: 68px; height: 15px; object-fit: contain; object-position: left center; }
+        .rates-page .sc-deco-cards { display: none; }
+        .rates-page .hero-ticker { background: var(--navy-deep); border-top: 1px solid var(--dark-line); overflow: hidden; padding-block: 10px; }
+        .rates-page .ticker-track { display: flex; width: max-content; animation: ratesTickerMove 48s linear infinite; }
+        .rates-page .hero-ticker:hover .ticker-track, .rates-page .hero-ticker:focus-within .ticker-track { animation-play-state: paused; }
+        @keyframes ratesTickerMove { to { transform: translateX(-50%); } }
+        .rates-page .t-item { display: inline-flex; align-items: center; gap: 7px; padding-inline: 16px; font-size: 14px; white-space: nowrap; }
+        .rates-page .t-item + .t-item { border-left: 1px solid var(--dark-line); }
+        .rates-page .t-logo { width: 22px; height: 22px; object-fit: contain; background: var(--surface); border-radius: var(--radius); }
+        .rates-page .t-cat, .rates-page .t-rate { font-weight: 700; }
+        .rates-page .t-rate { color: var(--po-color-3); }
+        .rates-page .t-price { color: var(--on-dark); }
+        /* 비교와 탐색 */
+        .rates-page .content-sec, .rates-page .scroll_btn, .rates-page .kv-sec { width: 100%; max-width: var(--shell); margin-inline: auto; padding-inline: var(--gutter); }
+        .rates-page .scroll_btn { display: flex; flex-wrap: wrap; gap: 4px 16px; padding-block: 5px; border-bottom: 1px solid var(--line); }
+        .rates-page .scroll_btn a {
+          min-width: 44px; min-height: 44px; border: 0; padding: 4px 0; background: transparent;
+          color: var(--navy-deep); font-size: 14px; font-weight: 700;
+        }
+        .rates-page .scroll_btn a:hover { color: var(--brand-action); }
+        .rates-page .scroll_btn a:last-child { margin-left: auto; }
+        .rates-page .content-sec { padding-block: 48px 24px; }
+        .rates-page .eng_title { margin-bottom: 8px; color: var(--brand-action); font-size: 14px; font-weight: 700; letter-spacing: .08em; }
+        .rates-page .sec-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 32px; align-items: start; margin-bottom: 22px; }
+        .rates-page .sec-top p { color: var(--muted); }
+        .rates-page .ftc-bar {
+          display: grid; gap: 6px; margin-bottom: 22px; padding: 12px 16px;
+          background: var(--box-bg); border: 1px solid var(--line); border-left: 3px solid var(--po-color);
+          border-radius: var(--radius); color: var(--muted); font-size: 14px;
+        }
+        .rates-page .ftc-bar b, .rates-page #ftcStats { color: var(--navy-deep); }
+        .rates-page .inline-icon { width: 18px; height: 18px; display: inline-block; vertical-align: -.21em; margin-right: 4px; }
+        .rates-page #ftcStats { font-weight: 700; }
+        .rates-page .summary-wrap {
+          margin-bottom: 22px; overflow-x: auto; border: 1px solid var(--line);
+          border-radius: var(--radius); background: var(--surface);
+        }
+        .rates-page :is(.summary_table, .rate_table) { width: 100%; min-width: 315px; border-collapse: collapse; font-size: 14px; text-align: center; font-variant-numeric: tabular-nums; }
+        .rates-page :is(.summary_table, .rate_table) th, .rates-page :is(.summary_table, .rate_table) td { padding: 10px 5px; }
+        .rates-page :is(.summary_table, .rate_table) tr > :first-child { padding-left: 10px; text-align: left; }
+        .rates-page :is(.summary_table, .rate_table) thead { background: var(--navy-deep); color: var(--surface); }
+        .rates-page :is(.summary_table, .rate_table) tbody tr + tr { border-top: 1px solid var(--line); }
+        .rates-page :is(.summary_table, .rate_table) .s-best { color: var(--brand-action); font-weight: 800; }
+        .rates-page .calc-panel { margin-bottom: 24px; padding: clamp(16px, 2vw, 24px); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+        .rates-page .calc-top { margin-bottom: 14px; }
+        .rates-page .calc-top h3 { margin-bottom: 6px; }
+        .rates-page .calc-top p, .rates-page .co-desc { color: var(--muted); font-size: 14px; }
+        .rates-page .calc-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.4fr); gap: 12px 18px; align-items: start; }
+        .rates-page .calc-box label { display: block; margin-bottom: 4px; font-size: 14px; font-weight: 700; }
+        .rates-page .calc-box select, .rates-page .calc-box input {
+          display: block; width: 100%; min-height: 44px; padding: 7px 10px; border: 1px solid var(--line-strong);
+          border-radius: var(--radius); background: var(--surface); font-size: 16px; color: var(--navy-deep);
+        }
+        .rates-page .amt-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+        .rates-page .amt-pills button, .rates-page .f-tab {
+          min-width: 44px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--line-strong); border-radius: var(--radius);
+          background: var(--surface); color: var(--navy-deep); font-size: 14px; font-weight: 700; line-height: 1.35;
+        }
+        .rates-page .amt-pills button:hover, .rates-page .f-tab:hover { border-color: var(--po-color); background: var(--box-bg); color: var(--brand-action); }
+        .rates-page .calc-out { padding: 12px 14px; background: var(--box-bg); border-left: 3px solid var(--po-color); border-radius: var(--radius); }
+        .rates-page .co-title { color: var(--navy-deep); font-weight: 700; }
+        .rates-page .co-title b { color: var(--brand-action); }
+        .rates-page .co-desc { margin-top: 4px; }
+        .rates-page .co-btn { justify-content: start; padding-inline: 0; color: var(--brand-action); }
+        .rates-page .co-btn:hover { color: var(--navy-mid); }
+        .rates-page .deal-filters { display: flex; justify-content: space-between; align-items: center; gap: 6px 12px; flex-wrap: wrap; margin-bottom: 18px; }
+        .rates-page .f-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+        .rates-page .f-tab.active { border-color: var(--navy-deep); background: var(--navy-deep); color: var(--surface); }
+        .rates-page .f-tab.active:hover { background: var(--navy-mid); }
+        /* 상품권별 목록 */
+        .rates-page .deal-empty { padding: 24px 0; color: var(--muted); }
+        .rates-page .cat-block + .cat-block { margin-top: 24px; }
+        .rates-page .cat-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+        .rates-page .cat-brand-box { display: grid; place-items: center; flex: none; width: 42px; height: 32px; padding: 4px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+        .rates-page .cat-brand-box img { width: 100%; height: 100%; object-fit: contain; }
+        .rates-page .cat-desc { color: var(--muted); margin-bottom: 8px; font-size: 14px; }
+        .rates-page .deal-list { border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+        .rates-page .d-card {
+          display: grid; grid-template-columns: 24px 34px minmax(0, 1fr) 58px minmax(100px, max-content) max-content;
+          grid-template-areas: "rank logo info rate price action";
+          gap: 6px 12px; align-items: center; padding: 12px 14px; line-height: 1.4;
+        }
+        .rates-page .d-card:first-child { border-radius: var(--radius) var(--radius) 0 0; }
+        .rates-page .d-card:last-child { border-radius: 0 0 var(--radius) var(--radius); }
+        .rates-page .d-card:only-child { border-radius: var(--radius); }
+        .rates-page .d-card + .d-card { border-top: 1px solid var(--line); }
+        .rates-page .d-card:hover { background: var(--box-bg); }
+        .rates-page .d-rank { grid-area: rank; text-align: center; color: var(--muted); font-size: 14px; font-weight: 700; }
+        .rates-page .d-card.is-top .d-rank { color: var(--brand-action); }
+        .rates-page .d-brand-thumb { grid-area: logo; width: 34px; height: 34px; object-fit: contain; background: var(--surface); border-radius: var(--radius); }
+        .rates-page .d-info { grid-area: info; min-width: 0; }
+        .rates-page .mall-badge { color: var(--navy-deep); font-size: 14px; font-weight: 700; }
+        .rates-page .d-name { font-weight: 700; color: var(--navy-deep); }
+        .rates-page .d-sub, .rates-page .b-chip, .rates-page .d-price-box { font-size: 14px; color: var(--muted); }
+        .rates-page .d-badges { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin-block: 3px; }
+        .rates-page .b-cond { padding-inline: 5px; border-radius: 4px; background: var(--page-bg); }
+        .rates-page .b-cond.card-deal { background: var(--box-bg); color: var(--navy-mid); font-weight: 700; }
+        .rates-page .b-top { color: var(--brand-action); font-weight: 700; }
+        .rates-page .rate-pill {
+          grid-area: rate; color: var(--brand-action); font-size: 24px; font-weight: 800;
+          text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums;
+        }
+        .rates-page .d-price-box { grid-area: price; text-align: right; font-variant-numeric: tabular-nums; }
+        .rates-page .p-now { font-size: 16px; font-weight: 800; color: var(--navy-deep); }
+        .rates-page .p-save { font-weight: 700; }
+        .rates-page .d-move-btn {
+          grid-area: action; display: flex; align-items: center; gap: 2px; min-height: 44px;
+          color: var(--brand-action); font-size: 14px; font-weight: 700; white-space: nowrap;
+        }
+        .rates-page .d-move-btn svg { width: 16px; height: 16px; flex: none; }
+        /* 사용처와 할부 상담 */
+        .rates-page .partners { padding-top: 36px; }
+        .rates-page .vou_shop { border-block: 1px solid var(--line-strong); }
+        .rates-page .vou_card {
+          display: grid; grid-template-columns: minmax(0, 1fr) max-content; gap: 8px 18px;
+          align-items: center; min-height: 44px; padding: 14px 10px;
+        }
+        .rates-page .vou_card + .vou_card { border-top: 1px solid var(--line-strong); }
+        .rates-page .vou_card:hover { background: var(--box-bg); }
+        .rates-page .v-body { display: grid; grid-template-columns: 112px minmax(0, 1fr); align-items: center; gap: 1px 14px; }
+        .rates-page .v-logo-box { grid-row: span 3; display: grid; place-items: center; width: 104px; height: 38px; padding: 5px 8px; background: var(--surface); border-radius: var(--radius); }
+        .rates-page .v-logo-box img { width: 100%; height: 28px; object-fit: contain; }
+        .rates-page .v-tag, .rates-page .vou_card p { color: var(--muted); font-size: 14px; }
+        .rates-page .vou_card h3 { font-size: 18px; }
+        .rates-page .v-foot { display: flex; align-items: center; gap: 6px; color: var(--brand-action); font-size: 14px; font-weight: 700; }
+        .rates-page #installment-banner { margin-top: 36px; background: var(--navy-deep); color: var(--surface); }
+        .rates-page .ib-inner { max-width: var(--shell); margin-inline: auto; padding: 38px var(--gutter); display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px 44px; }
+        .rates-page .ib-text h2, .rates-page .ib-card h3 { color: var(--surface); }
+        .rates-page .ib-text p { color: var(--on-dark); margin-block: 10px 14px; }
+        .rates-page .ib-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+        .rates-page .ib-nav a { border-color: var(--dark-line); }
+        .rates-page .ib-nav a:hover { background: var(--navy-mid); border-color: var(--surface); }
+        .rates-page .ib-cards { border-block: 1px solid var(--dark-line); }
+        .rates-page .ib-card { min-height: 60px; display: grid; grid-template-columns: 36px minmax(0, 1fr) 20px; gap: 2px 10px; align-items: center; padding: 10px 4px; }
+        .rates-page .ib-card + .ib-card { border-top: 1px solid var(--dark-line); }
+        .rates-page .ib-card:hover { background: var(--navy-mid); }
+        .rates-page .ib-icon { grid-area: 1 / 1 / 3 / 2; width: 36px; height: 36px; padding: 3px; display: grid; place-items: center; background: var(--surface); border-radius: var(--radius); }
+        .rates-page .ib-icon img { width: 100%; height: 30px; object-fit: contain; }
+        .rates-page .ib-arrow { grid-area: 1 / 3 / 3 / 4; width: 18px; height: 18px; }
+        .rates-page .ib-card h3 { grid-area: 1 / 2; font-size: 16px; align-self: end; }
+        .rates-page .ib-card p { grid-area: 2 / 2; align-self: start; color: var(--on-dark); font-size: 14px; }
+        .rates-page .kv-sec { margin-block: 20px; }
+        .rates-page .rates-kv-link {
+          display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 18px;
+          padding: 16px 18px; border: 1px solid var(--line-strong); border-left: 3px solid var(--po-color);
+          border-radius: var(--radius); background: var(--box-bg); color: var(--navy-deep);
+        }
+        .rates-page .rates-kv-link:hover { border-color: var(--po-color); }
+        .rates-page .rates-kv-link .left span { font-size: 14px; color: var(--muted); }
+        .rates-page .rates-kv-link .left p { font-size: 20px; font-weight: 800; line-height: 1.3; }
+        .rates-page .rates-kv-link .right { display: flex; align-items: center; gap: 4px; color: var(--brand-action); font-size: 14px; font-weight: 700; }
+        .rates-page .rates-kv-link .right svg { flex: none; }
+        @media (max-width: 960px) {
+            .rates-page .hero-inner { grid-template-columns: minmax(0, 1fr); grid-template-areas: "copy" "deals" "slides"; gap: 16px; padding-block: 26px 20px; }
+            .rates-page .hero-copy h1 { font-size: clamp(28px, 4.2vw, 40px); }
+            .rates-page :is(.hero-desc, .kgc-market-intro) { max-width: 64ch; }
+            .rates-page .sc-row { grid-template-columns: 24px 32px minmax(0, 1fr) max-content; }
+            .rates-page .calc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .rates-page .calc-out { grid-column: 1 / -1; }
+            .rates-page .ib-inner { grid-template-columns: minmax(0, 1fr); }
+        }
+        @media (max-width: 768px) {
+            .rates-page .sec-top { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+            .rates-page .d-card {
+                grid-template-columns: 16px 30px minmax(0, 1fr) max-content max-content;
+                grid-template-areas: "rank logo info rate price" ". . action action action";
+                gap: 2px 8px;
+            }
+            .rates-page .d-move-btn { justify-self: end; min-height: 28px; }
+        }
+        @media (max-width: 560px) {
+            .rates-page .hero-inner { padding-top: 18px; }
+            .rates-page .sub_title { margin-bottom: 8px; letter-spacing: .03em; }
+            .rates-page .hero-copy h1 { margin-bottom: 10px; }
+            .rates-page .hashtag_wrap { gap: 2px 10px; margin-bottom: 8px; }
+            .rates-page .hashtag svg { width: 16px; height: 16px; }
+            .rates-page .hero-btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; margin-top: 12px; }
+            .rates-page .hero-btns .h-btn { padding-inline: 4px; }
+            .rates-page .slide-dots { display: grid; grid-template-columns: .9fr 1.1fr; }
+            .rates-page .s-dot { padding-inline: 5px; }
+            .rates-page .showcase-box { padding: 12px; }
+            .rates-page .sc-head h2 { font-size: 18px; }
+            .rates-page .sc-row { grid-template-columns: 14px 24px minmax(0, 1fr) max-content; padding-inline: 0; gap: 6px; }
+            .rates-page .sc-brand-thumb { width: 24px; height: 24px; }
+            .rates-page .sc-val b { font-size: 24px; }
+            .rates-page .sc-top3 { margin-block: 8px; }
+            .rates-page .floating-brands { gap: 6px 12px; }
+            .rates-page .scroll_btn { display: grid; grid-template-columns: repeat(4, minmax(0, auto)); justify-content: space-between; gap: 2px 6px; }
+            .rates-page .scroll_btn a:last-child { margin-left: 0; }
+            .rates-page .content-sec { padding-block: 28px 14px; }
+            .rates-page .sec-top, .rates-page .ftc-bar, .rates-page .summary-wrap { margin-bottom: 14px; }
+            .rates-page .calc-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+            .rates-page .amt-pills { display: grid; grid-template-columns: 1fr 1fr; }
+            .rates-page .f-tabs { display: grid; width: 100%; grid-template-columns: 1fr 1fr; }
+            .rates-page .f-tab { padding-inline: 6px; }
+            .rates-page .d-card {
+                grid-template-columns: 16px 28px minmax(0, 1fr) minmax(0, 1fr);
+                grid-template-areas: "rank logo rate price" "info info info info" "action action action action";
+                gap: 3px 6px; padding: 8px 10px;
+            }
+            .rates-page .d-brand-thumb { width: 28px; height: 28px; }
+            .rates-page .rate-pill { justify-self: start; padding-left: 4px; }
+            .rates-page .d-price-box { white-space: nowrap; }
+            .rates-page .d-info { padding-top: 3px; border-top: 1px solid var(--line); }
+            .rates-page .d-move-btn { min-height: 22px; }
+            .rates-page .vou_card { grid-template-columns: minmax(0, 1fr); padding-inline: 0; gap: 2px; }
+            .rates-page .v-body { grid-template-columns: 72px minmax(0, 1fr); gap: 1px 8px; }
+            .rates-page .v-logo-box { width: 72px; }
+            .rates-page .v-foot { justify-self: end; }
+            .rates-page #installment-banner { margin-top: 24px; }
+            .rates-page .ib-inner { padding-block: 24px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .rates-page .hero-slide { transition: none; }
+            .rates-page .hero-ticker { overflow-x: auto; }
+            .rates-page .ticker-track { animation: none; }
         }
 
-        /* 히어로: 설명과 5종 가격을 나란히 놓고, 보조 정보는 아래에 둔다. */
-        #sec-1 .kgc-market-hero { background: var(--deal-navy); color: var(--deal-surface); }
-        #sec-1 .kgc-market-grid {
-            display: grid;
-            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-            grid-template-areas: "intro prices" "summary prices";
-            grid-template-rows: auto 1fr;
-            align-items: start;
-            gap: 22px clamp(24px, 4vw, 56px);
-            padding-block: 48px 32px;
+        /* 시세 전용 컴포넌트 — 5종 시세와 차트에 시안의 레이아웃 적용 */
+        #sec-1.rates-page { margin-top: 82px; }
+        .rates-page [id] { scroll-margin-top: 96px; }
+        .rates-page a:focus-visible, .rates-page button:focus-visible,
+        .rates-page summary:focus-visible, .rates-page [tabindex]:focus-visible {
+            outline: 2px solid var(--brand-action); outline-offset: -2px;
         }
-        #sec-1 .kgc-market-copy { grid-area: intro; }
-        #sec-1 .kgc-market-title { font-size: clamp(30px, 3.65vw, 50px); margin: 12px 0 16px; }
-        #sec-1 .kgc-market-title span { display: block; color: var(--deal-highlight); letter-spacing: inherit; }
-        #sec-1 .kgc-market-intro { max-width: 58ch; color: var(--deal-on-dark); }
-        #sec-1 :is(.kgc-live-badge, .kgc-chart-badge) {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 2px 8px;
-            border: 1px solid var(--deal-dark-line);
-            border-radius: var(--deal-radius);
-            font-size: 14px;
-            font-weight: 700;
+        .rates-page #hero-sec .showcase-box :focus-visible { outline-color: var(--brand-action); }
+        .rates-page .hero-slide--rates { background-image: url('img/seo/hero-hotdeal-1.webp'); }
+        .rates-page .hero-slide--vouchers { background-image: url('img/seo/hero-hotdeal-2.webp'); }
+        .rates-page .hero-copy h1 .cyan { display: block; }
+        @media (min-width: 961px) {
+            .rates-page .kgc-market-intro { max-width: 68ch; }
         }
-        #sec-1 .kgc-live-badge::before {
-            content: "";
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--deal-highlight);
+        .rates-page .hashtag_wrap { margin: 14px 0 0; }
+        .rates-page .hashtag svg { width: 20px; height: 20px; fill: var(--po-color-3); }
+        .rates-page .kgc-vouchers { display: none; }
+        .rates-page .kgc-time-stamp { flex: 0 1 auto; color: var(--muted); font-size: 14px; }
+        .rates-page .kgc-time-stamp svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; vertical-align: -.2em; margin-right: 4px; }
+        .rates-page .collection-status { display: block; color: var(--rate-alert); font-weight: 600; }
+        .rates-page :is(.kgc-price-legend, .kgc-market-row) {
+            display: grid; grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 1fr)) 16px;
+            align-items: center; gap: 8px; text-align: right;
         }
-        #sec-1 .kgc-vouchers { display: none; }
-        #sec-1 .kgc-market-visual { grid-area: prices; min-width: 0; }
-        #sec-1 .kgc-table-panel {
-            padding: 18px 20px;
-            border-radius: var(--deal-radius);
-            background: var(--deal-surface);
-            color: var(--deal-navy);
+        .rates-page .kgc-price-legend { padding: 6px 4px; font-weight: 700; font-size: 14px; color: var(--muted); }
+        .rates-page .kgc-legend-buy { grid-column: 2; }
+        .rates-page .kgc-market-row { padding: 4px; border-top: 1px solid var(--line); min-height: 39px; line-height: 1.25; }
+        .rates-page .kgc-market-row:hover { background: var(--box-bg); }
+        .rates-page .kgc-market-row strong { text-align: left; }
+        .rates-page .kgc-market-row :is(.kgc-row-buy, .kgc-row-sell) {
+            font-size: clamp(16px, 1.55vw, 23px); font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap;
         }
-        #sec-1 .kgc-panel-title { font-size: 20px; }
-        #sec-1 .kgc-time-stamp {
-            display: flex;
-            align-items: baseline;
-            gap: 6px;
-            margin-top: 4px;
-            color: var(--deal-muted);
-            font-size: 14px;
+        .rates-page :is(.kgc-legend-buy, .kgc-row-buy, .kgc-trend--down, .kgc-buy, .kgc-sell) { color: var(--brand-action); }
+        .rates-page .kgc-trend { font-weight: 800; }
+        .rates-page :is(.kgc-trend--up, .hist_up) { color: var(--rate-alert); }
+        .rates-page .kgc-trend--flat { color: var(--muted); }
+        .rates-page .hero-ticker[hidden] { display: none; }
+        .rates-page .ticker-group { display: flex; min-width: 100vw; justify-content: space-around; border-inline-end: 1px solid var(--dark-line); }
+        .rates-page .scroll_btn a { display: inline-flex; align-items: center; }
+        .rates-page .rates-overview {
+            display: grid; grid-template-columns: minmax(0, 1.46fr) minmax(0, 1fr);
+            gap: 22px 36px; align-items: start;
         }
-        #sec-1 .kgc-time-stamp svg {
-            width: 14px;
-            height: 14px;
-            align-self: center;
-            flex: none;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-        }
-        #sec-1 :is(.kgc-price-legend, .kgc-market-row) {
-            display: grid;
-            grid-template-columns: minmax(0, 1.1fr) repeat(2, minmax(0, 1fr)) 16px;
-            gap: 8px;
-            align-items: center;
-            padding-inline: 2px;
-        }
-        #sec-1 .kgc-price-legend {
-            margin-top: 12px;
-            padding-block: 6px;
-            border-top: 1px solid var(--deal-line);
-            font-size: 14px;
-            font-weight: 700;
-            text-align: right;
-        }
-        #sec-1 .kgc-price-legend span { white-space: nowrap; }
-        #sec-1 .kgc-legend-buy { grid-column: 2; color: var(--deal-action); }
-        #sec-1 .kgc-legend-sell { color: var(--deal-muted); }
-        #sec-1 .kgc-market-rows { border-bottom: 1px solid var(--deal-line); }
-        #sec-1 .kgc-market-row { min-height: 48px; border-top: 1px solid var(--deal-line); }
-        #sec-1 .kgc-market-row :is(.kgc-row-buy, .kgc-row-sell) {
-            text-align: right;
-            white-space: nowrap;
-            font-size: 20px;
-            font-weight: 800;
-            font-variant-numeric: tabular-nums;
-        }
-        #sec-1 .kgc-row-buy, #sec-1 .kgc-trend--down { color: var(--deal-action); }
-        #sec-1 .kgc-trend { text-align: right; font-weight: 800; }
-        #sec-1 .kgc-trend--up, #sec-1 .hist_up { color: #c0392b; }
-        #sec-1 .kgc-trend--flat { color: var(--deal-muted); }
-        #sec-1 .kgc-market-summary {
-            grid-area: summary;
-            display: grid;
-            gap: 10px;
-            font-weight: 700;
-        }
-        #sec-1 .kgc-summary-item, #sec-1 .kgc-feature { display: flex; align-items: flex-start; gap: 8px; }
-        #sec-1 :is(.kgc-summary-icon, .kgc-feature-icon) {
-            display: inline-flex;
-            flex: none;
-            color: var(--deal-highlight);
-        }
-        #sec-1 :is(.kgc-summary-icon, .kgc-feature-icon) svg {
-            width: 20px;
-            height: 20px;
-            fill: none;
-            stroke: currentColor;
-            stroke-width: 1.8;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        #sec-1 :is(.kgc-buy, .kgc-sell) { color: var(--deal-highlight); }
-        #sec-1 .kgc-feature-strip { border-top: 1px solid var(--deal-dark-line); }
-        #sec-1 .kgc-feature-bar {
-            display: grid;
-            grid-template-columns: repeat(5, minmax(0, 1fr));
-            gap: 12px 20px;
-            padding-block: 16px 18px;
-            font-size: 14px;
-            line-height: 1.45;
-        }
-        #sec-1 :is(.kgc-feature-title, .kgc-feature-desc) { display: block; }
-        #sec-1 .kgc-feature-desc { color: var(--deal-on-dark); }
+        .rates-page .hero_lead { margin-bottom: 10px; font-weight: 700; color: var(--navy-deep); }
+        .rates-page .rate_intro + .rate_intro { margin-top: 10px; }
+        .rates-page .rate-overview-copy .co-btn { margin-top: 4px; }
+        .rates-page :is(.rate_intro, .guide-rows, .deal_guide, .faq_a) a { color: var(--brand-action); text-decoration: underline; }
+        .rates-page .kgc-chart-panel { margin: 0; }
+        .rates-page .kgc-chart-heading { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+        .rates-page .kgc-chart-heading h2 { font-size: 20px; }
+        .rates-page .kgc-chart-badge { font-size: 14px; font-weight: 700; color: var(--brand-action); }
 
-        /* 본문 도입과 짧은 가격 추이, 시세 목록 및 거래소 표 */
-        #sec-1 .rates-overview {
-            display: grid;
-            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-            gap: 16px clamp(24px, 4vw, 56px);
-            align-items: start;
-            padding-top: 24px;
+        .rates-page .kgc-market-summary, .rates-page .kgc-feature-bar { display: grid; }
+        .rates-page .kgc-market-summary { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 22px; }
+        .rates-page .kgc-feature-bar { grid-template-columns: repeat(5, minmax(0, 1fr)); border-block: 1px solid var(--line); }
+        .rates-page :is(.kgc-feature, .kgc-summary-item) { display: flex; gap: 8px; align-items: flex-start; padding: 12px 10px; }
+        .rates-page .kgc-feature-text > * { display: block; }
+        .rates-page :is(.kgc-feature-desc, .rate_intro) { color: var(--muted); }
+        .rates-page .kgc-feature-desc { font-size: 14px; }
+        .rates-page :is(.kgc-feature-icon, .kgc-summary-icon) svg { width: 20px; height: 20px; fill: none; stroke: var(--brand-action); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+        .rates-page .rate_card {
+            display: grid; grid-template-columns: minmax(0, .8fr) repeat(2, minmax(0, 1fr));
+            align-items: center; gap: 6px 16px; padding: 12px 14px;
         }
-        #sec-1 .hero_lead { margin-bottom: 10px; font-weight: 700; }
-        #sec-1 .rate_intro { color: var(--deal-muted); }
-        #sec-1 .rate_intro + .rate_intro { margin-top: 10px; }
-        #sec-1 :is(.rate_intro, .deal_guide, .faq_a) a { color: var(--deal-action); text-decoration: underline; }
-        #sec-1 :is(.kgc-chart-panel, .rate_cards, .rate_scroll, .hist_chart_box) {
-            min-width: 0;
-            background: var(--deal-surface);
-            border: 1px solid var(--deal-line);
-            border-radius: var(--deal-radius);
+        .rates-page .rate_card + .rate_card { border-top: 1px solid var(--line); }
+        .rates-page .rate_card:hover { background: var(--box-bg); }
+        .rates-page .rc_brand, .rates-page .rc_row b { color: var(--navy-deep); font-weight: 800; }
+        .rates-page .rc_row { display: grid; grid-template-columns: max-content max-content minmax(0, 1fr); align-items: baseline; gap: 2px 10px; }
+        .rates-page .rc_row b { font-variant-numeric: tabular-nums; }
+        .rates-page :is(.rc_label, .rc_shop, .rate_legend) { font-size: 14px; }
+        .rates-page .rc_label { font-weight: 700; }
+        .rates-page :is(.rc_label.buy, .rc_row:has(.buy) b, .c_buy, .rate_legend .lb) { color: var(--brand-action); }
+        .rates-page :is(.rc_shop, .rate_legend, .rate_table .area, .rate_table .na) { color: var(--muted); }
+        .rates-page .rate_scroll { margin-bottom: 0; }
+        .rates-page .rate_table { min-width: 640px; }
+        .rates-page .rate_table :is(.area, .c_buy, .c_sell) { display: block; }
+        .rates-page .rate_table :is(.c_buy, .c_sell) { white-space: nowrap; }
+        .rates-page .rate_table .c_buy { font-weight: 800; }
+        .rates-page .rate_table th a { display: inline-flex; align-items: center; min-height: 44px; color: var(--navy-deep); font-weight: 700; }
+        .rates-page .rate_table th a:hover { color: var(--brand-action); text-decoration: underline; }
+        .rates-page .rate_legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; }
+        .rates-page .rate_legend i { font-style: normal; font-weight: 700; }
+        .rates-page .hist_chart_box { padding: clamp(12px, 2vw, 24px); margin-bottom: 0; }
+        .rates-page .rates-reading { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 16px 32px; align-items: start; }
+        .rates-page .seo_figure img { width: 100%; height: auto; border-radius: var(--radius); border: 1px solid var(--line); }
+        .rates-page .seo_labels { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 10px; margin-top: 8px; color: var(--muted); font-size: 14px; }
+        .rates-page .seo_labels li { border-inline-start: 2px solid var(--line-strong); padding-inline-start: 8px; }
+        .rates-page .guide-rows p { min-height: 44px; padding: 12px 14px; margin: 0; color: var(--muted); }
+        .rates-page .guide-rows p + p, .rates-page .faq_item + .faq_item { border-top: 1px solid var(--line); }
+        .rates-page .guide-rows b { color: var(--navy-deep); }
+        .rates-page .faq_item[open], .rates-page .faq_item summary:hover { background: var(--box-bg); }
+        .rates-page .deal_guide { margin-block: 22px 0; }
+        .rates-page .rates-kv-link .right p { display: flex; flex-wrap: wrap; gap: 4px; }
+        .rates-page .rates-kv-link .right span { color: inherit; }
+
+        @media (max-width: 970px) {
+            #sec-1.rates-page { margin-top: 76px; }
         }
-        #sec-1 .kgc-chart-panel { padding: 16px 20px; }
-        #sec-1 .kgc-chart-heading {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 4px 12px;
+        @media (max-width: 960px) {
+            .rates-page .rates-overview { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 18px; }
+            .rates-page .kgc-feature-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .rates-page .rc_row { grid-template-columns: max-content minmax(0, 1fr); }
+            .rates-page .rc_shop { grid-column: 2; }
         }
-        #sec-1 .kgc-chart-badge { border-color: var(--deal-line-strong); color: var(--deal-action); }
-        #sec-1 .kgc-chart { display: block; width: 100%; height: auto; max-height: 162px; }
-        #sec-1 .kgc-chart-grid line { stroke: var(--deal-line); stroke-dasharray: 3 4; }
-        #sec-1 .kgc-chart-area { fill: var(--po-color); opacity: .08; }
-        #sec-1 .kgc-chart-line { fill: none; stroke: var(--deal-action); stroke-width: 2; }
-        #sec-1 .kgc-chart-point { fill: var(--deal-surface); stroke: var(--deal-action); stroke-width: 1.5; }
-        #sec-1 .kgc-chart-time {
+        @media (max-width: 768px) {
+            .rates-page :is(.rates-reading, .rates-overview) { grid-template-columns: minmax(0, 1fr); }
+            .rates-page .hist_plot { overflow-x: auto; padding-bottom: 6px; }
+            .rates-page .hist_svg { min-width: 720px; }
+            .rates-page .hist_period { flex-basis: 100%; }
+            .rates-page .hist_stat { padding-inline: 6px; }
+        }
+        @media (max-width: 560px) {
+            #sec-1.rates-page { margin-top: 66px; }
+            .rates-page [id] { scroll-margin-top: 76px; }
+            .rates-page .scroll_btn { display: flex; column-gap: 12px; }
+            .rates-page .scroll_btn a:last-child { margin-inline-start: auto; }
+            .rates-page .hero-copy h1 .cyan { display: inline; }
+            .rates-page .kgc-market-intro { font-size: 15px; line-height: 1.55; }
+            .rates-page .hashtag_wrap { margin-top: 8px; }
+            .rates-page .hashtag { font-size: 13px; }
+            .rates-page .hashtag svg { width: 16px; height: 16px; }
+            .rates-page .kgc-market-row, .rates-page .kgc-price-legend { gap: 4px; }
+            .rates-page .kgc-feature-bar, .rates-page .kgc-market-summary, .rates-page .rate_card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .rates-page .rc_brand { grid-column: 1 / -1; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .rates-page .ticker-group[aria-hidden="true"] { display: none; }
+        }
+
+        /* 기존 시세 차트와 FAQ 인터랙션 */
+        .rates-page .kgc-chart { display: block; width: 100%; height: auto; max-height: 162px; }
+        .rates-page .kgc-chart-grid line { stroke: var(--line); stroke-dasharray: 3 4; }
+        .rates-page .kgc-chart-area { fill: var(--po-color); opacity: .08; }
+        .rates-page .kgc-chart-line { fill: none; stroke: var(--brand-action); stroke-width: 2; }
+        .rates-page .kgc-chart-point { fill: var(--surface); stroke: var(--brand-action); stroke-width: 1.5; }
+        .rates-page .kgc-chart-time {
             display: flex;
             justify-content: space-between;
             gap: 4px;
-            color: var(--deal-muted);
+            color: var(--muted);
             font-size: 14px;
             font-variant-numeric: tabular-nums;
         }
-        #sec-1 .deal_block_title {
-            display: grid;
-            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-            align-items: end;
-            gap: 4px 24px;
-            margin-top: 42px;
-            padding-bottom: 14px;
-        }
-        #sec-1 .deal_block_title span { color: var(--deal-muted); font-size: 14px; }
-        #sec-1 .rate_card {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) repeat(2, minmax(0, 1.45fr));
-            gap: 8px clamp(12px, 2vw, 28px);
-            align-items: center;
-            padding: 12px 16px;
-        }
-        #sec-1 .rate_card + .rate_card { border-top: 1px solid var(--deal-line); }
-        #sec-1 .rc_brand { font-weight: 800; }
-        #sec-1 .rc_row {
-            display: grid;
-            grid-template-columns: max-content max-content minmax(0, 1fr);
-            align-items: baseline;
-            gap: 4px 8px;
-        }
-        #sec-1 .rc_row b { font-variant-numeric: tabular-nums; }
-        #sec-1 :is(.rc_label, .rc_shop) { font-size: 14px; }
-        #sec-1 .rc_label { font-weight: 700; }
-        #sec-1 :is(.rc_label.buy, .c_buy, .rate_legend .lb) { color: var(--deal-action); }
-        #sec-1 :is(.rc_label.sell, .rc_shop, .c_sell, .rate_legend, .rate_table .area, .rate_table .na) { color: var(--deal-muted); }
-        #sec-1 .rate_notice {
-            margin-bottom: 12px;
-            padding: 10px 14px;
-            border: 1px solid var(--deal-line);
-            border-inline-start: 3px solid var(--po-color);
-            border-radius: var(--deal-radius);
-            background: var(--deal-tint);
-            font-size: 14px;
-        }
-        #sec-1 .rate_scroll { overflow-x: auto; }
-        #sec-1 .rate_table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: 14px; }
-        #sec-1 .rate_table :is(th, td) { padding: 10px 12px; text-align: center; }
-        #sec-1 .rate_table thead { background: var(--deal-navy); color: var(--deal-surface); }
-        #sec-1 .rate_table tr > :first-child { text-align: left; }
-        #sec-1 .rate_table tbody tr + tr { border-top: 1px solid var(--deal-line); }
-        #sec-1 .rate_table tbody tr:nth-child(even) { background: var(--deal-tint); }
-        #sec-1 .rate_table a { color: var(--deal-navy); font-weight: 700; }
-        #sec-1 .rate_table a:hover { color: var(--deal-action); text-decoration: underline; }
-        #sec-1 .rate_table :is(.area, .c_buy, .c_sell) { display: block; }
-        #sec-1 .rate_table :is(.c_buy, .c_sell) { white-space: nowrap; font-variant-numeric: tabular-nums; }
-        #sec-1 .rate_table .c_buy { font-weight: 800; }
-        #sec-1 .rate_legend {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2px 16px;
-            margin-top: 8px;
-            font-size: 14px;
-        }
-        #sec-1 .rate_legend i { font-style: normal; font-weight: 700; }
-
-        /* 30일 차트 및 기존 툴팁·등장 효과 */
-        #sec-1 .hist_chart_box { padding: 16px 20px; }
-        #sec-1 .hist_legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 8px; }
-        #sec-1 .hist_key { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
-        #sec-1 .hist_key i, #sec-1 .hist_tip i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
-        #sec-1 .hist_val { font-weight: 700; font-variant-numeric: tabular-nums; }
-        #sec-1 .hist_key em { font-style: normal; font-weight: 800; }
-        #sec-1 .hist_down { color: var(--deal-action); }
-        #sec-1 :is(.hist_flat, .hist_period, .hist_gapnote, .hist_stats_txt, .hist_note, .hist_empty) { color: var(--deal-muted); }
-        #sec-1 :is(.hist_period, .hist_gapnote, .hist_stats_txt, .hist_note, .hist_empty) { font-size: 14px; }
-        #sec-1 .hist_period { margin-inline-start: auto; }
-        #sec-1 .hist_plot { position: relative; }
-        #sec-1 .hist_svg { width: 100%; height: auto; display: block; }
-        #sec-1 .hist_svg :is(.hist_axis, .hist_gaptext) { font-size: 14px; fill: var(--deal-muted); }
-        #sec-1 .hist_svg .hist_grid { stroke: var(--deal-line); stroke-dasharray: 3 5; }
-        #sec-1 .hist_svg .hist_gapband { fill: var(--deal-tint); }
-        #sec-1 .hist_svg .hist_gapline { stroke-width: 1.6; stroke-dasharray: 2 5; opacity: .45; }
-        #sec-1 .hist_pulse { transform-box: fill-box; transform-origin: center; opacity: .35; }
-        #sec-1 .hist_ready .hist_line { stroke-dasharray: 1; stroke-dashoffset: 1; }
-        #sec-1 .hist_ready :is(.hist_area, .hist_end, .hist_pulse) { opacity: 0; }
-        #sec-1 .hist_in .hist_line { animation: ratesHistDraw 1.6s cubic-bezier(.45, 0, .2, 1) calc(var(--d) * .25s) forwards; }
-        #sec-1 .hist_in .hist_area { animation: ratesHistFade .9s ease calc(1s + var(--d) * .25s) forwards; }
-        #sec-1 .hist_in .hist_end { animation: ratesHistFade .3s ease 1.7s forwards; }
-        #sec-1 .hist_in .hist_pulse { animation: ratesHistPulse 2.4s ease-out 2s infinite; }
-        #sec-1 .hist_done .hist_line { stroke-dasharray: none; stroke-dashoffset: 0; }
-        #sec-1 .hist_done :is(.hist_area, .hist_end) { opacity: 1; }
+        .rates-page .hist_legend { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; margin-bottom: 8px; }
+        .rates-page .hist_key { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; }
+        .rates-page .hist_key i, .rates-page .hist_tip i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+        .rates-page .hist_val { font-weight: 700; font-variant-numeric: tabular-nums; }
+        .rates-page .hist_key em { font-style: normal; font-weight: 800; }
+        .rates-page .hist_down { color: var(--brand-action); }
+        .rates-page :is(.hist_flat, .hist_period, .hist_gapnote, .hist_stats_txt, .hist_note, .hist_empty) { color: var(--muted); }
+        .rates-page :is(.hist_period, .hist_gapnote, .hist_stats_txt, .hist_note, .hist_empty) { font-size: 14px; }
+        .rates-page .hist_period { margin-inline-start: auto; }
+        .rates-page .hist_plot { position: relative; }
+        .rates-page .hist_svg { width: 100%; height: auto; display: block; }
+        .rates-page .hist_svg :is(.hist_axis, .hist_gaptext) { font-size: 14px; fill: var(--muted); }
+        .rates-page .hist_svg .hist_grid { stroke: var(--line); stroke-dasharray: 3 5; }
+        .rates-page .hist_svg .hist_gapband { fill: var(--box-bg); }
+        .rates-page .hist_svg .hist_gapline { stroke-width: 1.6; stroke-dasharray: 2 5; opacity: .45; }
+        .rates-page .hist_pulse { transform-box: fill-box; transform-origin: center; opacity: .35; }
+        .rates-page .hist_ready .hist_line { stroke-dasharray: 1; stroke-dashoffset: 1; }
+        .rates-page .hist_ready :is(.hist_area, .hist_end, .hist_pulse) { opacity: 0; }
+        .rates-page .hist_in .hist_line { animation: ratesHistDraw 1.6s cubic-bezier(.45, 0, .2, 1) calc(var(--d) * .25s) forwards; }
+        .rates-page .hist_in .hist_area { animation: ratesHistFade .9s ease calc(1s + var(--d) * .25s) forwards; }
+        .rates-page .hist_in .hist_end { animation: ratesHistFade .3s ease 1.7s forwards; }
+        .rates-page .hist_in .hist_pulse { animation: ratesHistPulse 2.4s ease-out 2s infinite; }
+        .rates-page .hist_done .hist_line { stroke-dasharray: none; stroke-dashoffset: 0; }
+        .rates-page .hist_done :is(.hist_area, .hist_end) { opacity: 1; }
         @keyframes ratesHistDraw { to { stroke-dashoffset: 0; } }
         @keyframes ratesHistFade { to { opacity: 1; } }
         @keyframes ratesHistPulse { from { transform: scale(.6); opacity: .45; } to { transform: scale(3); opacity: 0; } }
-        #sec-1 .hist_cursor { stroke: var(--deal-muted); stroke-dasharray: 4 4; pointer-events: none; }
-        #sec-1 .hist_tip {
+        .rates-page .hist_cursor { stroke: var(--muted); stroke-dasharray: 4 4; pointer-events: none; }
+        .rates-page .hist_tip {
             position: absolute;
             top: 0;
             z-index: 3;
             padding: 8px 12px;
-            border-radius: var(--deal-radius);
-            background: var(--deal-navy);
-            color: var(--deal-surface);
+            border-radius: var(--radius);
+            background: var(--navy-deep);
+            color: var(--surface);
             font-size: 14px;
             transform: translateX(-50%);
             pointer-events: none;
             white-space: nowrap;
         }
-        #sec-1 .hist_tip b { display: block; margin-bottom: 2px; color: var(--deal-on-dark); }
-        #sec-1 .hist_tip span { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
-        #sec-1 .hist_stats {
+        .rates-page .hist_tip b { display: block; margin-bottom: 2px; color: var(--on-dark); }
+        .rates-page .hist_tip span { display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+        .rates-page .hist_stats {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
             margin-block: 12px;
-            border-block: 1px solid var(--deal-line);
+            border-block: 1px solid var(--line);
             font-size: 14px;
         }
-        #sec-1 .hist_stat { padding: 8px 12px; }
-        #sec-1 .hist_stat + .hist_stat { border-inline-start: 1px solid var(--deal-line); }
-        #sec-1 .hist_stat b { display: block; margin-bottom: 4px; }
-        #sec-1 .hist_stat span { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 4px; }
-        #sec-1 .hist_stat i { color: var(--deal-muted); font-style: normal; }
-        #sec-1 .hist_note { margin-top: 8px; }
+        .rates-page .hist_stat { padding: 8px 12px; }
+        .rates-page .hist_stat + .hist_stat { border-inline-start: 1px solid var(--line); }
+        .rates-page .hist_stat b { display: block; margin-bottom: 4px; }
+        .rates-page .hist_stat span { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 4px; }
+        .rates-page .hist_stat i { color: var(--muted); font-style: normal; }
+        .rates-page .hist_note { margin-top: 8px; }
 
         /* 시세 읽는 법, 집계 방법, FAQ */
-        #sec-1 .rates-reading {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
-            align-items: start;
-            gap: 16px 32px;
-        }
-        #sec-1 .seo_figure { margin: 0; }
-        #sec-1 .seo_figure img {
-            display: block;
-            width: 100%;
-            height: auto;
-            border: 1px solid var(--deal-line);
-            border-radius: var(--deal-radius);
-        }
-        #sec-1 .seo_labels {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 4px 12px;
-            margin-top: 8px;
-            font-size: 14px;
-            color: var(--deal-muted);
-        }
-        #sec-1 .seo_labels li { border-inline-start: 2px solid var(--deal-line-strong); padding-inline-start: 8px; }
-        #sec-1 .rates-reading .rate_intro + .rate_intro {
-            padding-top: 10px;
-            border-top: 1px solid var(--deal-line);
-        }
-        #sec-1 .rates-reading b { color: var(--deal-navy); }
-        #sec-1 .seo_method {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-            gap: 8px 32px;
-            margin-top: 48px;
-            border-block: 1px solid var(--deal-line);
-            padding-block: 22px;
-        }
-        #sec-1 .seo_method .deal_block_title { display: block; margin: 0; padding: 0; }
-        #sec-1 .seo_copy { color: var(--deal-muted); }
-        #sec-1 .faq_list { border-top: 2px solid var(--deal-navy); }
-        #sec-1 .faq_item { border-bottom: 1px solid var(--deal-line); background: var(--deal-surface); }
-        #sec-1 .faq_item[open], #sec-1 .faq_item summary:hover { background: var(--deal-tint); }
-        #sec-1 .faq_item summary {
+        .rates-page .faq_item summary {
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -639,91 +831,15 @@
             font-weight: 700;
             transition: background-color .16s;
         }
-        #sec-1 .faq_item summary::-webkit-details-marker { display: none; }
-        #sec-1 .faq_item summary::after { content: "+"; color: var(--deal-action); font-size: 20px; }
-        #sec-1 .faq_item[open] summary::after { content: "−"; }
-        #sec-1 .faq_a { margin: 0; padding: 0 14px 14px; color: var(--deal-muted); }
-        #sec-1 .sub_body.deal_guide {
-            display: block;
-            margin-top: 24px;
-            padding: 14px 0 0;
-            border-top: 1px solid var(--deal-line);
-            border-radius: 0;
-            background: transparent;
-            color: var(--deal-muted);
-            font-size: 14px;
-            line-height: 1.65;
-            text-align: left;
-        }
-        #sec-1 .deal_guide p { width: auto; margin: 0; }
-        #sec-1 .deal_guide p + p { margin-top: 8px; }
+        .rates-page .faq_item summary::-webkit-details-marker { display: none; }
+        .rates-page .faq_item summary::after { content: "+"; color: var(--brand-action); font-size: 20px; }
+        .rates-page .faq_item[open] summary::after { content: "−"; }
+        .rates-page .faq_a { margin: 0; padding: 0 14px 14px; color: var(--muted); }
 
-        #sec-2 { margin-block: 24px 44px; }
-        #sec-2 .kv_work_btn {
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px 16px;
-            min-height: 44px;
-            margin-top: 0;
-            padding: 14px 16px;
-            border: 1px solid var(--deal-line);
-            border-inline-start: 3px solid var(--po-color);
-            border-radius: var(--deal-radius);
-            background: var(--deal-tint);
-            color: var(--deal-navy);
-            font: inherit;
-        }
-        #sec-2 .kv_work_btn:hover { background: var(--deal-line); }
-        #sec-2 .kv_work_btn .center.line { display: none; }
-        #sec-2 .kv_work_btn :is(.left p, .right p) { margin: 0; font: 700 16px/1.45 Pretendard, sans-serif; }
-        #sec-2 .kv_work_btn :is(.left span, .right span) { display: inline; color: inherit; font-size: 14px; }
-        #sec-2 .kv_work_btn rt { font-size: 14px; }
-        #sec-2 .kv_work_btn .right { position: static; color: var(--deal-action); }
-        #sec-2 .kv_work_btn .arrow { width: 16px; height: 16px; }
-
-        @media (max-width: 970px) {
-            #sec-1 .kgc-market-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                column-gap: 24px;
-                padding-top: 28px;
-            }
-            #sec-1 .kgc-table-panel, #sec-1 .kgc-chart-panel { padding-inline: 14px; }
-            #sec-1 .kgc-market-row :is(.kgc-row-buy, .kgc-row-sell) { font-size: 18px; }
-            #sec-1 .kgc-feature-bar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-            #sec-1 .rc_row { grid-template-columns: max-content minmax(0, 1fr); }
-            #sec-1 .rc_shop { grid-column: 2; }
-            #sec-1 .hist_plot { overflow-x: auto; padding-bottom: 6px; }
-            #sec-1 .hist_svg { min-width: 720px; }
-        }
-        @media (max-width: 720px) {
-            #sec-1 .kgc-market-grid {
-                grid-template-columns: minmax(0, 1fr);
-                grid-template-areas: "intro" "prices" "summary";
-                gap: 16px;
-                padding-block: 22px 20px;
-            }
-        }
-        @media (max-width: 640px) {
-            #sec-1 .kgc-market-title { margin: 8px 0 10px; }
-            #sec-1 .kgc-market-intro { line-height: 1.55; }
-            #sec-1 .kgc-table-panel { padding-block: 12px; }
-            #sec-1 :is(.kgc-price-legend, .kgc-market-row) { gap: 5px; }
-            #sec-1 .kgc-market-row { min-height: 42px; }
-            #sec-1 .kgc-feature-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            #sec-1 :is(.rates-overview, .rates-reading, .seo_method, .deal_block_title) { grid-template-columns: minmax(0, 1fr); }
-            #sec-1 .deal_block_title { margin-top: 32px; }
-            #sec-1 .seo_method { margin-top: 34px; }
-            #sec-1 .rate_card { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            #sec-1 .rc_brand { grid-column: 1 / -1; }
-            #sec-1 .rate_table :is(th, td) { padding-inline: 8px; }
-            #sec-1 .hist_chart_box { padding-inline: 12px; }
-            #sec-1 .hist_period { flex-basis: 100%; }
-            #sec-1 .hist_stat { padding-inline: 6px; }
-        }
         @media (prefers-reduced-motion: reduce) {
-            #sec-1 .hist_ready .hist_line { stroke-dasharray: none; stroke-dashoffset: 0; }
-            #sec-1 .hist_ready :is(.hist_area, .hist_end) { opacity: 1; }
-            #sec-1 .hist_in :is(.hist_line, .hist_area, .hist_end, .hist_pulse) { animation: none; }
+            .rates-page .hist_ready .hist_line { stroke-dasharray: none; stroke-dashoffset: 0; }
+            .rates-page .hist_ready :is(.hist_area, .hist_end) { opacity: 1; }
+            .rates-page .hist_in :is(.hist_line, .hist_area, .hist_end, .hist_pulse) { animation: none; }
         }
     </style>
     <script src="/js/chat-track.js" defer></script>
@@ -747,8 +863,8 @@
     <header>
         <div id="gnb">
             <div class="pc_navi_wrap row_c padding_LR">
-                <div class="logo"><a href="/" aria-label="한국상품권협회 홈"><img class="pc_logo" src="img/logo/logo.png" alt="한국상품권협회 로고">
-                    <img class="pc_logo_white" src="img/logo/logo_white.png" alt="한국상품권협회 로고"></a></div><!-- logo -->
+                <div class="logo"><a href="/" aria-label="한국상품권협회 홈"><img class="pc_logo" src="img/logo/logo.png" width="1061" height="182" alt="한국상품권협회 로고">
+                    <img class="pc_logo_white" src="img/logo/logo_white.png" width="500" height="74" alt="한국상품권협회 로고"></a></div><!-- logo -->
 
                 <ul class="menu">
                     <li class="main-menu has-submenu">
@@ -817,7 +933,7 @@
 
                 <a href="https://koreagiftcard.channel.io/home?page=시세-헤더" target="_blank"
                     class="navi_btn">
-                    <img src="img/talk_icon.svg" alt="말풍선 아이콘">
+                    <img src="img/talk_icon.svg" width="20" height="20" alt="말풍선 아이콘">
                     <p>채널톡 상담</p>
                 </a><!-- nav btn -->
 
@@ -826,17 +942,17 @@
             <div class="mob_navi_wrap padding_LR">
                 <div class="logo">
                     <a href="/" class="mob_logo">
-                        <img src="img/logo/logo.png" alt="한국상품권협회 로고">
+                        <img src="img/logo/logo.png" width="1061" height="182" alt="한국상품권협회 로고">
                     </a>
                     <a href="/" class="mob_logo_white">
-                        <img src="img/logo/logo_white.png" alt="한국상품권협회 로고">
+                        <img src="img/logo/logo_white.png" width="500" height="74" alt="한국상품권협회 로고">
                     </a>
                 </div><!-- logo -->
 
                 <div class="mob_nav_btn">
                     <a href="https://koreagiftcard.channel.io/home?page=시세-헤더" target="_blank"
                         class="navi_btn">
-                        <img src="img/talk_icon.svg" alt="말풍선 아이콘">
+                        <img src="img/talk_icon.svg" width="20" height="20" alt="말풍선 아이콘">
                     </a><!-- nav btn -->
 
                     <div class="menu-button">
@@ -852,13 +968,8 @@
         </div><!-- gnb -->
     </header>
 
-        <section id="sec-1" class="row_c padding_LR">
-            <!-- ===== 시세 메인 배너 =====
-                 시세 5행·차트·기준 시각은 프리렌더 마커로 실제 데이터가 채워진다.
-                 마크업을 바꿀 때는 collect_rates.py 의 build_hero_table/
-                 build_hero_chart/build_hero_chart_time 과 하단 JS 렌더러를
-                 반드시 함께 고칠 것(한쪽만 고치면 크롤러와 사용자가 다른 화면을 본다). -->
-        <section class="kgc-market-hero" aria-labelledby="kgc-market-title">
+    <main id="sec-1" class="rates-page">
+        <section id="hero-sec" aria-labelledby="kgc-market-title">
             <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
                 <defs>
                     <symbol id="kgc-icon-chart" viewBox="0 0 24 24">
@@ -892,19 +1003,29 @@
                     </symbol>
                 </defs>
             </svg>
+            <div class="hero-slides" aria-hidden="true">
+                <div class="hero-slide hero-slide--rates active"></div>
+                <div class="hero-slide hero-slide--vouchers"></div>
+            </div>
+            <div class="hero-overlay" aria-hidden="true"></div>
 
-            <div class="kgc-market-grid">
-                <div class="kgc-market-copy">
-                    <div class="kgc-live-badge">실시간 업데이트</div>
-
-                    <h1 class="kgc-market-title" id="kgc-market-title">
-                        백화점
-                        <span>상품권 시세</span>
-                    </h1>
+            <div class="hero-inner row_c padding_LR">
+                <div class="hero-copy">
+                    <span class="sub_title"><i class="live-dot" aria-hidden="true"></i> KOREA GIFT CARD ASSOCIATION · GIFT CARD RATES</span>
+                    <h1 id="kgc-market-title">백화점 <span class="cyan">상품권 시세</span></h1>
                     <p class="kgc-market-intro">백화점 상품권 시세는 신세계·롯데·현대·갤러리아·AK 상품권 10만원권을 사고팔 때의 가격입니다. 한국상품권협회가 명동 상품권 거래소들이 공시한 살때·팔때 가격을 매시간 모아 검증한 뒤 종류별로 정리합니다. 아래에서 오늘의 최저 살때·최고 팔때 가격과 최근 30일 흐름을 확인할 수 있습니다.</p>
+                    <div class="hashtag_wrap">
+                        <div class="hashtag"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M389-267 195-460l51-52 143 143 325-324 51 51-376 375Z"/></svg><p>백화점 상품권 10만원권 기준</p></div>
+                        <div class="hashtag"><svg viewBox="0 -960 960 960" aria-hidden="true"><path d="M389-267 195-460l51-52 143 143 325-324 51 51-376 375Z"/></svg><p>거래소 공시 가격 매시간 집계</p></div>
+                    </div>
+                    <div class="hero-btns">
+                        <a href="#rates-summary" class="h-btn outline">시세 표 보기</a>
+                        <a href="https://koreagiftcard.channel.io/home?page=시세-히어로" target="_blank" rel="noopener" class="h-btn solid">채널톡 문의하기</a>
+                        <a href="/백화점상품권-할부구매" class="h-btn ghost">백화점상품권 할부 구매</a>
+                    </div>
                 </div>
 
-                <div class="kgc-market-visual" aria-label="백화점 상품권 시세 비교">
+                <aside class="showcase-box" aria-labelledby="rates-board-title">
                     <div class="kgc-vouchers" aria-hidden="true">
                         <div class="kgc-voucher kgc-voucher--shinsegae">
                             <span class="kgc-voucher-brand">SHINSEGAE</span>
@@ -923,67 +1044,79 @@
                         </div>
                         <div class="kgc-gift-box"><i class="kgc-gift-ribbon"></i></div>
                     </div>
-
-                    <div class="kgc-table-panel">
-                        <h2 class="kgc-panel-title">주요 백화점 시세 비교</h2>
-                        <div class="kgc-time-stamp">
-                            <svg viewBox="0 0 24 24" aria-hidden="true">
-                                <circle cx="12" cy="12" r="8" /><path d="M12 7v5l3 2" />
-                            </svg>
-                            <time id="ratesUpdatedAt"><!--PR:ratesUpdatedAt-->2026-12-03 19:47 기준<!--/PR:ratesUpdatedAt--></time>
-                        </div>
+                    <div class="sc-head">
+                        <h2 id="rates-board-title">주요 백화점 시세 비교</h2>
+                        <small class="kgc-time-stamp">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg><time id="ratesUpdatedAt"><!--PR:ratesUpdatedAt-->2026-12-02 18:02 기준<!--/PR:ratesUpdatedAt--></time>
+                        </small>
+                    </div>
+                    <div class="sc-top3">
                         <div class="kgc-price-legend" aria-label="가격 구분">
                             <span class="kgc-legend-buy">살 때(최저가)</span>
                             <span class="kgc-legend-sell">팔 때(최고가)</span>
                         </div>
                         <div class="kgc-market-rows" id="heroBoard"><!--PR:heroBoard--><div class="kgc-market-row"><strong>신세계</strong><span class="kgc-row-buy" aria-label="살 때 최저 96,100원">96,100원</span><span class="kgc-row-sell" aria-label="팔 때 최고 96,050원">96,050원</span><span class="kgc-trend kgc-trend--flat" aria-label="보합">–</span></div><div class="kgc-market-row"><strong>롯데</strong><span class="kgc-row-buy" aria-label="살 때 최저 96,300원">96,300원</span><span class="kgc-row-sell" aria-label="팔 때 최고 96,270원">96,270원</span><span class="kgc-trend kgc-trend--flat" aria-label="보합">–</span></div><div class="kgc-market-row"><strong>현대</strong><span class="kgc-row-buy" aria-label="살 때 최저 96,450원">96,450원</span><span class="kgc-row-sell" aria-label="팔 때 최고 96,470원">96,470원</span><span class="kgc-trend kgc-trend--flat" aria-label="보합">–</span></div><div class="kgc-market-row"><strong>갤러리아</strong><span class="kgc-row-buy" aria-label="살 때 최저 96,500원">96,500원</span><span class="kgc-row-sell" aria-label="팔 때 최고 96,450원">96,450원</span><span class="kgc-trend kgc-trend--flat" aria-label="보합">–</span></div><div class="kgc-market-row"><strong>AK</strong><span class="kgc-row-buy" aria-label="살 때 최저 95,700원">95,700원</span><span class="kgc-row-sell" aria-label="팔 때 최고 94,500원">94,500원</span><span class="kgc-trend kgc-trend--flat" aria-label="보합">–</span></div><!--/PR:heroBoard--></div>
                     </div>
-                </div>
-                <div class="kgc-market-summary" aria-label="주요 기능">
-                    <div class="kgc-summary-item">
-                        <span class="kgc-summary-icon" aria-hidden="true">
-                            <svg><use href="#kgc-icon-chart"></use></svg>
-                        </span>
-                        <span>거래소별 실시간 시세 비교</span>
+                    <a class="showcase-cta" href="https://koreagiftcard.channel.io/home?page=시세-쇼케이스" target="_blank" rel="noopener">
+                        <span>대량 매입·할부 상담하기</span><span aria-hidden="true">→</span>
+                    </a>
+                    <div class="floating-brands">
+                        <span class="fb-chip"><img src="img/seo/brands/shinsegae.webp" alt="신세계" width="400" height="233" decoding="async"></span>
+                        <span class="fb-chip"><img src="img/seo/brands/lotte.webp" alt="롯데" width="400" height="400" decoding="async"></span>
+                        <span class="fb-chip"><img src="img/seo/brands/hyundai.webp" alt="현대" width="400" height="400" decoding="async"></span>
                     </div>
-                    <div class="kgc-summary-item">
-                        <span class="kgc-summary-icon" aria-hidden="true">
-                            <svg><use href="#kgc-icon-search"></use></svg>
-                        </span>
-                        <span>최저 <b class="kgc-buy">살 때</b> · 최고 <b class="kgc-sell">팔 때</b> 한눈에 확인</span>
-                    </div>
+                </aside>
+                <div class="slide-dots" role="group" aria-label="히어로 배경 선택">
+                    <button type="button" class="s-dot active" aria-pressed="true">01 백화점 상품권 시세</button>
+                    <button type="button" class="s-dot" aria-pressed="false">02 백화점·모바일 상품권</button>
                 </div>
             </div>
 
-            <div class="kgc-feature-strip">
-                <div class="kgc-feature-bar" aria-label="상품권 시세 서비스 장점">
-                    <div class="kgc-feature">
-                        <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-shield"></use></svg></span>
-                        <span class="kgc-feature-text"><b class="kgc-feature-title">신뢰할 수 있는 시세</b><span class="kgc-feature-desc">거래소 공시가 기반 제공</span></span>
-                    </div>
-                    <div class="kgc-feature">
-                        <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-clock"></use></svg></span>
-                        <span class="kgc-feature-text"><b class="kgc-feature-title">매시간 시세 반영</b><span class="kgc-feature-desc">자동으로 다시 수집</span></span>
-                    </div>
-                    <div class="kgc-feature">
-                        <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-scale"></use></svg></span>
-                        <span class="kgc-feature-text"><b class="kgc-feature-title">최저가 · 최고가 비교</b><span class="kgc-feature-desc">살 때와 팔 때 가격을 한눈에</span></span>
-                    </div>
-                    <div class="kgc-feature">
-                        <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-phone"></use></svg></span>
-                        <span class="kgc-feature-text"><b class="kgc-feature-title">간편한 가격 확인</b><span class="kgc-feature-desc">언제 어디서나 손쉽게</span></span>
-                    </div>
-                    <div class="kgc-feature">
-                        <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-lock"></use></svg></span>
-                        <span class="kgc-feature-text"><b class="kgc-feature-title">안전한 거래 가이드</b><span class="kgc-feature-desc">안전한 상품권 거래 지원</span></span>
-                    </div>
-                </div>
+            <div class="hero-ticker" aria-label="백화점별 살때·팔때 시세" tabindex="0" hidden>
+                <div class="ticker-track" id="heroTickerTrack"></div>
             </div>
         </section>
 
-        <div class="deal_wrap">
+        <nav class="scroll_btn" aria-label="빠른 이동">
+            <a href="#rates-summary">시세 비교</a>
+            <a href="#rates-matrix">거래소별 시세</a>
+            <a href="#rates-history">시세 추이</a>
+            <a href="#installment-banner">할부·매입 상담</a>
+            <a href="#hero-sec">▲ TOP</a>
+        </nav>
+
+        <section class="content-sec" id="rates-summary" aria-labelledby="rates-summary-title">
+            <p class="eng_title">GIFT CARD RATES</p>
+            <div class="sec-top">
+                <h2 id="rates-summary-title">종류별 최저 살때 · 최고 팔때</h2>
+                <p>거래소 전체에서 가장 유리한 가격</p>
+            </div>
+            <div class="deal-list" id="ratesSummary"><!--PR:ratesSummary--><div class="rate_card"><div class="rc_brand">신세계 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>96,150원</b><span class="rc_shop">월드티켓상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>96,100원</b><span class="rc_shop">월드티켓상품권</span></div></div><div class="rate_card"><div class="rc_brand">롯데 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>96,400원</b><span class="rc_shop">월드티켓상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>96,400원</b><span class="rc_shop">중앙상품권</span></div></div><div class="rate_card"><div class="rc_brand">현대 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>96,450원</b><span class="rc_shop">월드티켓상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>96,400원</b><span class="rc_shop">월드티켓상품권</span></div></div><div class="rate_card"><div class="rc_brand">갤러리아 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>96,500원</b><span class="rc_shop">미래상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>96,400원</b><span class="rc_shop">엑스이상품권</span></div></div><div class="rate_card"><div class="rc_brand">AK 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>95,700원</b><span class="rc_shop">월드티켓상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>94,500원</b><span class="rc_shop">월드티켓상품권</span></div></div><!--/PR:ratesSummary--></div>
+
+        </section>
+
+        <section class="content-sec" id="rates-matrix" aria-labelledby="rates-matrix-title">
+            <p class="eng_title">SHOP PRICE COMPARISON</p>
+            <div class="sec-top">
+                <h2 id="rates-matrix-title">거래소별 상품권 시세</h2>
+                <p>10만원권 기준 · 매시간 자동 집계</p>
+            </div>
+            <p class="ftc-bar rate_notice" id="ratesNote">한국상품권협회가 공시 가격을 모아 검증한 참고 정보이며, 실제 거래 가격은 수량·권종·상품권 상태에 따라 다를 수 있습니다. 거래 전에 조건을 꼭 확인하시기 바랍니다.</p>
+            <div class="summary-wrap rate_scroll" role="region" aria-labelledby="rates-matrix-title" tabindex="0">
+                <div id="ratesMatrix"><!--PR:ratesMatrix--><table class="rate_table"><thead><tr><th>상품권 샵</th><th>신세계</th><th>롯데</th><th>현대</th><th>갤러리아</th><th>AK</th></tr></thead><tbody><tr><th scope="row"><a href="https://www.myeongdongworldticket.co.kr/" target="_blank" rel="nofollow noopener">월드티켓상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,150원</span><span class="c_sell">96,100원</span></td><td><span class="c_buy">96,400원</span><span class="c_sell">96,250원</span></td><td><span class="c_buy">96,450원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,600원</span><span class="c_sell">96,200원</span></td><td><span class="c_buy">95,700원</span><span class="c_sell">94,500원</span></td></tr><tr><th scope="row"><a href="http://xegift.co.kr/html/sub0101.php" target="_blank" rel="nofollow noopener">엑스이상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,200원</span><span class="c_sell">96,100원</span></td><td><span class="c_buy">96,400원</span><span class="c_sell">96,300원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,600원</span><span class="c_sell">96,400원</span></td><td class="na">—</td></tr><tr><th scope="row"><a href="https://www.choigoticket.com/html/sub0101.php" target="_blank" rel="nofollow noopener">최고상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,150원</span><span class="c_sell">96,050원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,300원</span></td><td><span class="c_buy">96,600원</span><span class="c_sell">96,350원</span></td><td class="na">—</td><td class="na">—</td></tr><tr><th scope="row"><a href="http://meee.co.kr/" target="_blank" rel="nofollow noopener">미래상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,150원</span><span class="c_sell">96,000원</span></td><td><span class="c_buy">96,400원</span><span class="c_sell">96,300원</span></td><td><span class="c_buy">96,450원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td class="na">—</td></tr><tr><th scope="row"><a href="https://centralgift.imweb.me/" target="_blank" rel="nofollow noopener">중앙상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,200원</span><span class="c_sell">96,100원</span></td><td><span class="c_buy">96,450원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,700원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,600원</span><span class="c_sell">96,300원</span></td><td class="na">—</td></tr><tr><th scope="row"><a href="http://www.xn--zf0bt1zcnd5pj69p6qc.com/" target="_blank" rel="nofollow noopener">상품권백화점</a><span class="area">명동</span></th><td><span class="c_buy">96,200원</span><span class="c_sell">96,100원</span></td><td><span class="c_buy">96,400원</span><span class="c_sell">96,300원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td class="na">—</td></tr></tbody></table><!--/PR:ratesMatrix--></div>
+            </div>
+            <div class="rate_legend">
+                <span><i class="lb">위 숫자</i> = 살때(거래소에서 구매)</span>
+                <span><i class="ls">아래 숫자</i> = 팔때(거래소에 판매)</span>
+                <span>업체명을 누르면 해당 업체 홈페이지로 이동합니다</span>
+            </div>
+
+        </section>
+
+        <section class="content-sec partners" aria-labelledby="market-trends-title">
+            <p class="eng_title">MARKET OVERVIEW</p>
             <div class="rates-overview">
-                <div>
+                <div class="rate-overview-copy">
                     <p class="hero_lead">신세계·롯데·현대·갤러리아·AK 백화점 상품권을 상품권 거래소에서
                         얼마에 사고팔 수 있는지 한눈에 비교하세요.</p>
 
@@ -995,10 +1128,11 @@
                         거래소 시세가 형성돼 있습니다. 큰 금액이 필요하시다면 시세 비교와 함께
                         <a href="/백화점상품권-할부구매">협회 백화점상품권 할부 구매</a>를 검토해 보세요.
                         온라인 할인 정보는 <a href="/상품권딜">상품권 핫딜 할인율</a> 페이지에서 확인하실 수 있습니다.</p>
+                    <a class="co-btn" href="https://koreagiftcard.channel.io/home?page=핫딜-제보" target="_blank" rel="noopener">핫딜 제보하기 <span aria-hidden="true">→</span></a>
                 </div>
-                <div class="kgc-chart-panel">
+                <div class="kgc-chart-panel calc-panel">
                     <div class="kgc-chart-heading">
-                        <h2 class="kgc-panel-title">시장 가격 동향</h2>
+                        <h2 class="kgc-panel-title" id="market-trends-title">시장 가격 동향</h2>
                         <span class="kgc-chart-badge">실시간 업데이트</span>
                     </div>
                     <div class="kgc-chart-wrap">
@@ -1023,34 +1157,54 @@
                 </div>
             </div>
 
-            <div class="deal_block_title">
-                <h2>종류별 최저 살때 · 최고 팔때</h2>
-                <span>거래소 전체에서 가장 유리한 가격</span>
+            <div class="kgc-market-summary deal-list" aria-label="주요 기능">
+                <div class="kgc-summary-item">
+                    <span class="kgc-summary-icon" aria-hidden="true">
+                        <svg><use href="#kgc-icon-chart"></use></svg>
+                    </span>
+                    <span>거래소별 실시간 시세 비교</span>
+                </div>
+                <div class="kgc-summary-item">
+                    <span class="kgc-summary-icon" aria-hidden="true">
+                        <svg><use href="#kgc-icon-search"></use></svg>
+                    </span>
+                    <span>최저 <b class="kgc-buy">살 때</b> · 최고 <b class="kgc-sell">팔 때</b> 한눈에 확인</span>
+                </div>
             </div>
-            <div class="rate_cards" id="ratesSummary"><!--PR:ratesSummary--><div class="rate_card"><div class="rc_brand">신세계 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>96,100원</b><span class="rc_shop">미래상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>96,050원</b><span class="rc_shop">월드티켓상품권</span></div></div><div class="rate_card"><div class="rc_brand">롯데 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>96,300원</b><span class="rc_shop">미래상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>96,270원</b><span class="rc_shop">고고상품권</span></div></div><div class="rate_card"><div class="rc_brand">현대 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>96,450원</b><span class="rc_shop">미래상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>96,470원</b><span class="rc_shop">고고상품권</span></div></div><div class="rate_card"><div class="rc_brand">갤러리아 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>96,500원</b><span class="rc_shop">미래상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>96,450원</b><span class="rc_shop">고고상품권</span></div></div><div class="rate_card"><div class="rc_brand">AK 상품권</div><div class="rc_row"><span class="rc_label buy">살때</span><b>95,700원</b><span class="rc_shop">월드티켓상품권</span></div><div class="rc_row"><span class="rc_label sell">팔때</span><b>94,500원</b><span class="rc_shop">월드티켓상품권</span></div></div><!--/PR:ratesSummary--></div>
+            <div class="kgc-feature-bar" aria-label="상품권 시세 서비스 장점">
+                <div class="kgc-feature">
+                    <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-shield"></use></svg></span>
+                    <span class="kgc-feature-text"><b class="kgc-feature-title">신뢰할 수 있는 시세</b><span class="kgc-feature-desc">거래소 공시가 기반 제공</span></span>
+                </div>
+                <div class="kgc-feature">
+                    <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-clock"></use></svg></span>
+                    <span class="kgc-feature-text"><b class="kgc-feature-title">매시간 시세 반영</b><span class="kgc-feature-desc">자동으로 다시 수집</span></span>
+                </div>
+                <div class="kgc-feature">
+                    <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-scale"></use></svg></span>
+                    <span class="kgc-feature-text"><b class="kgc-feature-title">최저가 · 최고가 비교</b><span class="kgc-feature-desc">살 때와 팔 때 가격을 한눈에</span></span>
+                </div>
+                <div class="kgc-feature">
+                    <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-phone"></use></svg></span>
+                    <span class="kgc-feature-text"><b class="kgc-feature-title">간편한 가격 확인</b><span class="kgc-feature-desc">언제 어디서나 손쉽게</span></span>
+                </div>
+                <div class="kgc-feature">
+                    <span class="kgc-feature-icon" aria-hidden="true"><svg><use href="#kgc-icon-lock"></use></svg></span>
+                    <span class="kgc-feature-text"><b class="kgc-feature-title">안전한 거래 가이드</b><span class="kgc-feature-desc">안전한 상품권 거래 지원</span></span>
+                </div>
+            </div>
+        </section>
 
-            <div class="deal_block_title">
-                <h2 id="rates-matrix-title">거래소별 상품권 시세</h2>
-                <span>10만원권 기준 · 매시간 자동 집계</span>
+        <!-- 최근 30일 시세 추이 — 수집기(collect_rates.py)가 일별 이력으로 SVG 를 굽는
+             서버 렌더 전용 구간. JS 렌더러는 건드리지 않는다(파리티 의무 없음). -->
+        <section class="content-sec" id="rates-history" aria-labelledby="rates-history-title">
+            <p class="eng_title">30-DAY PRICE TREND</p>
+            <div class="sec-top">
+                <h2 id="rates-history-title">백화점 상품권 시세 추이</h2>
+                <p>최근 30일 살때 최저가 흐름 — 매일 자동 기록</p>
             </div>
-            <p class="rate_notice" id="ratesNote">한국상품권협회가 공시 가격을 모아 검증한 참고 정보이며, 실제 거래 가격은 수량·권종·상품권 상태에 따라 다를 수 있습니다. 거래 전에 조건을 꼭 확인하시기 바랍니다.</p>
-            <div class="rate_scroll" role="region" aria-labelledby="rates-matrix-title" tabindex="0">
-                <div id="ratesMatrix"><!--PR:ratesMatrix--><table class="rate_table"><thead><tr><th>상품권 샵</th><th>신세계</th><th>롯데</th><th>현대</th><th>갤러리아</th><th>AK</th></tr></thead><tbody><tr><th scope="row"><a href="https://www.myeongdongworldticket.co.kr/" target="_blank" rel="nofollow noopener">월드티켓상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,150원</span><span class="c_sell">96,050원</span></td><td><span class="c_buy">96,350원</span><span class="c_sell">96,250원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,600원</span><span class="c_sell">96,200원</span></td><td><span class="c_buy">95,700원</span><span class="c_sell">94,500원</span></td></tr><tr><th scope="row"><a href="http://xegift.co.kr/html/sub0101.php" target="_blank" rel="nofollow noopener">엑스이상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,200원</span><span class="c_sell">95,900원</span></td><td><span class="c_buy">96,400원</span><span class="c_sell">96,250원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,600원</span><span class="c_sell">96,400원</span></td><td class="na">—</td></tr><tr><th scope="row"><a href="https://www.choigoticket.com/html/sub0101.php" target="_blank" rel="nofollow noopener">최고상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,150원</span><span class="c_sell">96,000원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,200원</span></td><td><span class="c_buy">96,600원</span><span class="c_sell">96,350원</span></td><td class="na">—</td><td class="na">—</td></tr><tr><th scope="row"><a href="http://meee.co.kr/" target="_blank" rel="nofollow noopener">미래상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,100원</span><span class="c_sell">96,000원</span></td><td><span class="c_buy">96,300원</span><span class="c_sell">96,100원</span></td><td><span class="c_buy">96,450원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td class="na">—</td></tr><tr><th scope="row"><a href="https://centralgift.imweb.me/" target="_blank" rel="nofollow noopener">중앙상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,100원</span><span class="c_sell">96,050원</span></td><td><span class="c_buy">96,350원</span><span class="c_sell">96,250원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,450원</span></td><td><span class="c_buy">96,600원</span><span class="c_sell">96,300원</span></td><td class="na">—</td></tr><tr><th scope="row"><a href="http://www.xn--zf0bt1zcnd5pj69p6qc.com/" target="_blank" rel="nofollow noopener">상품권백화점</a><span class="area">명동</span></th><td><span class="c_buy">96,100원</span><span class="c_sell">96,000원</span></td><td><span class="c_buy">96,300원</span><span class="c_sell">96,200원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td><span class="c_buy">96,500원</span><span class="c_sell">96,400원</span></td><td class="na">—</td></tr><tr><th scope="row"><a href="https://xn--299aa03ct82dtjik1sz2c.com/" target="_blank" rel="nofollow noopener">고고상품권</a><span class="area">명동</span></th><td><span class="c_buy">96,120원</span><span class="c_sell">96,050원</span></td><td><span class="c_buy">96,300원</span><span class="c_sell">96,270원</span></td><td><span class="c_buy">96,550원</span><span class="c_sell">96,470원</span></td><td><span class="c_buy">96,550원</span><span class="c_sell">96,450원</span></td><td class="na">—</td></tr></tbody></table><!--/PR:ratesMatrix--></div>
-            </div>
-            <div class="rate_legend">
-                <span><i class="lb">위 숫자</i> = 살때(거래소에서 구매)</span>
-                <span><i class="ls">아래 숫자</i> = 팔때(거래소에 판매)</span>
-                <span>업체명을 누르면 해당 업체 홈페이지로 이동합니다</span>
-            </div>
-
-            <!-- 최근 30일 시세 추이 — 수집기(collect_rates.py)가 일별 이력으로 SVG 를 굽는
-                 서버 렌더 전용 구간. JS 렌더러는 건드리지 않는다(파리티 의무 없음). -->
-            <div class="deal_block_title">
-                <h2>백화점 상품권 시세 추이</h2>
-                <span>최근 30일 살때 최저가 흐름 — 매일 자동 기록</span>
-            </div>
-            <div class="hist_chart_box">
-                <!--PR:histChart--><div class="hist_legend"><span class="hist_key"><i style="background:#1f4fa3"></i><b>신세계</b><span class="hist_val">96,100원</span><em class="hist_down">▼180</em></span><span class="hist_key"><i style="background:#c0392b"></i><b>롯데</b><span class="hist_val">96,300원</span><em class="hist_up">▲100</em></span><span class="hist_key"><i style="background:#2e8b57"></i><b>현대</b><span class="hist_val">96,450원</span><em class="hist_down">▼50</em></span><span class="hist_period">10/23~12/3 · 30일 · 기간 대비 변동</span></div><div class="hist_plot"><svg class="hist_svg" viewBox="0 0 720 280" role="img" aria-label="최근 30일 백화점 상품권 살때 최저가 추이" data-chart="{&quot;x&quot;:[66.0,81.5,97.0,112.5,128.0,143.6,159.1,174.6,190.1,205.6,221.1,236.6,438.3,453.8,469.3,484.8,500.3,515.9,531.4,546.9,562.4,577.9,593.4,608.9,624.4,640.0,655.5,671.0,686.5,702.0],&quot;d&quot;:[&quot;10/23&quot;,&quot;10/24&quot;,&quot;10/25&quot;,&quot;10/26&quot;,&quot;10/27&quot;,&quot;10/28&quot;,&quot;10/29&quot;,&quot;10/30&quot;,&quot;10/31&quot;,&quot;11/1&quot;,&quot;11/2&quot;,&quot;11/3&quot;,&quot;11/16&quot;,&quot;11/17&quot;,&quot;11/18&quot;,&quot;11/19&quot;,&quot;11/20&quot;,&quot;11/21&quot;,&quot;11/22&quot;,&quot;11/23&quot;,&quot;11/24&quot;,&quot;11/25&quot;,&quot;11/26&quot;,&quot;11/27&quot;,&quot;11/28&quot;,&quot;11/29&quot;,&quot;11/30&quot;,&quot;12/1&quot;,&quot;12/2&quot;,&quot;12/3&quot;],&quot;y0&quot;:18,&quot;y1&quot;:246,&quot;lo&quot;:96000,&quot;hi&quot;:96800,&quot;w&quot;:720,&quot;s&quot;:[{&quot;n&quot;:&quot;신세계&quot;,&quot;c&quot;:&quot;#1f4fa3&quot;,&quot;v&quot;:[96280,96300,96400,96500,96600,96550,96500,96550,96500,96500,96450,96450,96450,96450,96450,96450,96450,96450,96450,96400,96350,96350,96350,96240,96200,96180,96200,96180,96150,96100]},{&quot;n&quot;:&quot;롯데&quot;,&quot;c&quot;:&quot;#c0392b&quot;,&quot;v&quot;:[96200,96400,96400,96400,96350,96350,96300,96300,96400,96400,96400,96380,96350,96280,96230,96200,96200,96400,96350,96400,96400,96450,96450,96420,96420,96400,96500,96450,96400,96300]},{&quot;n&quot;:&quot;현대&quot;,&quot;c&quot;:&quot;#2e8b57&quot;,&quot;v&quot;:[96500,96500,96500,96500,96500,96500,96500,96500,96480,96480,96480,96450,96450,96450,96450,96450,96450,96500,96500,96450,96500,96500,96500,96500,96500,96500,96500,96500,96450,96450]}]}"><defs><linearGradient id="histFill0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f4fa3" stop-opacity="0.09"/><stop offset="55%" stop-color="#1f4fa3" stop-opacity="0.02"/><stop offset="100%" stop-color="#1f4fa3" stop-opacity="0"/></linearGradient><linearGradient id="histFill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c0392b" stop-opacity="0.09"/><stop offset="55%" stop-color="#c0392b" stop-opacity="0.02"/><stop offset="100%" stop-color="#c0392b" stop-opacity="0"/></linearGradient><linearGradient id="histFill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e8b57" stop-opacity="0.09"/><stop offset="55%" stop-color="#2e8b57" stop-opacity="0.02"/><stop offset="100%" stop-color="#2e8b57" stop-opacity="0"/></linearGradient></defs><line class="hist_grid" x1="66" y1="246.0" x2="702" y2="246.0"/><line class="hist_grid" x1="66" y1="189.0" x2="702" y2="189.0"/><line class="hist_grid" x1="66" y1="132.0" x2="702" y2="132.0"/><line class="hist_grid" x1="66" y1="75.0" x2="702" y2="75.0"/><line class="hist_grid" x1="66" y1="18.0" x2="702" y2="18.0"/><rect class="hist_gapband" x="236.6" y="18" width="201.7" height="228"/><text class="hist_gaptext" x="337.5" y="32" text-anchor="middle">데이터 없음 11/4~11/15</text><path class="hist_area" style="--d:0" d="M66.0 166.2 C71.2 164.4 76.3 165.9 81.5 160.5 C86.7 155.1 91.9 141.5 97.0 132.0 C102.2 122.5 107.4 113.0 112.5 103.5 C117.7 94.0 122.9 75.0 128.0 75.0 C133.2 75.0 138.4 84.5 143.6 89.2 C148.7 94.0 153.9 103.5 159.1 103.5 C164.2 103.5 169.4 89.2 174.6 89.2 C179.8 89.2 184.9 103.5 190.1 103.5 C195.3 103.5 200.4 103.5 205.6 103.5 C210.8 103.5 216.0 117.8 221.1 117.8 C226.3 117.8 231.5 117.8 236.6 117.8 L236.6 246 L66.0 246 Z M438.3 117.8 C443.5 117.8 448.6 117.8 453.8 117.8 C459.0 117.8 464.1 117.8 469.3 117.8 C474.5 117.8 479.7 117.8 484.8 117.8 C490.0 117.8 495.2 117.8 500.3 117.8 C505.5 117.8 510.7 117.8 515.9 117.8 C521.0 117.8 526.2 117.8 531.4 117.8 C536.5 117.8 541.7 127.2 546.9 132.0 C552.0 136.8 557.2 146.2 562.4 146.2 C567.6 146.2 572.7 146.2 577.9 146.2 C583.1 146.2 588.2 146.2 593.4 146.2 C598.6 146.2 603.8 170.5 608.9 177.6 C614.1 184.7 619.3 186.2 624.4 189.0 C629.6 191.8 634.8 194.7 640.0 194.7 C645.1 194.7 650.3 189.0 655.5 189.0 C660.6 189.0 665.8 192.3 671.0 194.7 C676.1 197.1 681.3 199.4 686.5 203.2 C691.7 207.1 696.8 212.8 702.0 217.5 L702.0 246 L438.3 246 Z" fill="url(#histFill0)"/><path class="hist_area" style="--d:1" d="M66.0 189.0 C71.2 170.0 76.3 132.0 81.5 132.0 C86.7 132.0 91.9 132.0 97.0 132.0 C102.2 132.0 107.4 132.0 112.5 132.0 C117.7 132.0 122.9 146.2 128.0 146.2 C133.2 146.2 138.4 146.2 143.6 146.2 C148.7 146.2 153.9 160.5 159.1 160.5 C164.2 160.5 169.4 160.5 174.6 160.5 C179.8 160.5 184.9 132.0 190.1 132.0 C195.3 132.0 200.4 132.0 205.6 132.0 C210.8 132.0 216.0 132.0 221.1 132.0 C226.3 132.0 231.5 135.8 236.6 137.7 L236.6 246 L66.0 246 Z M438.3 146.2 C443.5 152.9 448.6 160.5 453.8 166.2 C459.0 171.9 464.1 176.6 469.3 180.4 C474.5 184.2 479.7 189.0 484.8 189.0 C490.0 189.0 495.2 189.0 500.3 189.0 C505.5 189.0 510.7 132.0 515.9 132.0 C521.0 132.0 526.2 146.2 531.4 146.2 C536.5 146.2 541.7 132.0 546.9 132.0 C552.0 132.0 557.2 132.0 562.4 132.0 C567.6 132.0 572.7 117.8 577.9 117.8 C583.1 117.8 588.2 117.8 593.4 117.8 C598.6 117.8 603.8 126.3 608.9 126.3 C614.1 126.3 619.3 126.3 624.4 126.3 C629.6 126.3 634.8 132.0 640.0 132.0 C645.1 132.0 650.3 103.5 655.5 103.5 C660.6 103.5 665.8 113.0 671.0 117.8 C676.1 122.5 681.3 124.9 686.5 132.0 C691.7 139.1 696.8 151.0 702.0 160.5 L702.0 246 L438.3 246 Z" fill="url(#histFill1)"/><path class="hist_area" style="--d:2" d="M66.0 103.5 C71.2 103.5 76.3 103.5 81.5 103.5 C86.7 103.5 91.9 103.5 97.0 103.5 C102.2 103.5 107.4 103.5 112.5 103.5 C117.7 103.5 122.9 103.5 128.0 103.5 C133.2 103.5 138.4 103.5 143.6 103.5 C148.7 103.5 153.9 103.5 159.1 103.5 C164.2 103.5 169.4 103.5 174.6 103.5 C179.8 103.5 184.9 109.2 190.1 109.2 C195.3 109.2 200.4 109.2 205.6 109.2 C210.8 109.2 216.0 109.2 221.1 109.2 C226.3 109.2 231.5 114.9 236.6 117.8 L236.6 246 L66.0 246 Z M438.3 117.8 C443.5 117.8 448.6 117.8 453.8 117.8 C459.0 117.8 464.1 117.8 469.3 117.8 C474.5 117.8 479.7 117.8 484.8 117.8 C490.0 117.8 495.2 117.8 500.3 117.8 C505.5 117.8 510.7 103.5 515.9 103.5 C521.0 103.5 526.2 103.5 531.4 103.5 C536.5 103.5 541.7 117.8 546.9 117.8 C552.0 117.8 557.2 103.5 562.4 103.5 C567.6 103.5 572.7 103.5 577.9 103.5 C583.1 103.5 588.2 103.5 593.4 103.5 C598.6 103.5 603.8 103.5 608.9 103.5 C614.1 103.5 619.3 103.5 624.4 103.5 C629.6 103.5 634.8 103.5 640.0 103.5 C645.1 103.5 650.3 103.5 655.5 103.5 C660.6 103.5 665.8 103.5 671.0 103.5 C676.1 103.5 681.3 117.8 686.5 117.8 C691.7 117.8 696.8 117.8 702.0 117.8 L702.0 246 L438.3 246 Z" fill="url(#histFill2)"/><line class="hist_gapline" x1="236.6" y1="117.8" x2="438.3" y2="117.8" stroke="#1f4fa3"/><path class="hist_line" style="--d:0" pathLength="1" d="M66.0 166.2 C71.2 164.4 76.3 165.9 81.5 160.5 C86.7 155.1 91.9 141.5 97.0 132.0 C102.2 122.5 107.4 113.0 112.5 103.5 C117.7 94.0 122.9 75.0 128.0 75.0 C133.2 75.0 138.4 84.5 143.6 89.2 C148.7 94.0 153.9 103.5 159.1 103.5 C164.2 103.5 169.4 89.2 174.6 89.2 C179.8 89.2 184.9 103.5 190.1 103.5 C195.3 103.5 200.4 103.5 205.6 103.5 C210.8 103.5 216.0 117.8 221.1 117.8 C226.3 117.8 231.5 117.8 236.6 117.8 M438.3 117.8 C443.5 117.8 448.6 117.8 453.8 117.8 C459.0 117.8 464.1 117.8 469.3 117.8 C474.5 117.8 479.7 117.8 484.8 117.8 C490.0 117.8 495.2 117.8 500.3 117.8 C505.5 117.8 510.7 117.8 515.9 117.8 C521.0 117.8 526.2 117.8 531.4 117.8 C536.5 117.8 541.7 127.2 546.9 132.0 C552.0 136.8 557.2 146.2 562.4 146.2 C567.6 146.2 572.7 146.2 577.9 146.2 C583.1 146.2 588.2 146.2 593.4 146.2 C598.6 146.2 603.8 170.5 608.9 177.6 C614.1 184.7 619.3 186.2 624.4 189.0 C629.6 191.8 634.8 194.7 640.0 194.7 C645.1 194.7 650.3 189.0 655.5 189.0 C660.6 189.0 665.8 192.3 671.0 194.7 C676.1 197.1 681.3 199.4 686.5 203.2 C691.7 207.1 696.8 212.8 702.0 217.5" fill="none" stroke="#1f4fa3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line class="hist_gapline" x1="236.6" y1="137.7" x2="438.3" y2="146.2" stroke="#c0392b"/><path class="hist_line" style="--d:1" pathLength="1" d="M66.0 189.0 C71.2 170.0 76.3 132.0 81.5 132.0 C86.7 132.0 91.9 132.0 97.0 132.0 C102.2 132.0 107.4 132.0 112.5 132.0 C117.7 132.0 122.9 146.2 128.0 146.2 C133.2 146.2 138.4 146.2 143.6 146.2 C148.7 146.2 153.9 160.5 159.1 160.5 C164.2 160.5 169.4 160.5 174.6 160.5 C179.8 160.5 184.9 132.0 190.1 132.0 C195.3 132.0 200.4 132.0 205.6 132.0 C210.8 132.0 216.0 132.0 221.1 132.0 C226.3 132.0 231.5 135.8 236.6 137.7 M438.3 146.2 C443.5 152.9 448.6 160.5 453.8 166.2 C459.0 171.9 464.1 176.6 469.3 180.4 C474.5 184.2 479.7 189.0 484.8 189.0 C490.0 189.0 495.2 189.0 500.3 189.0 C505.5 189.0 510.7 132.0 515.9 132.0 C521.0 132.0 526.2 146.2 531.4 146.2 C536.5 146.2 541.7 132.0 546.9 132.0 C552.0 132.0 557.2 132.0 562.4 132.0 C567.6 132.0 572.7 117.8 577.9 117.8 C583.1 117.8 588.2 117.8 593.4 117.8 C598.6 117.8 603.8 126.3 608.9 126.3 C614.1 126.3 619.3 126.3 624.4 126.3 C629.6 126.3 634.8 132.0 640.0 132.0 C645.1 132.0 650.3 103.5 655.5 103.5 C660.6 103.5 665.8 113.0 671.0 117.8 C676.1 122.5 681.3 124.9 686.5 132.0 C691.7 139.1 696.8 151.0 702.0 160.5" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line class="hist_gapline" x1="236.6" y1="117.8" x2="438.3" y2="117.8" stroke="#2e8b57"/><path class="hist_line" style="--d:2" pathLength="1" d="M66.0 103.5 C71.2 103.5 76.3 103.5 81.5 103.5 C86.7 103.5 91.9 103.5 97.0 103.5 C102.2 103.5 107.4 103.5 112.5 103.5 C117.7 103.5 122.9 103.5 128.0 103.5 C133.2 103.5 138.4 103.5 143.6 103.5 C148.7 103.5 153.9 103.5 159.1 103.5 C164.2 103.5 169.4 103.5 174.6 103.5 C179.8 103.5 184.9 109.2 190.1 109.2 C195.3 109.2 200.4 109.2 205.6 109.2 C210.8 109.2 216.0 109.2 221.1 109.2 C226.3 109.2 231.5 114.9 236.6 117.8 M438.3 117.8 C443.5 117.8 448.6 117.8 453.8 117.8 C459.0 117.8 464.1 117.8 469.3 117.8 C474.5 117.8 479.7 117.8 484.8 117.8 C490.0 117.8 495.2 117.8 500.3 117.8 C505.5 117.8 510.7 103.5 515.9 103.5 C521.0 103.5 526.2 103.5 531.4 103.5 C536.5 103.5 541.7 117.8 546.9 117.8 C552.0 117.8 557.2 103.5 562.4 103.5 C567.6 103.5 572.7 103.5 577.9 103.5 C583.1 103.5 588.2 103.5 593.4 103.5 C598.6 103.5 603.8 103.5 608.9 103.5 C614.1 103.5 619.3 103.5 624.4 103.5 C629.6 103.5 634.8 103.5 640.0 103.5 C645.1 103.5 650.3 103.5 655.5 103.5 C660.6 103.5 665.8 103.5 671.0 103.5 C676.1 103.5 681.3 117.8 686.5 117.8 C691.7 117.8 696.8 117.8 702.0 117.8" fill="none" stroke="#2e8b57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle class="hist_pulse" style="--d:0" cx="702.0" cy="217.5" r="5" fill="#1f4fa3"/><circle class="hist_end" cx="702.0" cy="217.5" r="4.2" fill="#fff" stroke="#1f4fa3" stroke-width="2.6"/><circle class="hist_pulse" style="--d:1" cx="702.0" cy="160.5" r="5" fill="#c0392b"/><circle class="hist_end" cx="702.0" cy="160.5" r="4.2" fill="#fff" stroke="#c0392b" stroke-width="2.6"/><circle class="hist_pulse" style="--d:2" cx="702.0" cy="117.8" r="5" fill="#2e8b57"/><circle class="hist_end" cx="702.0" cy="117.8" r="4.2" fill="#fff" stroke="#2e8b57" stroke-width="2.6"/><text x="56" y="250.0" text-anchor="end" class="hist_axis">96,000원</text><text x="56" y="193.0" text-anchor="end" class="hist_axis">96,200원</text><text x="56" y="136.0" text-anchor="end" class="hist_axis">96,400원</text><text x="56" y="79.0" text-anchor="end" class="hist_axis">96,600원</text><text x="56" y="22.0" text-anchor="end" class="hist_axis">96,800원</text><text x="66.0" y="270" text-anchor="start" class="hist_axis">10/23</text><text x="174.6" y="270" text-anchor="middle" class="hist_axis">10/30</text><text x="469.3" y="270" text-anchor="middle" class="hist_axis">11/18</text><text x="593.4" y="270" text-anchor="middle" class="hist_axis">11/26</text><text x="702.0" y="270" text-anchor="end" class="hist_axis">12/3</text></svg><div class="hist_tip" hidden></div></div><p class="hist_gapnote">※ 11/4~11/15 구간은 수집 시스템 점검 등으로 집계가 일시 중단됐던 기간입니다. 빈 구간은 추정값으로 채우지 않고 그대로 비워 둡니다.</p><div class="hist_stats"><div class="hist_stat"><b style="color:#1f4fa3">신세계</b><span><i>최저</i>96,100원</span><span><i>최고</i>96,600원</span><span><i>중앙값</i>96,450원</span></div><div class="hist_stat"><b style="color:#c0392b">롯데</b><span><i>최저</i>96,200원</span><span><i>최고</i>96,500원</span><span><i>중앙값</i>96,400원</span></div><div class="hist_stat"><b style="color:#2e8b57">현대</b><span><i>최저</i>96,450원</span><span><i>최고</i>96,500원</span><span><i>중앙값</i>96,500원</span></div></div><p class="hist_stats_txt">10/23~12/3 집계 30일 기준, 백화점 상품권 10만원권 최저 살때는 신세계 96,100원~96,600원(중앙값 96,450원), 롯데 96,200원~96,500원(중앙값 96,400원), 현대 96,450원~96,500원(중앙값 96,500원) 범위에서 움직였습니다. 한국상품권협회가 매시간 수집한 공시 가격의 하루 마지막 값으로 계산합니다.</p><!--/PR:histChart-->
+            <div class="hist_chart_box calc-panel">
+                <!--PR:histChart--><div class="hist_legend"><span class="hist_key"><i style="background:#1f4fa3"></i><b>신세계</b><span class="hist_val">96,150원</span><em class="hist_down">▼130</em></span><span class="hist_key"><i style="background:#c0392b"></i><b>롯데</b><span class="hist_val">96,400원</span><em class="hist_up">▲500</em></span><span class="hist_key"><i style="background:#2e8b57"></i><b>현대</b><span class="hist_val">96,450원</span><em class="hist_down">▼50</em></span><span class="hist_period">10/22~12/2 · 30일 · 기간 대비 변동</span></div><div class="hist_plot"><svg class="hist_svg" viewBox="0 0 720 280" role="img" aria-label="최근 30일 백화점 상품권 살때 최저가 추이" data-chart="{&quot;x&quot;:[66.0,81.5,97.0,112.5,128.0,143.6,159.1,174.6,190.1,205.6,221.1,236.6,252.1,453.8,469.3,484.8,500.3,515.9,531.4,546.9,562.4,577.9,593.4,608.9,624.4,640.0,655.5,671.0,686.5,702.0],&quot;d&quot;:[&quot;10/22&quot;,&quot;10/23&quot;,&quot;10/24&quot;,&quot;10/25&quot;,&quot;10/26&quot;,&quot;10/27&quot;,&quot;10/28&quot;,&quot;10/29&quot;,&quot;10/30&quot;,&quot;10/31&quot;,&quot;11/1&quot;,&quot;11/2&quot;,&quot;11/3&quot;,&quot;11/16&quot;,&quot;11/17&quot;,&quot;11/18&quot;,&quot;11/19&quot;,&quot;11/20&quot;,&quot;11/21&quot;,&quot;11/22&quot;,&quot;11/23&quot;,&quot;11/24&quot;,&quot;11/25&quot;,&quot;11/26&quot;,&quot;11/27&quot;,&quot;11/28&quot;,&quot;11/29&quot;,&quot;11/30&quot;,&quot;12/1&quot;,&quot;12/2&quot;],&quot;y0&quot;:18,&quot;y1&quot;:246,&quot;lo&quot;:95700,&quot;hi&quot;:96900,&quot;w&quot;:720,&quot;s&quot;:[{&quot;n&quot;:&quot;신세계&quot;,&quot;c&quot;:&quot;#1f4fa3&quot;,&quot;v&quot;:[96280,96280,96300,96400,96500,96600,96550,96500,96550,96500,96500,96450,96450,96450,96450,96450,96450,96450,96450,96450,96400,96350,96350,96350,96240,96200,96180,96200,96180,96150]},{&quot;n&quot;:&quot;롯데&quot;,&quot;c&quot;:&quot;#c0392b&quot;,&quot;v&quot;:[95900,96200,96400,96400,96400,96350,96350,96300,96300,96400,96400,96400,96380,96350,96280,96230,96200,96200,96400,96350,96400,96400,96450,96450,96420,96420,96400,96500,96450,96400]},{&quot;n&quot;:&quot;현대&quot;,&quot;c&quot;:&quot;#2e8b57&quot;,&quot;v&quot;:[96500,96500,96500,96500,96500,96500,96500,96500,96500,96480,96480,96480,96450,96450,96450,96450,96450,96450,96500,96500,96450,96500,96500,96500,96500,96500,96500,96500,96500,96450]}]}"><defs><linearGradient id="histFill0" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#1f4fa3" stop-opacity="0.09"/><stop offset="55%" stop-color="#1f4fa3" stop-opacity="0.02"/><stop offset="100%" stop-color="#1f4fa3" stop-opacity="0"/></linearGradient><linearGradient id="histFill1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#c0392b" stop-opacity="0.09"/><stop offset="55%" stop-color="#c0392b" stop-opacity="0.02"/><stop offset="100%" stop-color="#c0392b" stop-opacity="0"/></linearGradient><linearGradient id="histFill2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#2e8b57" stop-opacity="0.09"/><stop offset="55%" stop-color="#2e8b57" stop-opacity="0.02"/><stop offset="100%" stop-color="#2e8b57" stop-opacity="0"/></linearGradient></defs><line class="hist_grid" x1="66" y1="246.0" x2="702" y2="246.0"/><line class="hist_grid" x1="66" y1="189.0" x2="702" y2="189.0"/><line class="hist_grid" x1="66" y1="132.0" x2="702" y2="132.0"/><line class="hist_grid" x1="66" y1="75.0" x2="702" y2="75.0"/><line class="hist_grid" x1="66" y1="18.0" x2="702" y2="18.0"/><rect class="hist_gapband" x="252.1" y="18" width="201.7" height="228"/><text class="hist_gaptext" x="353.0" y="32" text-anchor="middle">데이터 없음 11/4~11/15</text><path class="hist_area" style="--d:0" d="M66.0 135.8 C71.2 135.8 76.3 135.8 81.5 135.8 C86.7 135.8 91.9 135.8 97.0 132.0 C102.2 128.2 107.4 119.3 112.5 113.0 C117.7 106.7 122.9 100.3 128.0 94.0 C133.2 87.7 138.4 75.0 143.6 75.0 C148.7 75.0 153.9 81.3 159.1 84.5 C164.2 87.7 169.4 94.0 174.6 94.0 C179.8 94.0 184.9 84.5 190.1 84.5 C195.3 84.5 200.4 94.0 205.6 94.0 C210.8 94.0 216.0 94.0 221.1 94.0 C226.3 94.0 231.5 103.5 236.6 103.5 C241.8 103.5 247.0 103.5 252.1 103.5 L252.1 246 L66.0 246 Z M453.8 103.5 C459.0 103.5 464.1 103.5 469.3 103.5 C474.5 103.5 479.7 103.5 484.8 103.5 C490.0 103.5 495.2 103.5 500.3 103.5 C505.5 103.5 510.7 103.5 515.9 103.5 C521.0 103.5 526.2 103.5 531.4 103.5 C536.5 103.5 541.7 103.5 546.9 103.5 C552.0 103.5 557.2 109.8 562.4 113.0 C567.6 116.2 572.7 122.5 577.9 122.5 C583.1 122.5 588.2 122.5 593.4 122.5 C598.6 122.5 603.8 122.5 608.9 122.5 C614.1 122.5 619.3 138.7 624.4 143.4 C629.6 148.1 634.8 149.1 640.0 151.0 C645.1 152.9 650.3 154.8 655.5 154.8 C660.6 154.8 665.8 151.0 671.0 151.0 C676.1 151.0 681.3 153.2 686.5 154.8 C691.7 156.4 696.8 158.6 702.0 160.5 L702.0 246 L453.8 246 Z" fill="url(#histFill0)"/><path class="hist_area" style="--d:1" d="M66.0 208.0 C71.2 189.0 76.3 166.8 81.5 151.0 C86.7 135.2 91.9 113.0 97.0 113.0 C102.2 113.0 107.4 113.0 112.5 113.0 C117.7 113.0 122.9 113.0 128.0 113.0 C133.2 113.0 138.4 122.5 143.6 122.5 C148.7 122.5 153.9 122.5 159.1 122.5 C164.2 122.5 169.4 132.0 174.6 132.0 C179.8 132.0 184.9 132.0 190.1 132.0 C195.3 132.0 200.4 113.0 205.6 113.0 C210.8 113.0 216.0 113.0 221.1 113.0 C226.3 113.0 231.5 113.0 236.6 113.0 C241.8 113.0 247.0 115.5 252.1 116.8 L252.1 246 L66.0 246 Z M453.8 122.5 C459.0 126.9 464.1 132.0 469.3 135.8 C474.5 139.6 479.7 142.8 484.8 145.3 C490.0 147.8 495.2 151.0 500.3 151.0 C505.5 151.0 510.7 151.0 515.9 151.0 C521.0 151.0 526.2 113.0 531.4 113.0 C536.5 113.0 541.7 122.5 546.9 122.5 C552.0 122.5 557.2 113.0 562.4 113.0 C567.6 113.0 572.7 113.0 577.9 113.0 C583.1 113.0 588.2 103.5 593.4 103.5 C598.6 103.5 603.8 103.5 608.9 103.5 C614.1 103.5 619.3 109.2 624.4 109.2 C629.6 109.2 634.8 109.2 640.0 109.2 C645.1 109.2 650.3 113.0 655.5 113.0 C660.6 113.0 665.8 94.0 671.0 94.0 C676.1 94.0 681.3 100.3 686.5 103.5 C691.7 106.7 696.8 109.8 702.0 113.0 L702.0 246 L453.8 246 Z" fill="url(#histFill1)"/><path class="hist_area" style="--d:2" d="M66.0 94.0 C71.2 94.0 76.3 94.0 81.5 94.0 C86.7 94.0 91.9 94.0 97.0 94.0 C102.2 94.0 107.4 94.0 112.5 94.0 C117.7 94.0 122.9 94.0 128.0 94.0 C133.2 94.0 138.4 94.0 143.6 94.0 C148.7 94.0 153.9 94.0 159.1 94.0 C164.2 94.0 169.4 94.0 174.6 94.0 C179.8 94.0 184.9 94.0 190.1 94.0 C195.3 94.0 200.4 97.8 205.6 97.8 C210.8 97.8 216.0 97.8 221.1 97.8 C226.3 97.8 231.5 97.8 236.6 97.8 C241.8 97.8 247.0 101.6 252.1 103.5 L252.1 246 L66.0 246 Z M453.8 103.5 C459.0 103.5 464.1 103.5 469.3 103.5 C474.5 103.5 479.7 103.5 484.8 103.5 C490.0 103.5 495.2 103.5 500.3 103.5 C505.5 103.5 510.7 103.5 515.9 103.5 C521.0 103.5 526.2 94.0 531.4 94.0 C536.5 94.0 541.7 94.0 546.9 94.0 C552.0 94.0 557.2 103.5 562.4 103.5 C567.6 103.5 572.7 94.0 577.9 94.0 C583.1 94.0 588.2 94.0 593.4 94.0 C598.6 94.0 603.8 94.0 608.9 94.0 C614.1 94.0 619.3 94.0 624.4 94.0 C629.6 94.0 634.8 94.0 640.0 94.0 C645.1 94.0 650.3 94.0 655.5 94.0 C660.6 94.0 665.8 94.0 671.0 94.0 C676.1 94.0 681.3 94.0 686.5 94.0 C691.7 94.0 696.8 100.3 702.0 103.5 L702.0 246 L453.8 246 Z" fill="url(#histFill2)"/><line class="hist_gapline" x1="252.1" y1="103.5" x2="453.8" y2="103.5" stroke="#1f4fa3"/><path class="hist_line" style="--d:0" pathLength="1" d="M66.0 135.8 C71.2 135.8 76.3 135.8 81.5 135.8 C86.7 135.8 91.9 135.8 97.0 132.0 C102.2 128.2 107.4 119.3 112.5 113.0 C117.7 106.7 122.9 100.3 128.0 94.0 C133.2 87.7 138.4 75.0 143.6 75.0 C148.7 75.0 153.9 81.3 159.1 84.5 C164.2 87.7 169.4 94.0 174.6 94.0 C179.8 94.0 184.9 84.5 190.1 84.5 C195.3 84.5 200.4 94.0 205.6 94.0 C210.8 94.0 216.0 94.0 221.1 94.0 C226.3 94.0 231.5 103.5 236.6 103.5 C241.8 103.5 247.0 103.5 252.1 103.5 M453.8 103.5 C459.0 103.5 464.1 103.5 469.3 103.5 C474.5 103.5 479.7 103.5 484.8 103.5 C490.0 103.5 495.2 103.5 500.3 103.5 C505.5 103.5 510.7 103.5 515.9 103.5 C521.0 103.5 526.2 103.5 531.4 103.5 C536.5 103.5 541.7 103.5 546.9 103.5 C552.0 103.5 557.2 109.8 562.4 113.0 C567.6 116.2 572.7 122.5 577.9 122.5 C583.1 122.5 588.2 122.5 593.4 122.5 C598.6 122.5 603.8 122.5 608.9 122.5 C614.1 122.5 619.3 138.7 624.4 143.4 C629.6 148.1 634.8 149.1 640.0 151.0 C645.1 152.9 650.3 154.8 655.5 154.8 C660.6 154.8 665.8 151.0 671.0 151.0 C676.1 151.0 681.3 153.2 686.5 154.8 C691.7 156.4 696.8 158.6 702.0 160.5" fill="none" stroke="#1f4fa3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line class="hist_gapline" x1="252.1" y1="116.8" x2="453.8" y2="122.5" stroke="#c0392b"/><path class="hist_line" style="--d:1" pathLength="1" d="M66.0 208.0 C71.2 189.0 76.3 166.8 81.5 151.0 C86.7 135.2 91.9 113.0 97.0 113.0 C102.2 113.0 107.4 113.0 112.5 113.0 C117.7 113.0 122.9 113.0 128.0 113.0 C133.2 113.0 138.4 122.5 143.6 122.5 C148.7 122.5 153.9 122.5 159.1 122.5 C164.2 122.5 169.4 132.0 174.6 132.0 C179.8 132.0 184.9 132.0 190.1 132.0 C195.3 132.0 200.4 113.0 205.6 113.0 C210.8 113.0 216.0 113.0 221.1 113.0 C226.3 113.0 231.5 113.0 236.6 113.0 C241.8 113.0 247.0 115.5 252.1 116.8 M453.8 122.5 C459.0 126.9 464.1 132.0 469.3 135.8 C474.5 139.6 479.7 142.8 484.8 145.3 C490.0 147.8 495.2 151.0 500.3 151.0 C505.5 151.0 510.7 151.0 515.9 151.0 C521.0 151.0 526.2 113.0 531.4 113.0 C536.5 113.0 541.7 122.5 546.9 122.5 C552.0 122.5 557.2 113.0 562.4 113.0 C567.6 113.0 572.7 113.0 577.9 113.0 C583.1 113.0 588.2 103.5 593.4 103.5 C598.6 103.5 603.8 103.5 608.9 103.5 C614.1 103.5 619.3 109.2 624.4 109.2 C629.6 109.2 634.8 109.2 640.0 109.2 C645.1 109.2 650.3 113.0 655.5 113.0 C660.6 113.0 665.8 94.0 671.0 94.0 C676.1 94.0 681.3 100.3 686.5 103.5 C691.7 106.7 696.8 109.8 702.0 113.0" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><line class="hist_gapline" x1="252.1" y1="103.5" x2="453.8" y2="103.5" stroke="#2e8b57"/><path class="hist_line" style="--d:2" pathLength="1" d="M66.0 94.0 C71.2 94.0 76.3 94.0 81.5 94.0 C86.7 94.0 91.9 94.0 97.0 94.0 C102.2 94.0 107.4 94.0 112.5 94.0 C117.7 94.0 122.9 94.0 128.0 94.0 C133.2 94.0 138.4 94.0 143.6 94.0 C148.7 94.0 153.9 94.0 159.1 94.0 C164.2 94.0 169.4 94.0 174.6 94.0 C179.8 94.0 184.9 94.0 190.1 94.0 C195.3 94.0 200.4 97.8 205.6 97.8 C210.8 97.8 216.0 97.8 221.1 97.8 C226.3 97.8 231.5 97.8 236.6 97.8 C241.8 97.8 247.0 101.6 252.1 103.5 M453.8 103.5 C459.0 103.5 464.1 103.5 469.3 103.5 C474.5 103.5 479.7 103.5 484.8 103.5 C490.0 103.5 495.2 103.5 500.3 103.5 C505.5 103.5 510.7 103.5 515.9 103.5 C521.0 103.5 526.2 94.0 531.4 94.0 C536.5 94.0 541.7 94.0 546.9 94.0 C552.0 94.0 557.2 103.5 562.4 103.5 C567.6 103.5 572.7 94.0 577.9 94.0 C583.1 94.0 588.2 94.0 593.4 94.0 C598.6 94.0 603.8 94.0 608.9 94.0 C614.1 94.0 619.3 94.0 624.4 94.0 C629.6 94.0 634.8 94.0 640.0 94.0 C645.1 94.0 650.3 94.0 655.5 94.0 C660.6 94.0 665.8 94.0 671.0 94.0 C676.1 94.0 681.3 94.0 686.5 94.0 C691.7 94.0 696.8 100.3 702.0 103.5" fill="none" stroke="#2e8b57" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle class="hist_pulse" style="--d:0" cx="702.0" cy="160.5" r="5" fill="#1f4fa3"/><circle class="hist_end" cx="702.0" cy="160.5" r="4.2" fill="#fff" stroke="#1f4fa3" stroke-width="2.6"/><circle class="hist_pulse" style="--d:1" cx="702.0" cy="113.0" r="5" fill="#c0392b"/><circle class="hist_end" cx="702.0" cy="113.0" r="4.2" fill="#fff" stroke="#c0392b" stroke-width="2.6"/><circle class="hist_pulse" style="--d:2" cx="702.0" cy="103.5" r="5" fill="#2e8b57"/><circle class="hist_end" cx="702.0" cy="103.5" r="4.2" fill="#fff" stroke="#2e8b57" stroke-width="2.6"/><text x="56" y="250.0" text-anchor="end" class="hist_axis">95,700원</text><text x="56" y="193.0" text-anchor="end" class="hist_axis">96,000원</text><text x="56" y="136.0" text-anchor="end" class="hist_axis">96,300원</text><text x="56" y="79.0" text-anchor="end" class="hist_axis">96,600원</text><text x="56" y="22.0" text-anchor="end" class="hist_axis">96,900원</text><text x="66.0" y="270" text-anchor="start" class="hist_axis">10/22</text><text x="174.6" y="270" text-anchor="middle" class="hist_axis">10/29</text><text x="469.3" y="270" text-anchor="middle" class="hist_axis">11/17</text><text x="593.4" y="270" text-anchor="middle" class="hist_axis">11/25</text><text x="702.0" y="270" text-anchor="end" class="hist_axis">12/2</text></svg><div class="hist_tip" hidden></div></div><p class="hist_gapnote">※ 11/4~11/15 구간은 수집 시스템 점검 등으로 집계가 일시 중단됐던 기간입니다. 빈 구간은 추정값으로 채우지 않고 그대로 비워 둡니다.</p><div class="hist_stats"><div class="hist_stat"><b style="color:#1f4fa3">신세계</b><span><i>최저</i>96,150원</span><span><i>최고</i>96,600원</span><span><i>중앙값</i>96,450원</span></div><div class="hist_stat"><b style="color:#c0392b">롯데</b><span><i>최저</i>95,900원</span><span><i>최고</i>96,500원</span><span><i>중앙값</i>96,400원</span></div><div class="hist_stat"><b style="color:#2e8b57">현대</b><span><i>최저</i>96,450원</span><span><i>최고</i>96,500원</span><span><i>중앙값</i>96,500원</span></div></div><p class="hist_stats_txt">10/22~12/2 집계 30일 기준, 백화점 상품권 10만원권 최저 살때는 신세계 96,150원~96,600원(중앙값 96,450원), 롯데 95,900원~96,500원(중앙값 96,400원), 현대 96,450원~96,500원(중앙값 96,500원) 범위에서 움직였습니다. 한국상품권협회가 매시간 수집한 공시 가격의 하루 마지막 값으로 계산합니다.</p><!--/PR:histChart-->
                 <p class="hist_note">살때 최저가 기준입니다. 살때와 팔때 시세는 대체로 함께 움직이므로,
                     흐름이 내려가는 시기에는 매도를 서두르지 않는 것이 유리합니다. 월말에는 법인 물량이
                     풀려 내려가고 월 중순에 회복되는 경향이 있습니다.</p>
@@ -1117,12 +1271,15 @@
                 svg.addEventListener('pointerleave', hide);
             })();
             </script>
+        </section>
 
-            <!-- 시세 읽는 법 — 표만 있으면 검색엔진이 '가격표'로만 본다.
-                 설명 문장이 있어야 '백화점 상품권 시세를 다루는 문서'로 읽힌다. -->
-            <div class="deal_block_title">
-                <h2>백화점 상품권 시세는 어떻게 봐야 하나요?</h2>
-                <span>살때·팔때 차이와 종류별 특징</span>
+        <!-- 시세 읽는 법 — 표만 있으면 검색엔진이 '가격표'로만 본다.
+             설명 문장이 있어야 '백화점 상품권 시세를 다루는 문서'로 읽힌다. -->
+        <section class="content-sec" id="rates-guide" aria-labelledby="rates-guide-title">
+            <p class="eng_title">READING GIFT CARD PRICES</p>
+            <div class="sec-top">
+                <h2 id="rates-guide-title">백화점 상품권 시세는 어떻게 봐야 하나요?</h2>
+                <p>살때·팔때 차이와 종류별 특징</p>
             </div>
             <div class="rates-reading">
                 <figure class="seo_figure seo_figure--price">
@@ -1136,7 +1293,7 @@
                         </ul>
                     </figcaption>
                 </figure>
-                <div>
+                <div class="guide-rows deal-list">
                     <p class="rate_intro"><b>살때와 팔때의 차이(스프레드)</b>가 거래소의 이익입니다.
                         같은 신세계 상품권 10만원권이라도 거래소에 따라 살때는 96,500~97,000원,
                         팔때는 96,400~96,700원 선에서 갈립니다. 몇백 원 차이지만 100만원어치를
@@ -1152,23 +1309,30 @@
                         한꺼번에 풀려 매입가가 내려가고, 물량이 소화되는 월 중순에 회복되는 경향이
                         있습니다. 명절 전에는 선물용 공급이 늘어 오히려 시세가 하락하는 경우도 많으니,
                         파실 때는 당일 시세를 확인하고 시점을 고르시는 것이 유리합니다.</p>
-                        <p><b>거래 전에는 가격 말고 조건도 확인하세요.</b> 이 페이지의 시세는 10만원권 기준입니다. 5만원권·50만원권, 모바일 상품권, 증정용 상품권, 소량 거래, 현금·계좌이체 여부에 따라 실제 거래 가격이 달라질 수 있습니다. 표의 최저 살때와 최고 팔때는 서로 다른 거래소의 값일 수 있어, 두 값의 차이를 그대로 차익으로 계산하면 안 됩니다.</p>
+                    <p><b>거래 전에는 가격 말고 조건도 확인하세요.</b> 이 페이지의 시세는 10만원권 기준입니다. 5만원권·50만원권, 모바일 상품권, 증정용 상품권, 소량 거래, 현금·계좌이체 여부에 따라 실제 거래 가격이 달라질 수 있습니다. 표의 최저 살때와 최고 팔때는 서로 다른 거래소의 값일 수 있어, 두 값의 차이를 그대로 차익으로 계산하면 안 됩니다.</p>
                 </div>
             </div>
 
-            <section class="seo_method" aria-labelledby="collection-method">
-                <div class="deal_block_title"><h2 id="collection-method">한국상품권협회는 백화점 상품권 시세를 어떻게 집계하나요?</h2></div>
-                <p class="seo_copy">한국상품권협회는 상품권 거래소들이 각자 홈페이지에 공시한 백화점 상품권 10만원권의 살때·팔때 가격을 매시간 다시 읽어 모읍니다. 모은 값은 액면가 대비 정상 범위인지, 표기된 금액과 할인율이 서로 맞는지, 살때 가격이 팔때보다 높은지를 차례로 검증하고, 하나라도 맞지 않으면 추정값으로 채우지 않고 빈 칸으로 둡니다. 표 위에는 마지막 집계 시각을 함께 표시합니다.</p>
-            </section>
+        </section>
 
-            <!-- 자주 묻는 질문 — 검색 유입 키워드를 질문 형태로 담는 본문 자산.
-                 답변에 시세처럼 변하는 구체적 숫자는 넣지 않는다(정적 문안이라 금방 낡는다).
-                 이 질문·답변을 고치면 <head> 의 FAQPage 구조화 데이터도 함께 고칠 것. -->
-            <div class="deal_block_title">
-                <h2>상품권 시세 자주 묻는 질문</h2>
-                <span>거래 전 자주 확인하시는 내용을 모았습니다</span>
+        <section class="content-sec" aria-labelledby="collection-method">
+            <p class="eng_title">COLLECTION METHOD</p>
+            <div class="sec-top">
+                <h2 id="collection-method">한국상품권협회는 백화점 상품권 시세를 어떻게 집계하나요?</h2>
+                <p>한국상품권협회는 상품권 거래소들이 각자 홈페이지에 공시한 백화점 상품권 10만원권의 살때·팔때 가격을 매시간 다시 읽어 모읍니다. 모은 값은 액면가 대비 정상 범위인지, 표기된 금액과 할인율이 서로 맞는지, 살때 가격이 팔때보다 높은지를 차례로 검증하고, 하나라도 맞지 않으면 추정값으로 채우지 않고 빈 칸으로 둡니다. 표 위에는 마지막 집계 시각을 함께 표시합니다.</p>
             </div>
-            <div class="faq_list">
+        </section>
+
+        <!-- 자주 묻는 질문 — 검색 유입 키워드를 질문 형태로 담는 본문 자산.
+             답변에 시세처럼 변하는 구체적 숫자는 넣지 않는다(정적 문안이라 금방 낡는다).
+             이 질문·답변을 고치면 <head> 의 FAQPage 구조화 데이터도 함께 고칠 것. -->
+        <section class="content-sec" id="rates-faq" aria-labelledby="rates-faq-title">
+            <p class="eng_title">FREQUENTLY ASKED QUESTIONS</p>
+            <div class="sec-top">
+                <h2 id="rates-faq-title">상품권 시세 자주 묻는 질문</h2>
+                <p>거래 전 자주 확인하시는 내용을 모았습니다</p>
+            </div>
+            <div class="faq_list deal-list">
                 <details class="faq_item">
                     <summary>백화점 상품권 시세는 어떻게 정해지나요?</summary>
                     <p class="faq_a">상품권 거래소가 각자 매입가와 판매가를 정해 홈페이지에 공시합니다. 백화점 상품권은 발행사가 온라인 대량 할인을 제한하기 때문에 오픈마켓보다 거래소 쪽 할인 폭이 큽니다. 명절 직전에는 선물용 물량이 한꺼번에 풀려 매입가가 내려가기도 하고, 물량이 소화되면 다시 회복됩니다.</p>
@@ -1255,7 +1419,7 @@
                     </details>
             </div>
 
-            <div class="sub_body deal_guide">
+            <div class="ftc-bar deal_guide">
                 <p>본 시세 정보는 한국상품권협회가 각 상품권 거래소의 공시 가격을 수집해 제공합니다.
                     협회는 수집한 값의 정확성을 검증하되, 실제 거래 조건은 업체 사정에 따라 달라질 수 있으므로
                     거래 전 반드시 해당 업체에 확인하시기 바랍니다.
@@ -1268,34 +1432,69 @@
                     이용하실 수 있습니다.</p>
             </div>
 
-        </div><!-- deal wrap -->
-    </section><!-- sec-1 -->
+        </section>
 
-    <!-- 협회 서비스 전환 배너 (사이트 고유 컴포넌트) -->
-    <section id="sec-2" class="row_c padding_LR">
-        <a class="kv_work_btn" href="/컬쳐랜드-할부구매">
-            <div class="left">
-                <span>더 큰 금액, 더 안전하게</span>
-                <p>신용카드 할부로 상품권 구매하기</p>
-            </div><!-- left -->
+        <section id="installment-banner">
+          <div class="ib-inner">
+            <div class="ib-text">
+              <h2>상품권 할부 / 추가 구매 · 24시간 매입</h2>
+              <p>오픈마켓 구매 한도가 부족하거나 백화점·모바일 상품권 대량 구매·매입이 필요하시면 채널톡으로 문의해 주세요.</p>
+              <nav class="ib-nav" aria-label="할부·매입 상담 링크">
+                <a href="/컬쳐랜드-할부구매">컬쳐랜드 할부 구매</a>
+                <a href="/백화점상품권-할부구매">백화점 상품권 할부 구매</a>
+                <a href="/신용카드-상품권-할부구매">신용카드 할부 안내</a>
+                <a href="#rates-matrix">백화점 매입 시세표</a>
+                <a href="https://koreagiftcard.channel.io/home?page=시세-할부배너" target="_blank" rel="noopener">채널톡 바로 상담</a>
+                <a href="tel:1800-2434">TEL 1800-2434</a>
+              </nav>
+            </div>
 
-            <div class="center line"></div>
+            <div class="ib-cards">
+              <a href="/컬쳐랜드-할부구매" class="ib-card">
+                <div class="ib-icon has-img"><img src="img/seo/brands/cultureland-icon.webp" alt="컬쳐랜드" width="400" height="400" loading="lazy"></div>
+                <svg class="ib-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+                <h3>컬쳐랜드 할부 구매</h3>
+                <p>CULTURELAND Gift Card · 신용카드 할부</p>
+              </a>
+              <a href="/백화점상품권-할부구매" class="ib-card">
+                <div class="ib-icon has-img"><img src="img/seo/brands/shinsegae.webp" alt="백화점상품권" width="400" height="233" loading="lazy"></div>
+                <svg class="ib-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+                <h3>백화점상품권 할부 구매</h3>
+                <p>신세계 · 롯데 · 현대 대량 및 할부 결제</p>
+              </a>
+              <a href="https://koreagiftcard.channel.io/home?page=시세-카드" target="_blank" rel="noopener" class="ib-card">
+                <div class="ib-icon has-img"><img src="img/seo/brands/kgca-symbol.webp" alt="한국상품권협회" width="339" height="170" loading="lazy"></div>
+                <svg class="ib-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
+                <h3>채널톡으로 바로 문의하기!</h3>
+                <p>전담 매니저 1:1 실시간 구입 · 판매 상담</p>
+              </a>
+            </div>
+          </div>
+        </section>
 
-            <div class="right">
-                <p><span>협회 공식 할부 구매</span> <ruby>바로가기<rt>할부 구매</rt></ruby></p>
-                <svg class="arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
-                    <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"
-                        stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-            </div><!-- right -->
-        </a><!-- kv work btn -->
-    </section><!-- sec-2 -->
+        <section class="kv-sec">
+            <a class="rates-kv-link" href="/컬쳐랜드-할부구매">
+                <div class="left">
+                    <span>더 큰 금액, 더 안전하게</span>
+                    <p>신용카드 할부로 상품권 구매하기</p>
+                </div><!-- left -->
+
+                <div class="right">
+                    <p><span>협회 공식 할부 구매</span> <ruby>바로가기<rt>할부 구매</rt></ruby></p>
+                    <svg class="arrow" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
+                        <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </div><!-- right -->
+            </a>
+        </section>
+    </main>
 
     <!-- footer include -->
     <footer>
         <div class="wrap row_c">
             <div class="top">
-                <img src="img/logo/foot_logo.png" alt="" style="width:180px">
+                <img src="img/logo/foot_logo.png" width="222" height="33" loading="lazy" alt="" style="width:180px;height:auto">
                 <p>&#40;주&#41; 한국상품권협회</p>
             </div><!-- top -->
 
@@ -1315,6 +1514,22 @@
     </footer>
 
     <script>
+        (function () {
+            var slides = document.querySelectorAll("#hero-sec .hero-slide");
+            var controls = document.querySelectorAll("#hero-sec .s-dot");
+            controls.forEach(function (control, index) {
+                control.addEventListener("click", function () {
+                    slides.forEach(function (slide, slideIndex) {
+                        var active = index === slideIndex;
+                        slide.classList.toggle("active", active);
+                        controls[slideIndex].classList.toggle("active", active);
+                        controls[slideIndex].setAttribute("aria-pressed", String(active));
+                    });
+                });
+            });
+        })();
+    </script>
+    <script>
         // ===== 시세 데이터는 수집 시점에 정적 HTML 로 프리렌더되어 있음 =====
         // 아래 JS 는 rates.json 을 다시 읽어 최신값으로 덮어쓴다.
         // fetch 실패 시(파일 더블클릭 등)에는 프리렌더된 내용을 그대로 둔다.
@@ -1322,6 +1537,11 @@
         //    1:1 로 같아야 한다. 한쪽만 고치면 크롤러와 사용자가 다른 화면을 본다.
         (function () {
             var BRANDS = ["신세계", "롯데", "현대", "갤러리아", "AK"];
+            var board = document.getElementById("heroBoard");
+            var ticker = document.getElementById("heroTickerTrack");
+            var logos = new Map(Array.from(document.querySelectorAll("#hero-sec .fb-chip img"), function (logo) {
+                return [logo.alt, logo];
+            }));
 
             function esc(s) {
                 return String(s == null ? "" : s)
@@ -1333,7 +1553,52 @@
                     ? n.toLocaleString("ko-KR") + "원" : "—";
             }
 
-            fetch("rates.json", { cache: "no-store" })
+            function renderTicker() {
+                var group = document.createElement("div");
+                group.className = "ticker-group";
+                board.querySelectorAll(".kgc-market-row").forEach(function (row) {
+                    var brand = row.querySelector("strong").textContent;
+                    var buy = row.querySelector(".kgc-row-buy").textContent;
+                    var sell = row.querySelector(".kgc-row-sell").textContent;
+                    var item = document.createElement("span");
+                    item.className = "t-item";
+                    if (logos.has(brand)) {
+                        var logo = logos.get(brand).cloneNode();
+                        logo.alt = "";
+                        logo.className = "t-logo";
+                        item.appendChild(logo);
+                    }
+                    item.insertAdjacentHTML("beforeend",
+                        '<span class="t-cat">' + esc(brand) + '</span>' +
+                        '<span class="t-rate">살때 ' + esc(buy) + '</span>' +
+                        '<span class="t-price">팔때 ' + esc(sell) + '</span>');
+                    group.appendChild(item);
+                });
+                var repeat = group.cloneNode(true);
+                repeat.setAttribute("aria-hidden", "true");
+                ticker.replaceChildren(group, repeat);
+                ticker.parentElement.hidden = !group.childElementCount;
+            }
+
+            // 수집 지연 감지 — 프리렌더 시간으로도 검사해 파일 또는 fetch 실패 시 안내를 유지한다.
+            function showCollectionStatus(updatedAt) {
+                var m = String(updatedAt || "").match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
+                if (!m) return;
+                var hours = (Date.now() - Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 9, +m[5])) / 36e5;
+                var el = document.getElementById('ratesUpdatedAt');
+                var previous = el && el.parentElement.querySelector(".collection-status");
+                if (previous) previous.remove();
+                if (hours < 24 || !el) return;
+                var note = document.createElement("span");
+                note.className = "collection-status";
+                note.textContent = "수집 점검 중 (마지막 집계 후 " + Math.floor(hours) + "시간 경과)";
+                el.after(note);
+            }
+
+            renderTicker();
+            showCollectionStatus(document.getElementById('ratesUpdatedAt').textContent.trim());
+
+            fetch('rates.json', { cache: "no-store" })
                 .then(function (r) { if (!r.ok) throw new Error("no server"); return r.json(); })
                 .then(function (data) {
                     var brands = data.brands || BRANDS;
@@ -1392,37 +1657,17 @@
                     }).join("");
 
                     // 조각을 다 만든 뒤 한 번에 반영 (중간 예외 시 프리렌더 온전 유지)
-                    document.getElementById("heroBoard").innerHTML = boardHTML;
+                    board.innerHTML = boardHTML;
                     // "기준"까지 한 노드에 담는다 — 텍스트를 밖에 두면 inline-flex 가
                     // 공백을 줄바꿈으로 렌더해 두 줄이 된다.
                     document.getElementById("ratesUpdatedAt").textContent =
                         (data.updated_at || "-") + " 기준";
                     document.getElementById("ratesSummary").innerHTML = cards;
                     document.getElementById("ratesMatrix").innerHTML = table;
-                    // 집계 방식 안내는 위의 정적 협회 문안을 유지한다.
+                    renderTicker();
+                    showCollectionStatus(data.updated_at);
                 })
                 .catch(function () { /* 프리렌더 유지 */ });
-        })();
-    </script>
-    <script>
-        // 수집 지연 감지 — 마지막 집계(updated_at, KST)가 24시간보다 오래되면 기준 시각 옆에
-        // 안내를 붙인다. 수집 파이프라인이 멈추면 서버 렌더(프리렌더)도 함께 멈추므로,
-        // 방문자 브라우저에서 계산해야 멈춘 상태를 표시할 수 있다.
-        (function () {
-            fetch('rates.json', { cache: 'no-store' })
-                .then(function (r) { if (!r.ok) throw 0; return r.json(); })
-                .then(function (d) {
-                    var m = String(d.updated_at || '').match(/^(\d{4})-(\d{2})-(\d{2}) (\d{2}):(\d{2})/);
-                    if (!m) return;
-                    var hours = (Date.now() - Date.UTC(+m[1], m[2] - 1, +m[3], +m[4] - 9, +m[5])) / 36e5;
-                    var el = document.getElementById('ratesUpdatedAt');
-                    if (hours < 24 || !el) return;
-                    var note = document.createElement('span');
-                    note.style.cssText = 'color:#c0392b;font-weight:600;';
-                    note.textContent = ' · 수집 점검 중 (마지막 집계 후 ' + Math.floor(hours) + '시간 경과)';
-                    el.appendChild(note);
-                })
-                .catch(function () { /* 파일 더블클릭 등 fetch 불가 환경은 무시 */ });
         })();
     </script>
     <!-- 모바일 하단 고정 상담 바 -->
