@@ -147,7 +147,7 @@ class TestRateSitemap(unittest.TestCase):
 
 class TestVisibleSeo(unittest.TestCase):
     def test_all_jsonld_parse_and_faq_answers_match_screen(self):
-        for page, expected in [('상품권딜', 22), ('상품권시세', 21)]:
+        for page, expected in [('상품권딜', 24), ('상품권시세', 21)]:
             source = (ROOT / 'html' / (page + '.html')).read_text(encoding='utf-8')
             blocks = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', source, re.S)]
             faq = next(x for x in blocks if x.get('@type') == 'FAQPage')['mainEntity']
