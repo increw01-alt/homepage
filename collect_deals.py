@@ -915,16 +915,17 @@ def build_prerender(data):
 
     # 본문 상품권 아이콘과 분류 탭은 브라우저 렌더러에서도 같은 이름을 쓴다.
     brand_icons = {
-        "컬쳐랜드": "cultureland-icon", "도서문화상품권": "booknlife",
-        "롯데": "lotte", "현대백화점": "hyundai", "신세계": "shinsegae",
-        "구글플레이": "googleplay", "에그머니": "eggmoney",
+        # 여백을 잘라낸 mark-*.webp 를 쓴다(작은 칸에서도 로고가 읽히게).
+        "컬쳐랜드": "mark-cultureland-icon", "도서문화상품권": "mark-booknlife",
+        "롯데": "mark-lotte", "현대백화점": "mark-hyundai", "신세계": "mark-shinsegae",
+        "구글플레이": "mark-googleplay", "에그머니": "mark-eggmoney",
     }
     category_tabs = {
         "컬쳐랜드": "culture", "도서문화상품권": "culture", "에그머니": "culture",
         "롯데": "dept", "현대백화점": "dept", "신세계": "dept", "이마트": "dept",
     }
 
-    def brand_mark(cat, css_class, size, *, eager=False, ticker=False):
+    def brand_mark(cat, css_class, size, *, eager=False, ticker=False, decorative=False):
         icon = brand_icons.get(cat)
         legacy = TICKER_LOGO.get(cat) if ticker else None
         chip = f'<i class="brand-letter" aria-hidden="true">{esc(cat[:1])}</i>'
@@ -932,8 +933,9 @@ def build_prerender(data):
         if icon or legacy:
             webp = f"img/seo/brands/{icon}.webp" if icon else legacy
             loading = "" if eager else ' loading="lazy"'
+            alt = "" if decorative else esc(cat)
             image = (f'<img width="{size}" height="{size}"{loading} src="{legacy or webp}"'
-                     f' alt="{esc(cat)}" onerror="this.closest(\'.brand-media\').remove()">')
+                     f' alt="{alt}" onerror="this.closest(\'.brand-media\').remove()">')
             if legacy and webp != legacy:
                 image = f'<picture><source srcset="{webp}">{image}</picture>'
             image = f'<span class="brand-media">{image}</span>'
@@ -998,7 +1000,9 @@ def build_prerender(data):
 
     # 카테고리 바로가기 칩 (sticky) — 딜 그룹 id 와 1:1 대응
     parts["catChips"] = "".join(
-        f'<a class="chip" href="#dealcat-{i}">{esc(g["category"].split(" ")[0])}</a>'
+        f'<a class="chip" href="#dealcat-{i}">'
+        f'{brand_mark(g["category"].split(" ")[0], "chip-logo", 22, eager=True, decorative=True)}'
+        f'{esc(g["category"].split(" ")[0])}</a>'
         for i, g in enumerate(data.get("deals", [])))
 
     # 마켓별 최고 할인율 요약표

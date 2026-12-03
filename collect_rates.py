@@ -391,7 +391,7 @@ def build_history_chart():
                 f'<em class="hist_down">▼{-diff:,}</em>' if diff < 0 else
                 '<em class="hist_flat">변동 없음</em>')
         legend.append(f'<span class="hist_key"><i style="background:{c}"></i>'
-                      f'<b>{esc(b)}</b><span class="hist_val">{won(last)}</span>{mark}</span>')
+                      f'{brand_logo(b)}<b>{esc(b)}</b><span class="hist_val">{won(last)}</span>{mark}</span>')
 
     # 공백 구간이 있으면 차트 아래에 사유 한 줄을 붙인다 (추정값 미사용 원칙 고지)
     gap_note = ""
@@ -578,6 +578,21 @@ def rate_txt(v):
     return f"{s}%"
 
 
+# 백화점 로고 (여백을 잘라낸 html/img/seo/brands/mark-*.webp). 인라인 JS 의 BRAND_LOGO 와 같은 값을 쓴다.
+BRAND_LOGO = {"신세계": "shinsegae", "롯데": "lotte", "현대": "hyundai",
+              "갤러리아": "galleria", "AK": "ak"}
+
+
+def brand_logo(brand, *, lazy=True):
+    """브랜드명 앞에 붙는 작은 로고. 로고가 없는 브랜드는 빈 문자열."""
+    key = BRAND_LOGO.get(brand)
+    if not key:
+        return ""
+    loading = ' loading="lazy"' if lazy else ""
+    return (f'<span class="brand-logo"><img src="img/seo/brands/mark-{key}.webp" alt=""'
+            f' width="52" height="26"{loading}></span>')
+
+
 def build_hero_table(data):
     """히어로 우측 '주요 백화점 시세 비교' 표.
 
@@ -599,7 +614,7 @@ def build_hero_table(data):
         # 표 role 은 스크린리더가 열을 읽지 못한다.
         rows.append(
             f'<div class="kgc-market-row">'
-            f'<strong>{esc(s["brand"])}</strong>'
+            f'<strong>{brand_logo(s["brand"], lazy=False)}{esc(s["brand"])}</strong>'
             f'<span class="kgc-row-buy" aria-label="살 때 최저 {b}">{b}</span>'
             f'<span class="kgc-row-sell" aria-label="팔 때 최고 {sl}">{sl}</span>'
             f'{arrow}</div>')
@@ -663,7 +678,7 @@ def build_prerender(data):
             continue
         cards.append(
             f'<div class="rate_card">'
-            f'<div class="rc_brand">{esc(s["brand"])} 상품권</div>'
+            f'<div class="rc_brand">{brand_logo(s["brand"])}{esc(s["brand"])} 상품권</div>'
             f'<div class="rc_row"><span class="rc_label buy">살때</span>'
             f'<b>{won((buy or {}).get("price"))}</b>'
             f'<span class="rc_shop">{esc((buy or {}).get("shop") or "-")}</span></div>'
