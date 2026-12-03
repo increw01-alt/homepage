@@ -907,6 +907,12 @@ def build_prerender(data):
                 naver_sellers.add(it.get("seller"))
     ns = naver_sellers
 
+    def sized_seller_mark(name, *, eager=False):
+        mark = seller_mark(name, ns)
+        loading = "" if eager else ' loading="lazy"'
+        return (mark.replace('class="mall_logo"', f'class="mall_logo" width="64" height="20"{loading}', 1)
+                .replace('class="platform_logo"', f'class="platform_logo" width="42" height="12"{loading}', 1))
+
     parts = {}
     parts["updatedAt"] = esc(data.get("updated_at") or "-")
     parts["dealNote"] = esc(data.get("note") or "")
@@ -928,7 +934,7 @@ def build_prerender(data):
             f'<a class="hot3_row" href="{esc(it["url"])}" target="_blank"'
             f' rel="nofollow sponsored noopener" title="{esc(it["title"])}">'
             f'<span class="medal m{i + 1}">{i + 1}</span>'
-            f'<span class="h3_seller{seller_class(it["seller"], ns)}">{seller_mark(it["seller"], ns)}</span>'
+            f'<span class="h3_seller{seller_class(it["seller"], ns)}">{sized_seller_mark(it["seller"], eager=True)}</span>'
             f'<div class="h3_main"><b>{esc(cat)}</b>{face_small}</div>'
             f'<div class="h3_val"><b>{fmt_rate(it["rate"])}%</b>{price_small}</div>'
             f'<span class="go">{CHEVRON_SVG}</span></a>')
@@ -938,7 +944,7 @@ def build_prerender(data):
     cards = []
     for cat, it in cat_best:
         logo = TICKER_LOGO.get(cat)
-        img = (f'<img class="kgt-logo" src="{logo}" alt="{esc(cat)}" onerror="this.remove()">'
+        img = (f'<img class="kgt-logo" width="28" height="24" loading="lazy" src="{logo}" alt="{esc(cat)}" onerror="this.remove()">'
                if logo else "")
         chip = f'<i style="background:{TICKER_CHIP.get(cat, "#6B7684")};">{esc(cat[:1])}</i>'
         if it.get("price"):
@@ -982,7 +988,7 @@ def build_prerender(data):
                 tds.append(f'<td><span class="rate{best}">{fmt_rate(v)}%</span></td>')
         body_rows.append(
             f'<tr><th><span class="seller_cell{seller_class(row["seller"], ns)}">'
-            f'{seller_mark(row["seller"], ns)}</span></th>{"".join(tds)}</tr>')
+            f'{sized_seller_mark(row["seller"])}</span></th>{"".join(tds)}</tr>')
     parts["summaryBody"] = "".join(body_rows)
 
     # 카테고리별 딜 목록 — "최고" 배지는 1위 한 건만, pill 은 할인율에 비례한 농도
@@ -997,7 +1003,7 @@ def build_prerender(data):
                 f'<a class="deal_item{" top" if is_top else ""}" href="{esc(it["url"])}"'
                 f' target="_blank" rel="nofollow sponsored noopener">'
                 f'<span class="rank">{idx + 1}</span>'
-                f'<span class="seller{seller_class(it["seller"], ns)}">{seller_mark(it["seller"], ns)}</span>'
+                f'<span class="seller{seller_class(it["seller"], ns)}">{sized_seller_mark(it["seller"])}</span>'
                 f'<span class="rate_pill{pill_class(it["rate"])}">{fmt_rate(it["rate"])}%</span>'
                 f'<span class="d_title">{esc(it["title"])}</span>'
                 f'{item_price(it)}'

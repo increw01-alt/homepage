@@ -266,520 +266,605 @@
     <!--PR:jsonld--><script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@context": "https://schema.org", "@type": "CollectionPage", "name": "상품권 핫딜 — 실시간 상품권 할인율 비교", "description": "컬쳐랜드·도서문화·롯데·현대·신세계 상품권의 실시간 할인율을 한국상품권협회가 신뢰할 수 있는 판매처만 선별해 매시간 집계합니다.", "url": "https://koreagiftcard.co.kr/상품권딜", "inLanguage": "ko", "isPartOf": {"@type": "WebSite", "name": "한국상품권협회", "url": "https://koreagiftcard.co.kr"}, "publisher": {"@type": "Organization", "name": "한국상품권협회", "url": "https://koreagiftcard.co.kr", "logo": "https://koreagiftcard.co.kr/img/logo/logo.png"}, "about": [{"@type": "Thing", "name": "컬쳐랜드 문화상품권 할인"}, {"@type": "Thing", "name": "도서문화상품권 할인"}, {"@type": "Thing", "name": "백화점상품권 할인"}], "dateModified": "2026-12-02T18:02:00+09:00"}, {"@context": "https://schema.org", "@type": "ItemList", "name": "오늘의 상품권 핫딜 TOP 10", "numberOfItems": 6, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "(특가) (에그머니) 온라인게임상품권 5만원 — 지마켓 6.5% 할인"}, {"@type": "ListItem", "position": 2, "name": "(특가) (에그머니) 온라인게임상품권 50만원 — 지마켓 6.5% 할인"}, {"@type": "ListItem", "position": 3, "name": "(특가) (에그머니) 온라인게임상품권 5만원 — 옥션 6.5% 할인"}, {"@type": "ListItem", "position": 4, "name": "(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용 — 옥션 3.3% 할인"}, {"@type": "ListItem", "position": 5, "name": "(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용 — 지마켓 3.3% 할인"}, {"@type": "ListItem", "position": 6, "name": "(북앤라이프) 도서문화상품권 2만원권 / 온라인전용 — 옥션 3% 할인"}]}]}</script><!--/PR:jsonld-->
 
     <style>
-        /* ===== 상품권 딜 페이지 전용 스타일 ===== */
-        /* 공통 CSS 의 body { overflow-x: hidden } 은 position: sticky 를 무력화한다.
-           clip 은 같은 가로 클리핑 효과를 내면서 스크롤 컨테이너를 만들지 않아 sticky 가 동작.
-           (미지원 구형 브라우저는 무시 → hidden 유지 → 칩이 고정만 안 될 뿐 깨지지 않음) */
+        @import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+
+        /* 공통 가로 스크롤 차단을 유지하면서 본문 카테고리 고정을 허용한다. */
         body { overflow-x: clip; }
 
-        .deal_wrap {
-            --deal-radius: 14px;
-            --deal-line: #e9eaee;
-            --deal-shadow: 0 4px 20px rgba(17, 24, 39, .05);
-            --deal-navy: #17457f;
-            max-width: 1040px;
-            margin: 0 auto;
+        #sec-1, #sec-2 {
+            --deal-navy: #0A1E3F;
+            --deal-action: #0664d4;
+            --deal-highlight: #00f9ff;
+            --deal-surface: #fff;
+            --deal-tint: #f4faff;
+            --deal-line: #e6ebf2;
+            --deal-line-strong: #d9e0ea;
+            --deal-muted: #4e5867;
+            --deal-on-dark: rgba(255, 255, 255, .84);
+            --deal-dark-line: rgba(255, 255, 255, .28);
+            --deal-radius: 8px;
+            --deal-shell: 1184px;
+            --deal-gutter: clamp(18px, 4vw, 48px);
+            color: var(--deal-navy);
+            font: 400 16px/1.65 Pretendard, sans-serif;
+            word-break: keep-all;
+            overflow-wrap: anywhere;
+        }
+        #sec-1 {
+            max-width: none;
+            margin-top: 82px;
+            padding: 0;
+        }
+        #sec-1 .deal_wrap, #sec-2 .kv_work_btn {
+            width: min(var(--deal-shell), calc(100% - 2 * var(--deal-gutter)));
+            margin-inline: auto;
+        }
+        #sec-1 :is(h1, h2, h3) {
+            color: inherit;
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -.025em;
+        }
+        #sec-1 *, #sec-2 * { box-sizing: border-box; }
+        #sec-1 h2 { font-size: clamp(22px, 2.3vw, 32px); }
+        #sec-1 h3 { font-size: 20px; }
+        #sec-1 a, #sec-2 .kv_work_btn { transition: background-color .16s, color .16s, border-color .16s; }
+        #sec-1 :is(a, summary):focus-visible, #sec-2 .kv_work_btn:focus-visible {
+            outline: 2px solid var(--deal-action);
+            outline-offset: 3px;
         }
 
-        /* ---- 히어로 (좌: 타이틀·신뢰 포인트 / 우: TOP3·시세 트렌드) ---- */
-        .deal_hero { display: grid; grid-template-columns: minmax(0, 1fr) 430px; gap: 26px; align-items: stretch; margin-bottom: 1.6rem; }
-        /* 히어로 배경 사진 — 왼쪽 글자 영역은 흰색으로 덮어 가독성 유지 */
-        .deal_hero {
-            padding: 30px 28px; border-radius: 22px; overflow: hidden;
-            background:
-                linear-gradient(90deg, rgba(255,255,255,.96) 0%, rgba(255,255,255,.93) 50%, rgba(255,255,255,.35) 60%, rgba(255,255,255,.12) 100%),
-                url('/img/seo/deal-hero-bg.webp?v=20261119d') right center / cover no-repeat;
-            box-shadow: 0 4px 24px rgba(17, 24, 39, .06);
+        /* 제목과 TOP 3를 한 화면에 두고 보조 데이터는 아래 띠로 연결한다. */
+        #sec-1 .deal_hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            grid-template-areas: "intro top" "trust top" "ticker ticker" "markets trend" "stats trend";
+            grid-template-rows: auto auto auto auto auto;
+            align-items: start;
+            column-gap: clamp(24px, 4vw, 56px);
+            padding-top: 48px;
+            padding-bottom: 28px;
+            margin-bottom: 24px;
+            position: relative;
+            isolation: isolate;
         }
-        /* 배경 사진이 비쳐 보이도록 히어로 안 카드를 반투명 유리 느낌으로 */
-        .deal_hero .hero_card, .deal_hero .trust_points .tp {
-            background: rgba(255,255,255,.92);
-            -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+        #sec-1 .deal_hero::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            grid-area: 1 / 1 / 3 / -1;
+            inset: -48px 0 0;
+            background: var(--deal-navy);
+            box-shadow: 0 0 0 100vmax var(--deal-navy);
+            clip-path: inset(0 -100vmax);
         }
-        .hero_eyebrow { display: inline-block; font-size: 1.5rem; font-weight: 700; color: var(--po-color); margin-bottom: 1rem; }
-        .deal_hero h1 { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; font-size: 4.4rem; font-weight: 900; letter-spacing: -.02em; line-height: 1.18; margin: 0 0 1.4rem; color: #16181d; }
-        .deal_hero h1 .accent { color: var(--po-color); }
-        .live_badge { display: inline-flex; align-items: center; gap: 7px; font-size: 1.25rem; font-weight: 800; color: #fff; letter-spacing: .04em; background: #ff3b30; padding: 6px 12px; border-radius: 999px; }
-        .live_badge .dot { width: 6px; height: 6px; border-radius: 50%; background: #fff; animation: pulse 1.4s infinite; }
-        @keyframes pulse { 0%{opacity:1;transform:scale(1)} 50%{opacity:.35;transform:scale(.7)} 100%{opacity:1;transform:scale(1)} }
-        .hero_sub { font-size: 1.8rem; font-weight: 700; color: #262b33; margin: 0 0 .7rem; word-break: keep-all; }
-        .hero_sub2 { font-size: 1.42rem; color: #5f6b7d; line-height: 1.6; margin: 0 0 2.2rem; word-break: keep-all; }
-        .hero_left { display: flex; flex-direction: column; }
-        .trust_points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; margin-bottom: 1.4rem; }
-        .trust_points .tp { display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid var(--deal-line); border-radius: 12px; padding: 12px 14px; }
-        .trust_points .tp svg { width: 26px; height: 26px; color: var(--po-color); flex-shrink: 0; }
-        .trust_points .tp b { display: block; font-size: 1.38rem; font-weight: 800; color: #222; }
-        .trust_points .tp small { font-size: 1.22rem; color: #8a93a3; }
-        .hero_right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
-        .hero_card { background: #fff; border: 1px solid var(--deal-line); border-radius: var(--deal-radius); box-shadow: var(--deal-shadow); padding: 15px 18px; }
-        .hc_head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
-        .hc_head h2 { font-size: 1.7rem; font-weight: 800; margin: 0; }
-        .hc_head .update_time { font-size: 1.22rem; font-weight: 600; color: #8a93a3; white-space: nowrap; }
-        .hc_head .update_time b { color: var(--po-color); font-weight: 800; }
-        .hc_head .hc_sub { font-size: 1.22rem; color: #8a93a3; }
-        .hot3_list { display: flex; flex-direction: column; }
-        .hot3_row { display: flex; align-items: center; gap: 11px; padding: 10px 2px; text-decoration: none; color: #222; border-top: 1px solid #f1f2f5; }
-        .hot3_row:first-child { border-top: none; }
-        .hot3_row:hover { background: #f6faff; }
-        .medal { width: 25px; height: 25px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 800; color: #fff; flex-shrink: 0; }
-        .medal.m1 { background: #f0a800; }
-        .medal.m2 { background: #9aa4b2; }
-        .medal.m3 { background: #c9784a; }
-        .h3_seller { flex-shrink: 0; min-width: 62px; display: inline-flex; align-items: center; justify-content: center; font-size: 1.25rem; font-weight: 700; color: #555; background: #f2f3f5; padding: 5px 8px; border-radius: 6px; }
-        .h3_main { flex: 1; min-width: 0; }
-        .h3_main b { display: block; font-size: 1.42rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .h3_main small { font-size: 1.2rem; color: #8a93a3; }
-        .h3_val { text-align: right; flex-shrink: 0; }
-        .h3_val b { display: block; font-size: 1.6rem; font-weight: 800; color: var(--po-color); line-height: 1.15; }
-        .h3_val small { font-size: 1.2rem; font-weight: 600; color: #6a7180; }
-        .hot3_row .go { flex-shrink: 0; color: #c8ccd2; display: inline-flex; }
-        .hot3_row .go svg { width: 17px; height: 17px; }
-        /* ---- 라이브 시세 스트림 티커 (2a) — 폰트는 사이트 기본 상속 ---- */
-        .kgt{position:relative;overflow:hidden;width:100%;height:180px;border-radius:16px;border:1px solid #E8EDF3;
-          background:linear-gradient(180deg,#FFFFFF,#F4F8FF);margin-bottom:1.4rem;}
-        .kgt *{box-sizing:border-box;margin:0;padding:0;}
-        @keyframes kgt-marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-        @keyframes kgt-blink{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
-        @media (prefers-reduced-motion:reduce){.kgt *{animation:none !important}}
-        .kgt-head{position:absolute;left:16px;top:13px;display:flex;align-items:center;gap:9px;}
-        .kgt-live{display:inline-flex;align-items:center;gap:5px;background:#FF4D4F;color:#fff;font-size:10.5px;font-weight:800;border-radius:999px;padding:4px 9px;letter-spacing:.5px;}
-        .kgt-live i{width:5px;height:5px;border-radius:50%;background:#fff;animation:kgt-blink 1.6s ease-in-out infinite;font-style:normal;}
-        .kgt-title{font-size:13.5px;font-weight:800;color:#333D4B;letter-spacing:-.3px;}
-        .kgt-update{position:absolute;right:16px;top:17px;font-size:11.5px;font-weight:600;color:#8B95A1;}
-        .kgt-stream{position:absolute;left:0;right:0;top:46px;overflow:hidden;
-          -webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);
-          mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);}
-        .kgt-track{display:flex;gap:10px;width:max-content;padding:4px 0 8px;animation:kgt-marquee 26s linear infinite;}
-        .kgt-track:hover{animation-play-state:paused;}
-        .kgt-row{display:flex;gap:10px;padding-right:10px;}
-        .kgt-card{width:170px;border-radius:14px;background:#fff;border:1px solid #E5EAF2;box-shadow:0 4px 12px rgba(23,43,77,.06);padding:12px 13px;display:flex;flex-direction:column;gap:7px;}
-        .kgt-brand{display:flex;align-items:center;gap:7px;}
-        .kgt-logo{height:22px;width:auto;max-width:52px;border-radius:4px;object-fit:contain;flex-shrink:0;}
-        .kgt-brand .kgt-logo + i{display:none;}
-        .kgt-brand i{width:22px;height:22px;border-radius:6px;color:#fff;font-size:11px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;font-style:normal;flex-shrink:0;}
-        .kgt-brand span{font-size:12.5px;font-weight:700;color:#333D4B;white-space:nowrap;}
-        .kgt-rate{display:flex;align-items:baseline;gap:6px;}
-        .kgt-rate b{font-size:19px;font-weight:800;color:#1B64DA;letter-spacing:-.5px;}
-        .kgt-rate span{font-size:11px;font-weight:600;color:#8B95A1;}
-        .kgt-foot{position:absolute;left:16px;bottom:12px;display:flex;align-items:center;gap:6px;}
-        .kgt-foot span{font-size:11.5px;font-weight:600;color:#6B7684;}
+        #sec-1 .hero_left, #sec-1 .hero_right { display: contents; }
+        #sec-1 .hero_intro { grid-area: intro; color: var(--deal-surface); }
+        #sec-1 .hero_eyebrow {
+            display: inline-block;
+            margin-bottom: 10px;
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--deal-on-dark);
+        }
+        #sec-1 .deal_hero h1 {
+            font-size: clamp(30px, 3.65vw, 50px);
+            margin-bottom: 16px;
+        }
+        #sec-1 :is(.hero_title_tail, .deal_hero .accent) { white-space: nowrap; }
+        #sec-1 .deal_hero .accent { color: var(--deal-highlight); }
+        #sec-1 :is(.live_badge, .kgt-live) {
+            display: inline-flex;
+            gap: 5px;
+            align-items: center;
+            vertical-align: middle;
+            border: 1px solid var(--deal-dark-line);
+            border-radius: var(--deal-radius);
+            color: var(--deal-surface);
+            padding: 2px 8px;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0;
+            line-height: 1.4;
+        }
+        #sec-1 :is(.live_badge .dot, .kgt-live i) {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--deal-highlight);
+        }
+        #sec-1 .hero_sub { font-weight: 700; margin: 0 0 7px; }
+        #sec-1 .hero_sub2 {
+            max-width: 60ch;
+            color: var(--deal-on-dark);
+            margin: 0;
+        }
+        #sec-1 .trust_points {
+            grid-area: trust;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px 18px;
+            margin: 22px 0 30px;
+            color: var(--deal-surface);
+        }
+        #sec-1 .tp { display: flex; align-items: flex-start; gap: 8px; }
+        #sec-1 .tp svg { width: 20px; height: 20px; flex: none; color: var(--deal-highlight); }
+        #sec-1 .tp :is(b, small) { display: block; font-size: 14px; line-height: 1.45; }
+        #sec-1 .tp small { color: var(--deal-on-dark); }
 
-        /* 하단 빈 공간을 채우는 마켓 로고 스트립 (히어로 좌측 바닥에 고정) */
-        .mall_strip { margin-top: auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
-            background: #fff; border: 1px solid var(--deal-line); border-radius: 12px; padding: 12px 16px; }
-        .mall_strip .ms_label { font-size: 1.22rem; font-weight: 700; color: #8a93a3; flex-shrink: 0; }
-        .mall_strip .ms_logos { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
-        .mall_strip .ms_logos img { height: 15px; width: auto; object-fit: contain; opacity: .9; }
+        #sec-1 .hero_card { min-width: 0; padding: 20px; }
+        #sec-1 .hero_card--top {
+            grid-area: top;
+            background: var(--deal-surface);
+            border-radius: var(--deal-radius);
+            margin-bottom: 28px;
+        }
+        #sec-1 .hc_head {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 4px 12px;
+        }
+        #sec-1 .hc_head h2 { font-size: 20px; }
+        #sec-1 :is(.update_time, .hc_sub) { color: var(--deal-muted); font-size: 14px; }
+        #sec-1 .update_time b { color: var(--deal-navy); }
+        #sec-1 .hot3_list { margin-top: 12px; border-block: 1px solid var(--deal-line); }
+        #sec-1 .hot3_row {
+            display: grid;
+            grid-template-columns: 18px minmax(0, 72px) minmax(0, 1fr) max-content 14px;
+            align-items: center;
+            gap: 8px;
+            min-height: 72px;
+            padding: 9px 3px;
+            color: var(--deal-navy);
+            text-decoration: none;
+            line-height: 1.35;
+        }
+        #sec-1 .hot3_row + .hot3_row { border-top: 1px solid var(--deal-line); }
+        #sec-1 :is(.hot3_row, .deal_item):hover { background-color: var(--deal-tint); }
+        #sec-1 .medal { text-align: center; font-size: 14px; font-weight: 700; color: var(--deal-muted); }
+        #sec-1 .medal.m1 { color: var(--deal-action); }
+        #sec-1 :is(.h3_seller, .seller, .seller_cell) { font-size: 14px; min-width: 0; font-weight: 700; }
+        #sec-1 :is(.h3_seller, .seller, .seller_cell).has_platform {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px 6px;
+        }
+        #sec-1 .mall_logo { display: block; width: 64px; max-width: 100%; height: 20px; object-fit: contain; }
+        #sec-1 .platform_logo { width: 42px; max-width: 100%; height: 12px; object-fit: contain; }
+        #sec-1 .store_name { color: var(--deal-muted); }
+        #sec-1 :is(.h3_main, .h3_val) small { display: block; font-size: 14px; }
+        #sec-1 .h3_main small { color: var(--deal-muted); }
+        #sec-1 .h3_val { text-align: right; font-variant-numeric: tabular-nums; }
+        #sec-1 .h3_val b { display: block; color: var(--deal-action); font-size: 26px; font-weight: 800; }
+        #sec-1 .h3_val small { font-weight: 700; }
+        #sec-1 .go { display: inline-flex; color: var(--deal-action); }
+        #sec-1 .go svg { width: 16px; height: 16px; }
 
-        .trend_svg { display: block; width: 100%; height: auto; }
-        .trend_legend { display: flex; gap: 14px; margin-bottom: 4px; }
-        .trend_legend .lg { display: inline-flex; align-items: center; gap: 5px; font-size: 1.15rem; color: #7c8595; }
-        .trend_legend .lg::before { content: ""; width: 14px; height: 3px; border-radius: 2px; }
-        .trend_legend .lg.b::before { background: #097cff; }
-        .trend_legend .lg.a::before { background: #9dc4f2; }
-        /* 로드 시 왼쪽부터 그려지는 라인 + 영역 페이드 + 끝점 라이브 펄스 */
-        .trend_svg .t_line { stroke-dasharray: 100; stroke-dashoffset: 100; animation: trendDraw 1.4s ease-out .2s forwards; }
-        .trend_svg .t_area, .trend_svg .t_avg, .trend_svg .t_avg_dot { opacity: 0; animation: trendFade .9s ease-out 1.1s forwards; }
-        .trend_svg .t_dot { animation: dotBlink 2.2s ease-in-out 1.7s infinite; }
-        .trend_svg .t_halo { transform-origin: center; transform-box: fill-box; animation: haloPing 2.2s ease-out 1.7s infinite; }
-        @keyframes trendDraw { to { stroke-dashoffset: 0; } }
-        @keyframes trendFade { to { opacity: 1; } }
-        @keyframes dotBlink { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
-        @keyframes haloPing { 0% { transform: scale(.35); opacity: .45; } 75% { transform: scale(1.5); opacity: 0; } 100% { opacity: 0; } }
+        #sec-1 .kgt {
+            grid-area: ticker;
+            position: relative;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            align-items: center;
+            gap: 8px 12px;
+            min-width: 0;
+            color: var(--deal-surface);
+            padding-block: 12px;
+            border-top: 1px solid var(--deal-dark-line);
+        }
+        #sec-1 .kgt::before {
+            content: "";
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: var(--deal-navy);
+            box-shadow: 0 0 0 100vmax var(--deal-navy);
+            clip-path: inset(0 -100vmax);
+        }
+        #sec-1 .kgt-head, #sec-1 .kgt-brand, #sec-1 .kgt-rate, #sec-1 .kgt-foot {
+            display: flex; align-items: center; gap: 7px;
+        }
+        #sec-1 .kgt-title { font-weight: 700; }
+        #sec-1 :is(.kgt-update, .kgt-foot) { color: var(--deal-on-dark); font-size: 14px; }
+        #sec-1 :is(.kgt-stream, .kgt-foot) { grid-column: 1 / -1; }
+        #sec-1 .kgt-stream { overflow: hidden; min-width: 0; }
+        #sec-1 :is(.kgt-track, .kgt-row) { display: flex; width: max-content; }
+        #sec-1 .kgt-track { animation: deal-marquee 36s linear infinite; }
+        #sec-1 .kgt-stream:hover .kgt-track { animation-play-state: paused; }
+        @keyframes deal-marquee { to { transform: translateX(-50%); } }
+        #sec-1 .kgt-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 4px 14px;
+            border-inline-end: 1px solid var(--deal-dark-line);
+            font-size: 14px;
+            white-space: nowrap;
+        }
+        #sec-1 .kgt-card:first-child { padding-inline-start: 8px; }
+        #sec-1 .kgt-brand { font-weight: 700; }
+        #sec-1 .kgt-logo {
+            width: 28px;
+            height: 24px;
+            padding: 2px;
+            object-fit: contain;
+            background: var(--deal-surface);
+            border-radius: var(--deal-radius);
+        }
+        #sec-1 .kgt-brand i {
+            display: grid;
+            place-items: center;
+            width: 24px;
+            height: 24px;
+            border-radius: var(--deal-radius);
+            font-style: normal;
+        }
+        #sec-1 .kgt-logo + i { display: none; }
+        #sec-1 .kgt-rate b { color: var(--deal-highlight); }
+        #sec-1 .kgt-rate span { color: var(--deal-on-dark); }
+        #sec-1 .kgt-foot svg { flex: none; stroke: currentColor; }
         @media (prefers-reduced-motion: reduce) {
-            .trend_svg .t_line { animation: none; stroke-dashoffset: 0; }
-            .trend_svg .t_area, .trend_svg .t_avg, .trend_svg .t_avg_dot { animation: none; opacity: 1; }
-            .trend_svg .t_dot, .trend_svg .t_halo { animation: none; }
-        }
-        .trend_axis { display: flex; justify-content: space-between; font-size: 1.12rem; color: #a6adba; margin-top: 3px; }
-        .trend_delta { display: inline-flex; align-items: center; gap: 6px; margin-top: 10px; font-size: 1.28rem; font-weight: 700; color: var(--deal-navy); background: #eef6ff; padding: 6px 12px; border-radius: 8px; }
-        .trend_delta.up { color: #1e7a3c; background: #eefbf1; }
-        .trend_delta.down { color: #c0392b; background: #fff2f0; }
-        .trend_empty { font-size: 1.3rem; color: #97a0ad; padding: 12px 0; margin: 0; }
-        .hero_stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; margin: 0 0 1.4rem; }
-        .hero_stats .stat { background: #fff; border: 1px solid var(--deal-line); border-radius: 12px; padding: 13px 18px; }
-        .hero_stats .stat b { display: block; font-size: 2rem; font-weight: 900; color: var(--deal-navy); }
-        .hero_stats .stat span { font-size: 1.22rem; color: #7c8595; }
-        /* ===== 채널톡 상담 배너 (1b 다이내믹 그라디언트) =====
-           폰트는 사이트 기본(Paperlogy)을 상속한다 — 외부 CDN 의존 없음. */
-        .kgb{--kgb-blue:#3182F6;--kgb-deep:#1B64DA;position:relative;overflow:hidden;border-radius:24px;color:#fff;
-          background:linear-gradient(115deg,#0B3FA6 0%,#1B64DA 45%,#2E7DF7 75%,#4B9BFF 100%);background-size:200% 200%;
-          animation:kgb-grad 9s ease-in-out infinite alternate;box-shadow:0 16px 40px rgba(11,63,166,.35);margin:0 0 1.6rem;}
-        .kgb *{box-sizing:border-box;margin:0;padding:0;}
-        .kgb a{text-decoration:none;}
-        @keyframes kgb-grad{0%{background-position:0% 50%}100%{background-position:100% 50%}}
-        @keyframes kgb-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-        @keyframes kgb-step{0%,36%,100%{transform:translateY(0);background:rgba(255,255,255,.10)}8%,28%{transform:translateY(-6px);background:rgba(255,255,255,.22)}}
-        @keyframes kgb-arrow{0%,100%{opacity:.35;transform:translateX(0)}50%{opacity:1;transform:translateX(4px)}}
-        @keyframes kgb-sheen{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(340%) skewX(-18deg)}}
-        @keyframes kgb-marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
-        @keyframes kgb-twinkle{0%,100%{opacity:.2;transform:scale(.7)}50%{opacity:1;transform:scale(1.2)}}
-        @keyframes kgb-drift{0%,100%{transform:translateY(0) rotate(-12deg)}50%{transform:translateY(-12px) rotate(-6deg)}}
-        @keyframes kgb-drift2{0%,100%{transform:translateY(0) rotate(10deg)}50%{transform:translateY(-9px) rotate(16deg)}}
-        @media (prefers-reduced-motion:reduce){.kgb,.kgb *,.kgb a::after{animation:none !important}}
-        .kgb-glow1{position:absolute;right:-90px;top:-120px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.22),rgba(255,255,255,0) 70%);}
-        .kgb-glow2{position:absolute;left:38%;bottom:-140px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(140,200,255,.35),rgba(140,200,255,0) 70%);}
-        .kgb-card1{position:absolute;right:120px;top:38px;width:56px;height:36px;border-radius:7px;background:linear-gradient(135deg,rgba(255,255,255,.35),rgba(255,255,255,.12));border:1px solid rgba(255,255,255,.35);animation:kgb-drift 5.5s ease-in-out infinite;}
-        .kgb-card2{position:absolute;right:64px;top:78px;width:42px;height:27px;border-radius:6px;background:linear-gradient(135deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.3);animation:kgb-drift2 6.5s ease-in-out .7s infinite;}
-        .kgb-spark1{position:absolute;left:46%;top:34px;width:8px;height:8px;border-radius:50%;background:#fff;animation:kgb-twinkle 2.8s ease-in-out infinite;}
-        .kgb-spark2{position:absolute;right:250px;bottom:90px;width:6px;height:6px;border-radius:50%;background:#fff;animation:kgb-twinkle 3.4s ease-in-out 1.1s infinite;}
-        .kgb-inner{position:relative;display:flex;gap:44px;align-items:center;padding:44px 48px 30px;}
-        .kgb-left{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:14px;}
-        .kgb-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:7px 14px;backdrop-filter:blur(6px);font-size:13px;font-weight:700;color:#fff;}
-        .kgb-title{font-size:37px;font-weight:800;letter-spacing:-1px;line-height:1.25;color:#fff;}
-        .kgb-title b{color:#8BD3FF;font-weight:800;}
-        .kgb-sub{font-size:17px;font-weight:600;color:rgba(255,255,255,.94);letter-spacing:-.3px;}
-        .kgb-note{font-size:14px;color:rgba(255,255,255,.72);letter-spacing:-.2px;}
-        .kgb-cta{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:10px;background:#fff;color:#1B64DA;border-radius:14px;padding:16px 30px;font-size:17px;font-weight:800;letter-spacing:-.3px;margin-top:12px;box-shadow:0 12px 26px rgba(6,35,90,.35);transition:transform .15s ease,box-shadow .15s ease;}
-        .kgb-cta:hover{transform:translateY(-2px);box-shadow:0 16px 32px rgba(6,35,90,.45);}
-        .kgb-cta::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(49,130,246,.16),transparent);transform:translateX(-160%) skewX(-18deg);animation:kgb-sheen 3.4s ease-in-out infinite;}
-        .kgb-steps{width:530px;flex-shrink:0;display:flex;align-items:stretch;gap:12px;}
-        .kgb-step{flex:1;border-radius:18px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(8px);padding:20px 14px 16px;display:flex;flex-direction:column;align-items:center;gap:10px;animation:kgb-step 7.5s ease-in-out infinite;}
-        .kgb-step:nth-child(3){animation-delay:2.5s;}
-        .kgb-step:nth-child(5){animation-delay:5s;}
-        .kgb-step-name{font-size:16px;font-weight:800;color:#fff;text-align:center;}
-        .kgb-step-desc{font-size:12px;font-weight:500;color:rgba(255,255,255,.75);text-align:center;margin-top:3px;}
-        .kgb-arrow{align-self:center;flex-shrink:0;animation:kgb-arrow 1.8s ease-in-out infinite;}
-        .kgb-arrow.d2{animation-delay:.9s;}
-        .kgb-art{position:relative;width:72px;height:72px;animation:kgb-float 4s ease-in-out infinite;}
-        .kgb-step:nth-child(3) .kgb-art{animation-delay:.6s;}
-        .kgb-step:nth-child(5) .kgb-art{animation-delay:1.2s;}
-        .kgb-gc-back{position:absolute;left:11px;top:16px;width:52px;height:33px;border-radius:8px;background:linear-gradient(135deg,#CFE4FF,#9CC4FF);transform:rotate(-10deg);}
-        .kgb-gc-front{position:absolute;left:7px;top:24px;width:58px;height:36px;border-radius:8px;background:linear-gradient(135deg,#EAF3FF,#CFE4FF);transform:rotate(3deg);box-shadow:0 8px 16px rgba(5,30,80,.3);display:flex;align-items:center;justify-content:center;overflow:hidden;}
-        .kgb-gc-ribbon{position:absolute;left:12px;top:0;bottom:0;width:3px;background:rgba(27,100,218,.45);}
-        .kgb-gc-label{position:relative;font-size:10px;font-weight:800;color:#1B64DA;background:rgba(27,100,218,.12);padding:2px 6px;border-radius:6px;letter-spacing:.5px;}
-        .kgb-ph-body{position:absolute;left:19px;top:4px;width:34px;height:62px;border-radius:9px;background:#12233B;padding:3px;box-shadow:0 8px 16px rgba(5,25,60,.4);}
-        .kgb-ph-screen{position:relative;width:100%;height:100%;background:#fff;border-radius:6px;overflow:hidden;}
-        .kgb-ph-notch{position:absolute;left:50%;top:3px;transform:translateX(-50%);width:12px;height:3px;border-radius:2px;background:#12233B;}
-        .kgb-ph-ticket{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:24px;height:15px;border-radius:3px;background:linear-gradient(135deg,#3D8BFF,#1B64DA);display:flex;align-items:center;justify-content:center;font-size:6px;font-weight:800;color:#fff;}
-        .kgb-ph-barcode{position:absolute;left:50%;top:35px;transform:translateX(-50%);width:22px;height:9px;background:repeating-linear-gradient(90deg,#26313D 0 1.5px,transparent 1.5px 3.5px);}
-        .kgb-ph-check{position:absolute;right:6px;top:2px;width:21px;height:21px;border-radius:50%;background:#8BD3FF;border:2.5px solid #fff;display:flex;align-items:center;justify-content:center;}
-        .kgb-bill1{position:absolute;left:9px;top:36px;width:52px;height:15px;border-radius:4px;background:linear-gradient(135deg,#2FA96F,#1F8A57);transform:rotate(2deg);}
-        .kgb-bill2{position:absolute;left:8px;top:28px;width:53px;height:15px;border-radius:4px;background:linear-gradient(135deg,#3FC98F,#2AA46F);transform:rotate(-3deg);}
-        .kgb-bill3{position:absolute;left:10px;top:19px;width:52px;height:16px;border-radius:4px;background:linear-gradient(135deg,#4BD79B,#31B47C);transform:rotate(1deg);box-shadow:0 6px 12px rgba(5,50,30,.35);overflow:hidden;}
-        .kgb-bill3 i{position:absolute;left:50%;top:0;bottom:0;transform:translateX(-50%);width:12px;background:rgba(255,255,255,.4);}
-        .kgb-coin{position:absolute;right:3px;bottom:6px;width:25px;height:25px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE082,#F6B93B);border:2px solid #E09E1A;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#8A5B00;box-shadow:0 4px 8px rgba(60,40,5,.4);font-style:normal;}
-        .kgb-ticker{position:relative;overflow:hidden;border-top:1px solid rgba(255,255,255,.18);padding:12px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);}
-        .kgb-ticker-track{display:flex;width:max-content;animation:kgb-marquee 22s linear infinite;}
-        .kgb-ticker-row{display:flex;align-items:center;gap:12px;padding-right:12px;}
-        .kgb-ticker-row span{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:rgba(255,255,255,.88);white-space:nowrap;}
-        .kgb-ticker-row i{color:rgba(255,255,255,.4);font-style:normal;}
-        @media (max-width: 860px){
-          .kgb{border-radius:20px;}
-          .kgb-inner{flex-direction:column;align-items:stretch;gap:14px;padding:24px 20px 0;}
-          .kgb-left{gap:13px;}
-          .kgb-badge{font-size:12px;padding:6px 12px;}
-          .kgb-title{font-size:25px;letter-spacing:-.8px;line-height:1.3;}
-          .kgb-sub{font-size:14px;font-weight:500;line-height:1.5;}
-          .kgb-note{font-size:12.5px;}
-          .kgb-steps{width:100%;gap:8px;}
-          .kgb-step{border-radius:14px;padding:12px 6px 10px;gap:6px;}
-          .kgb-arrow{display:none;}
-          .kgb-art{width:44px;height:44px;animation:none;}
-          .kgb-art > *{transform-origin:0 0;}
-          .kgb-artbox{position:absolute;left:50%;top:50%;width:72px;height:72px;transform:translate(-50%,-50%) scale(.55);}
-          .kgb-step-name{font-size:13px;}
-          .kgb-step-desc{display:none;}
-          .kgb-cta{width:100%;justify-content:center;height:52px;padding:0;font-size:16px;border-radius:13px;margin-top:2px;order:5;}
-          .kgb-card1{right:22px;top:20px;width:40px;height:26px;}
-          .kgb-card2,.kgb-spark2{display:none;}
-          .kgb-ticker{margin-top:16px;padding:10px 0;}
-          .kgb-ticker-track{animation-duration:16s;}
-          .kgb-ticker-row span{font-size:12px;}
-          /* 모바일 순서: 배지→제목→설명→스텝→CTA */
-          .kgb-left{display:contents;}
-          .kgb-inner{display:flex;}
-          .kgb-inner > .kgb-steps{order:4;}
+            #sec-1 .kgt-track { animation: none; }
+            #sec-1 .kgt-stream { overflow-x: auto; }
+            #sec-1 .kgt-row + .kgt-row { display: none; }
         }
 
-        .deal_note {
-            font-size: 1.35rem; line-height: 1.65; color: #8a8f98;
-            background: #fafafb; border: 1px solid #f0f0f2; border-radius: 12px;
-            padding: 13px 16px; margin-bottom: 4rem;
+        #sec-1 .mall_strip {
+            grid-area: markets;
+            padding-block: 18px;
+            align-self: start;
+            border-bottom: 1px solid var(--deal-line);
         }
+        #sec-1 .ms_label { font-size: 14px; font-weight: 700; color: var(--deal-muted); }
+        #sec-1 .ms_logos { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; margin-top: 8px; }
+        #sec-1 .ms_logos img { width: auto; height: auto; max-width: 68px; max-height: 18px; object-fit: contain; }
+        #sec-1 .hero_card--trend {
+            grid-area: trend;
+            margin-top: 18px;
+            background: var(--deal-surface);
+            border: 1px solid var(--deal-line);
+            border-radius: var(--deal-radius);
+        }
+        #sec-1 .trend_svg { display: block; width: 100%; max-width: 350px; height: auto; overflow: visible; margin: 8px auto 0; }
+        #sec-1 .trend_svg .t_area { fill: var(--deal-tint); }
+        #sec-1 .trend_svg .t_avg, #sec-1 .trend_svg .t_line { stroke: var(--deal-action); }
+        #sec-1 .trend_svg .t_line { stroke: var(--deal-navy); }
+        #sec-1 .trend_svg text { fill: var(--deal-muted); font-size: 14px; }
+        #sec-1 :is(.trend_legend, .trend_axis) { display: flex; gap: 10px; font-size: 14px; color: var(--deal-muted); }
+        #sec-1 .trend_axis { justify-content: space-between; max-width: 350px; margin-inline: auto; }
+        #sec-1 .trend_legend .lg { display: inline-flex; align-items: center; gap: 5px; }
+        #sec-1 .trend_legend .lg::before { content: ""; width: 14px; border-top: 2px solid var(--deal-navy); }
+        #sec-1 .trend_legend .lg.a::before { border-top: 2px dashed var(--deal-action); }
+        #sec-1 :is(.trend_delta, .trend_empty) { color: var(--deal-muted); font-size: 14px; margin-top: 6px; }
 
-        /* ---- 블록 제목 (협회 톤: 제목 + 부제, 좌측 바) ---- */
-        .deal_block_title { margin: 0 0 1.8rem; padding-left: 14px; position: relative; }
-        .deal_block_title::before {
-            content: ""; position: absolute; left: 0; top: 4px; bottom: 4px; width: 5px;
-            border-radius: 3px; background: var(--po-color);
+        #sec-1 .hero_stats {
+            grid-area: stats;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            border-bottom: 1px solid var(--deal-line);
         }
-        .deal_block_title h2 { font-size: 2.2rem; font-weight: 800; margin: 0 0 4px; letter-spacing: -.01em; }
-        .deal_block_title span { font-size: 1.4rem; color: #97a0ad; font-weight: 500; }
+        #sec-1 .hero_stats:empty { display: none; }
+        #sec-1 .stat { padding: 12px 16px; }
+        #sec-1 .stat + .stat { border-inline-start: 1px solid var(--deal-line); }
+        #sec-1 .stat b { display: block; font-size: 20px; font-weight: 800; }
+        #sec-1 .stat span { color: var(--deal-muted); font-size: 14px; }
 
-        /* ---- 마켓별 최고 할인율 요약표 ---- */
-        .summary_scroll {
-            overflow-x: auto; margin-bottom: 1rem;
-            border: 1px solid var(--deal-line); border-radius: var(--deal-radius);
-            box-shadow: var(--deal-shadow); -webkit-overflow-scrolling: touch;
+        /* 상담 배너는 내용과 단계만 강조한다. */
+        #sec-1 .kgb {
+            color: var(--deal-surface);
+            background: var(--deal-navy);
+            border-radius: var(--deal-radius);
+            margin-bottom: 28px;
         }
-        table.summary_table { width: 100%; border-collapse: collapse; min-width: 600px; font-size: 1.6rem; text-align: center; }
-        table.summary_table th, table.summary_table td { border-bottom: 1px solid var(--deal-line); padding: 15px 10px; }
-        table.summary_table thead th {
-            background: var(--deal-navy); color: #fff; font-weight: 700; font-size: 1.5rem;
-            border-bottom: none; position: sticky; top: 0;
+        #sec-1 .kgb-inner {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: center;
+            gap: 20px 32px;
+            padding: 24px;
         }
-        table.summary_table thead th:first-child { background: #123a6d; position: sticky; left: 0; z-index: 3; }
-        table.summary_table tbody th {
-            background: #f6f8fb; font-weight: 700; white-space: nowrap; color: #333;
-            position: sticky; left: 0; z-index: 1;
+        #sec-1 .kgb-badge { display: flex; gap: 6px; align-items: center; font-size: 14px; }
+        #sec-1 .kgb-title { font-size: clamp(24px, 2.5vw, 34px); font-weight: 800; line-height: 1.25; margin-block: 6px; }
+        #sec-1 :is(.kgb-sub, .kgb-note, .kgb-step-desc, .kgb-ticker-row) { color: var(--deal-on-dark); }
+        #sec-1 :is(.kgb-note, .kgb-step-desc, .kgb-ticker-row) { font-size: 14px; }
+        #sec-1 :is(.kgb-cta, .alert_btn) {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            min-height: 44px;
+            padding: 8px 14px;
+            border: 1px solid var(--deal-action);
+            border-radius: var(--deal-radius);
+            background: var(--deal-action);
+            color: var(--deal-surface);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
         }
-        table.summary_table tbody tr:last-child th,
-        table.summary_table tbody tr:last-child td { border-bottom: none; }
-        table.summary_table tbody tr:hover td,
-        table.summary_table tbody tr:hover th { background: #f0f6ff; }
-        table.summary_table .rate { font-weight: 700; color: #4a5160; }
-        table.summary_table .rate.best {
-            display: inline-block; background: var(--po-color); color: #fff;
-            border-radius: 999px; padding: 4px 14px; font-weight: 800;
-        }
-        table.summary_table .none { color: #d0d3d8; }
-        .summary_hint { font-size: 1.3rem; color: #aaa; margin: 1rem 0 5.5rem; }
+        #sec-1 :is(.kgb-cta, .alert_btn):hover { background-color: var(--deal-navy); border-color: var(--deal-surface); }
+        #sec-1 .kgb-cta { margin-top: 12px; }
+        #sec-1 .kgb-cta:focus-visible { outline-color: var(--deal-highlight); }
+        #sec-1 .kgb-cta svg:first-child { fill: currentColor; }
+        #sec-1 .kgb-cta svg:last-child { stroke: currentColor; }
+        #sec-1 .kgb-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+        #sec-1 .kgb-step { border-inline-start: 1px solid var(--deal-dark-line); padding-inline-start: 10px; }
+        #sec-1 :is(.kgb-gc-label, .kgb-ph-ticket, .kgb-coin) { font-size: 14px; font-style: normal; color: var(--deal-on-dark); }
+        #sec-1 .kgb-step-name { font-weight: 800; color: var(--deal-surface); }
+        #sec-1 :is(.kgb-arrow, .kgb-ph-check) { display: none; }
+        #sec-1 .kgb-ticker { padding: 8px 24px; border-top: 1px solid var(--deal-dark-line); }
+        #sec-1 .kgb-ticker-row { display: flex; flex-wrap: wrap; gap: 4px 9px; align-items: center; }
+        #sec-1 .kgb-ticker-row span { display: inline-flex; align-items: center; gap: 4px; }
+        #sec-1 .kgb-ticker-row + .kgb-ticker-row { display: none; }
 
-        /* ---- 구매 한도·안전 체크리스트 ---- */
-        .limit_note { font-size: 1.3rem; color: #8a919e; margin-top: 1rem; line-height: 1.7; }
-        .safe_list { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; }
-        .safe_list li {
-            background: #fff; border: 1px solid var(--deal-line); border-radius: var(--deal-radius);
-            padding: 14px 18px; font-size: 1.4rem; line-height: 1.75; color: #3a4050;
+        #sec-1 :is(.deal_note, .promo_disclosure, .rate_crosslink) {
+            margin: 0 0 20px;
+            padding: 12px 16px;
+            border: 1px solid var(--deal-line);
+            border-inline-start: 3px solid var(--po-color);
+            border-radius: var(--deal-radius);
+            background: var(--deal-tint);
+            color: var(--deal-navy);
+            font-size: 14px;
         }
-        .safe_list li::before { content: "✓"; font-weight: 800; color: var(--po-color, #1f4fa3); margin-right: 8px; }
-        .safe_list li a { color: var(--deal-navy); font-weight: 700; text-decoration: underline; }
-        @media (max-width: 760px) {
-            .safe_list li { font-size: 1.35rem; }
+        #sec-1 .cat_chips {
+            position: sticky;
+            top: 82px;
+            z-index: 20;
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            scrollbar-width: thin;
+            padding: 8px 3px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid var(--deal-line);
+            background: var(--deal-surface);
         }
+        #sec-1 .chip {
+            display: inline-flex;
+            flex: none;
+            align-items: center;
+            min-height: 44px;
+            padding: 6px 12px;
+            border: 1px solid var(--deal-line-strong);
+            border-radius: var(--deal-radius);
+            color: var(--deal-navy);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        #sec-1 .chip:hover { background-color: var(--deal-tint); }
+        #sec-1 .chip.active { color: var(--deal-surface); background: var(--deal-navy); border-color: var(--deal-navy); }
+        #sec-1 .deal_group { scroll-margin-top: 152px; }
 
-        /* ---- 핫딜 알림 받기 ---- */
-        .alert_box {
-            background: linear-gradient(135deg, #f5f8ff 0%, #eef3ff 100%);
-            border: 1px solid #dbe6ff; border-radius: var(--deal-radius);
-            padding: 22px 24px; font-size: 1.4rem; line-height: 1.8; color: #33517f;
+        #sec-1 .deal_block_title {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            align-items: end;
+            gap: 6px 24px;
+            padding-bottom: 14px;
         }
-        .alert_box .alert_btn {
-            display: inline-block; margin: 10px 8px 4px 0; padding: 11px 22px;
-            border-radius: 999px; background: var(--deal-navy); color: #fff;
-            font-weight: 700; font-size: 1.35rem; text-decoration: none;
+        #sec-1 .deal_block_title span { color: var(--deal-muted); }
+        #sec-1 .summary_scroll {
+            overflow-x: auto;
+            border: 1px solid var(--deal-line);
+            border-radius: var(--deal-radius);
+            background: var(--deal-surface);
         }
-        .alert_box .alert_btn:hover { background: #1f4fa3; }
-        .alert_box .alert_hint { font-size: 1.3rem; color: #6a7ea6; margin-top: 10px; }
+        #sec-1 table.summary_table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        #sec-1 table.summary_table :is(th, td) { padding: 11px 12px; text-align: center; }
+        #sec-1 table.summary_table th:first-child { text-align: left; }
+        #sec-1 table.summary_table thead { background: var(--deal-navy); color: var(--deal-surface); font-weight: 700; }
+        #sec-1 table.summary_table tbody tr + tr { border-top: 1px solid var(--deal-line); }
+        #sec-1 table.summary_table .rate { font-variant-numeric: tabular-nums; }
+        #sec-1 table.summary_table .rate.best { color: var(--deal-action); font-weight: 800; }
+        #sec-1 table.summary_table .none { color: var(--deal-muted); }
+        #sec-1 #summaryHead th { min-width: 82px; }
+        #sec-1 :is(.summary_hint, .limit_note, .seo_reference) { margin: 8px 0 0; font-size: 14px; color: var(--deal-muted); }
+        #sec-1 .summary_hint { margin-bottom: 40px; }
+        #sec-1 .purchase_limits .summary_table td:last-child { text-align: left; }
 
-        /* ---- 상품권 종류별 딜 목록 ---- */
-        .deal_group { margin-bottom: 4rem; }
-        .deal_cat_title {
-            font-size: 1.9rem; font-weight: 800; margin: 0 0 1.4rem; color: #222;
-            display: flex; align-items: center; gap: 9px;
+        #sec-1 .deal_group { margin-bottom: 28px; }
+        #sec-1 .deal_cat_title { margin: 0 0 5px; }
+        #sec-1 .cat_intro { color: var(--deal-muted); margin: 0 0 10px; }
+        #sec-1 .deal_list {
+            border: 1px solid var(--deal-line);
+            border-radius: var(--deal-radius);
+            background: var(--deal-surface);
         }
-        .deal_cat_title::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--po-color); }
-        /* 종류별 설명 문단 — 검색엔진이 읽을 본문이자 이용자에게 주는 맥락.
-           딜 목록이 주인공이므로 보조 정보로 물러나 보이게 작고 연하게 둔다.
-           실제 크기는 루트 폰트(뷰포트별 10px/9px)에 따라 11.7~13px.
-           이보다 더 줄이지는 말 것 — 딜 상품명(13.5~15px) 대비 이미 0.87배로,
-           더 내리면 가독성이 떨어지고 본문으로서의 무게도 잃는다. */
-        .cat_intro {
-            margin: -0.7rem 0 1.4rem; padding-left: 17px;
-            font-size: 1.3rem; line-height: 1.7; color: #8a919e; max-width: 74ch;
-            letter-spacing: -0.1px;
+        #sec-1 .deal_item {
+            display: grid;
+            grid-template-columns: 20px minmax(0, 92px) minmax(0, 1fr) 44px minmax(58px, auto) minmax(70px, auto) 16px;
+            grid-template-areas: "rank seller title tag rate price next";
+            align-items: center;
+            gap: 5px 12px;
+            padding: 10px 14px;
+            min-height: 56px;
+            color: var(--deal-navy);
+            line-height: 1.4;
+            text-decoration: none;
         }
-        /* ---- 자주 묻는 질문(FAQ) ---- */
-        .faq_list { display: flex; flex-direction: column; gap: 10px; }
-        .faq_item {
-            border: 1px solid #e6e9ef; border-radius: 14px; background: #fff;
-            padding: 0 18px; transition: border-color .15s, box-shadow .15s;
+        #sec-1 .deal_item + .deal_item { border-top: 1px solid var(--deal-line); }
+        #sec-1 .deal_item .rank { grid-area: rank; text-align: center; color: var(--deal-muted); font-size: 14px; font-weight: 700; }
+        #sec-1 .deal_item.top .rank { color: var(--deal-action); }
+        #sec-1 .deal_item .seller { grid-area: seller; }
+        #sec-1 .deal_item .d_title { grid-area: title; font-weight: 700; }
+        #sec-1 .deal_item .best_tag { grid-area: tag; font-size: 14px; font-weight: 700; color: var(--deal-action); text-align: right; }
+        #sec-1 .deal_item .rate_pill { grid-area: rate; color: var(--deal-action); font-size: 22px; font-weight: 800; }
+        #sec-1 .deal_item .d_price { grid-area: price; font-size: 14px; font-weight: 700; }
+        #sec-1 .deal_item :is(.rate_pill, .d_price) { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+        #sec-1 .deal_item .go { grid-area: next; }
+        #sec-1 .deal_item.promo {
+            grid-template-columns: minmax(0, 92px) minmax(0, 1fr) auto 16px;
+            grid-template-areas: "seller title tag next" ". desc desc .";
         }
-        .faq_item[open] { border-color: #bcd7ff; box-shadow: 0 6px 18px rgba(31,79,163,.07); }
-        .faq_item summary {
-            list-style: none; cursor: pointer; padding: 17px 0;
-            font-size: 1.55rem; font-weight: 700; color: #222;
-            display: flex; align-items: center; justify-content: space-between; gap: 12px;
-        }
-        .faq_item summary::-webkit-details-marker { display: none; }
-        .faq_item summary::after {
-            content: ""; flex: none; width: 9px; height: 9px; margin-right: 4px;
-            border-right: 2px solid #9aa3ae; border-bottom: 2px solid #9aa3ae;
-            transform: rotate(45deg) translateY(-2px); transition: transform .2s;
-        }
-        .faq_item[open] summary::after { transform: rotate(-135deg) translateY(-2px); }
-        .faq_item .faq_a {
-            margin: 0; padding: 0 0 18px; font-size: 1.45rem; line-height: 1.8; color: #5c6470;
-        }
-        .faq_item .faq_a a { color: var(--deal-navy); font-weight: 700; text-decoration: underline; }
-        @media (max-width: 767px) {
-            /* font-size 는 오버라이드하지 않는다 — 루트 폰트가 뷰포트에 따라 이미
-               줄어들어(10px→9px) 여기서 또 줄이면 좁은 데스크톱보다 커지는 역전이 생긴다 */
-            .cat_intro { padding-left: 0; }
-            .faq_item summary { font-size: 1.42rem; }
-            .faq_item .faq_a { font-size: 1.35rem; }
-        }
-        .deal_list { display: flex; flex-direction: column; gap: 10px; }
-        .deal_item {
-            display: flex; align-items: center; gap: 14px;
-            padding: 15px 18px; border: 1px solid var(--deal-line); border-radius: 12px;
-            background: #fff; text-decoration: none; color: #222;
-            transition: box-shadow .15s, border-color .15s, transform .15s;
-        }
-        .deal_item:hover { border-color: var(--po-color); box-shadow: 0 6px 18px rgba(9,124,255,.1); transform: translateY(-1px); }
-        .deal_item .rank { flex-shrink: 0; width: 24px; text-align: center; font-size: 1.45rem; font-weight: 800; color: #c2c6cd; }
-        .deal_item.top .rank { color: var(--po-color); }
-        .deal_item .seller {
-            flex-shrink: 0; min-width: 74px; text-align: center;
-            font-size: 1.35rem; font-weight: 700; color: #555;
-            background: #f2f3f5; padding: 6px 8px; border-radius: 6px;
-        }
-        /* 마켓 로고가 있는 판매처는 흰 배경 칩에 로고 표시 */
-        .deal_item .seller.has_logo,
-        .h3_seller.has_logo {
-            background: #fff; border: 1px solid #e9eaee;
-            display: inline-flex; align-items: center; justify-content: center;
-            padding: 5px 10px;
-        }
-        /* 로고마다 가로세로 비율이 달라, 동일 크기 상자 안에 맞춰 넣어 시각적 균형을 맞춘다 */
-        .mall_logo { width: 62px; height: 16px; object-fit: contain; display: block; }
-        .summary_table .mall_logo { width: 74px; height: 20px; margin: 0 auto; }
+        #sec-1 .promo_badge { grid-area: tag; font-size: 14px; font-weight: 700; color: var(--deal-action); }
+        #sec-1 .d_desc { grid-area: desc; font-size: 14px; color: var(--deal-muted); }
 
-        /* 네이버 스마트스토어: 플랫폼 로고 + 스토어명을 함께 표기 */
-        .deal_item .seller.has_platform,
-        .h3_seller.has_platform {
-            background: #fff; border: 1px solid #e9eaee;
-            display: inline-flex; align-items: center; gap: 6px;
-            padding: 5px 10px; max-width: 170px; box-sizing: border-box;
+        #sec-1 .dept_conv {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px 24px;
+            min-height: 44px;
+            padding: 14px 16px;
+            border: 1px solid var(--deal-line);
+            border-inline-start: 3px solid var(--po-color);
+            border-radius: var(--deal-radius);
+            background: var(--deal-tint);
+            color: var(--deal-navy);
         }
-        .platform_logo { height: 11px; width: auto; flex-shrink: 0; }
-        .store_name {
-            font-size: 1.2rem; font-weight: 600; color: #666; line-height: 16px;
-            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-        }
-        .summary_table .seller_cell { display: inline-flex; align-items: center; justify-content: center; gap: 6px; max-width: 150px; }
-        .summary_table .platform_logo { height: 12px; }
-        .summary_table .store_name { font-size: 1.3rem; color: #333; }
-        .deal_item .rate_pill {
-            flex-shrink: 0; min-width: 74px; text-align: center;
-            font-size: 1.65rem; font-weight: 800; color: #fff;
-            background: var(--po-color); padding: 7px 10px; border-radius: 8px;
-        }
-        .deal_item .rate_pill.hot { background: #ff3b30; }
-        .deal_item .d_title { flex: 1; font-size: 1.5rem; line-height: 1.4; word-break: keep-all; color: #2a2e35; }
-        .deal_item .best_tag {
-            flex-shrink: 0; font-size: 1.2rem; font-weight: 800; color: var(--po-color);
-            background: rgba(9,124,255,.1); padding: 3px 9px; border-radius: 6px;
-        }
-        .deal_item .go { flex-shrink: 0; color: #c8ccd2; display: inline-flex; align-items: center; }
-        .deal_item .go svg { width: 20px; height: 20px; }
+        #sec-1 .dept_conv:hover { background-color: var(--deal-line); }
+        #sec-1 .dept_conv .t strong { display: block; }
+        #sec-1 .dept_conv .t span { color: var(--deal-muted); font-size: 14px; }
+        #sec-1 .dept_conv .go_txt { display: inline-flex; align-items: center; flex: none; font-size: 14px; color: var(--deal-action); font-weight: 700; }
 
-        /* ---- 카테고리 바로가기 칩 (sticky) ---- */
-        .cat_chips {
-            /* top 은 고정 헤더(#gnb) 높이만큼 내려서 헤더 밑에 숨지 않게 */
-            position: sticky; top: 82px; z-index: 20;
-            display: flex; gap: 8px; overflow-x: auto; -webkit-overflow-scrolling: touch;
-            background: #fff; padding: 10px 2px; margin: 0 0 3rem;
-            scrollbar-width: none;
+        #sec-1 :is(#promoSection, .faq_section, .purchase_limits, .safe_section, .alert_section) { margin-top: 48px; }
+        #sec-1 .seo_method {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
+            gap: 12px 32px;
+            margin-top: 56px;
+            border-block: 1px solid var(--deal-line);
+            padding-block: 22px;
         }
-        .cat_chips::-webkit-scrollbar { display: none; }
-        .cat_chips .chip {
-            flex-shrink: 0; font-size: 1.35rem; font-weight: 700; color: #4a5160;
-            background: #f2f4f7; border: 1px solid var(--deal-line); border-radius: 999px;
-            padding: 7px 16px; text-decoration: none;
-            transition: background .15s, color .15s, border-color .15s;
+        #sec-1 .seo_method .deal_block_title { display: block; padding: 0; }
+        #sec-1 .seo_copy { margin: 0; }
+        #sec-1 .faq_list { border-top: 2px solid var(--deal-navy); }
+        #sec-1 .faq_item { border-bottom: 1px solid var(--deal-line); background: var(--deal-surface); }
+        #sec-1 .faq_item[open] { background: var(--deal-tint); }
+        #sec-1 .faq_item summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            min-height: 50px;
+            padding: 10px 14px;
+            cursor: pointer;
+            font-weight: 700;
+            list-style: none;
         }
-        .cat_chips .chip:hover { background: #e8f1ff; border-color: #bcd7ff; color: var(--deal-navy); }
-        .cat_chips .chip.active { background: var(--deal-navy); border-color: var(--deal-navy); color: #fff; }
-        .deal_group { scroll-margin-top: 145px; }
-
-        /* ---- 실구매가 표시 ---- */
-        .deal_item .d_price { flex-shrink: 0; font-size: 1.4rem; font-weight: 700; color: #4a5160; white-space: nowrap; }
-
-        /* ---- 할인율 pill 농도 (높을수록 진하게) ---- */
-        .deal_item .rate_pill.r5 { background: var(--deal-navy); }
-        .deal_item .rate_pill.r1 { background: #e8f1ff; color: var(--deal-navy); }
-
-        /* ---- 백화점상품권 → 할부구매 전환 카드 ---- */
-        .dept_conv {
-            display: flex; align-items: center; gap: 16px;
-            border: 1px solid #dbe8ff; border-left: 5px solid var(--deal-navy); border-radius: 12px;
-            background: #f8fbff; padding: 17px 20px; margin: -1rem 0 4.5rem;
-            text-decoration: none; transition: box-shadow .15s;
+        #sec-1 .faq_item summary::-webkit-details-marker { display: none; }
+        #sec-1 .faq_item summary::after { content: "+"; color: var(--deal-action); font-size: 20px; }
+        #sec-1 .faq_item[open] summary::after { content: "−"; }
+        #sec-1 .faq_a { margin: 0; padding: 0 14px 14px; }
+        #sec-1 .deal_wrap :is(.faq_a, .safe_list, .rate_crosslink, .seo_reference) a { color: var(--deal-action); text-decoration: underline; }
+        #sec-1 .safe_section {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+            align-items: start;
+            gap: 0 28px;
         }
-        .dept_conv:hover { box-shadow: 0 6px 18px rgba(23,69,127,.13); }
-        .dept_conv .t { flex: 1; }
-        .dept_conv .t strong { display: block; font-size: 1.55rem; font-weight: 800; color: #222; margin-bottom: 3px; }
-        .dept_conv .t span { font-size: 1.35rem; color: #5f6b7d; line-height: 1.5; word-break: keep-all; }
-        .dept_conv .go_txt {
-            flex-shrink: 0; display: inline-flex; align-items: center; gap: 2px;
-            font-size: 1.4rem; font-weight: 800; color: var(--deal-navy); white-space: nowrap;
+        #sec-1 .safe_section .deal_block_title { grid-column: 1 / -1; }
+        #sec-1 .seo_figure { margin: 0; padding: 12px; border: 1px solid var(--deal-line); border-radius: var(--deal-radius); background: var(--deal-surface); }
+        #sec-1 .seo_figure img { display: block; width: 100%; }
+        #sec-1 .seo_labels { margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; }
+        #sec-1 .safe_list { padding: 0; margin: 0; list-style: none; counter-reset: deal-safety; }
+        #sec-1 .safe_list li {
+            position: relative;
+            min-height: 44px;
+            padding: 10px 0 10px 38px;
+            border-top: 1px solid var(--deal-line);
+            counter-increment: deal-safety;
         }
-
-        /* ---- 협회 안내 문단 ---- */
-        .deal_guide { margin-top: 1rem; }
-
-        /* ---- 추천 특가(제휴) 섹션 ---- */
-        .promo_disclosure {
-            font-size: 1.3rem; line-height: 1.6; color: #a06a00;
-            background: #fff8ec; border: 1px solid #ffe6b0; border-radius: 10px;
-            padding: 12px 14px; margin: 0 0 1.6rem;
+        #sec-1 .safe_list li::before {
+            content: counter(deal-safety, decimal-leading-zero);
+            position: absolute;
+            inset: 10px auto auto 0;
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--deal-action);
         }
-        .deal_item.promo { border-color: #ffe0a6; }
-        .deal_item.promo:hover { border-color: #ff9f1a; box-shadow: 0 6px 18px rgba(255,159,26,.15); }
-        .deal_item.promo .seller { background: #fff2d6; color: #7a5200; }
-        .deal_item.promo .promo_badge {
-            flex-shrink: 0; font-size: 1.3rem; font-weight: 700; color: #7a5200;
-            background: #ffd98a; padding: 6px 10px; border-radius: 8px;
-        }
-        .deal_item.promo .d_desc { flex-basis: 100%; order: 4; font-size: 1.35rem; color: #999; margin-top: 2px; }
+        #sec-1 .alert_section { padding: 22px 24px; background: var(--deal-navy); color: var(--deal-surface); border-radius: var(--deal-radius); }
+        #sec-1 .alert_section .deal_block_title span, #sec-1 .alert_hint { color: var(--deal-on-dark); }
+        #sec-1 .alert_box { display: flex; flex-wrap: wrap; gap: 8px; }
+        #sec-1 .alert_box p { flex-basis: 100%; margin: 0; }
+        #sec-1 .alert_box .alert_hint { font-size: 14px; }
+        #sec-1 .alert_btn:focus-visible { outline-color: var(--deal-highlight); }
+        #sec-1 .rate_crosslink { margin: 20px 0 0; }
+        #sec-1 .deal_guide { margin: 24px 0 0; padding: 16px 0 0; border-top: 1px solid var(--deal-line); }
+        #sec-1 .deal_guide p { font: inherit; margin: 0 0 8px; }
 
-        @media screen and (max-width: 940px) {
-            /* 히어로 2단 → 세로 스택 */
-            .deal_hero { grid-template-columns: 1fr; gap: 20px; }
-            .deal_hero h1 { font-size: 3.6rem; }
-            .deal_hero {
-                padding: 22px 18px;
-                background:
-                    linear-gradient(180deg, rgba(255,255,255,.7) 0, rgba(255,255,255,.94) 30vw, #fff 66vw),
-                    url('/img/seo/deal-hero-bg.webp?v=20261119d') center top / 100% auto no-repeat,
-                    #fff;
+        #sec-2 { padding: 0; max-width: none; margin-block: 24px 44px; }
+        #sec-2 .kv_work_btn {
+            display: flex;
+            justify-content: space-between;
+            gap: 6px 16px;
+            padding: 14px 16px;
+            min-height: 44px;
+            border: 1px solid var(--deal-line);
+            border-inline-start: 3px solid var(--po-color);
+            border-radius: var(--deal-radius);
+            background: var(--deal-tint);
+            color: var(--deal-navy);
+            font: inherit;
+        }
+        #sec-2 .kv_work_btn:hover { background-color: var(--deal-line); }
+        #sec-2 .kv_work_btn .center.line { display: none; }
+        #sec-2 .kv_work_btn :is(.left, .right) { width: auto; flex: none; max-width: 100%; }
+        #sec-2 .kv_work_btn :is(.left p, .right p) { font: 700 16px/1.45 Pretendard, sans-serif; }
+        #sec-2 .kv_work_btn :is(.left span, .right span, rt) { color: inherit; font-size: 14px; }
+        #sec-2 .kv_work_btn .right { display: flex; align-items: center; gap: 6px; color: var(--deal-action); }
+        #sec-2 .kv_work_btn .arrow { width: 16px; height: 16px; }
+
+        @media (max-width: 970px) {
+            #sec-1 .deal_hero { gap: 0 24px; padding-top: 28px; }
+            #sec-1 .deal_hero::before { inset-block-start: -28px; }
+            #sec-1 .hero_card { padding: 14px; }
+            #sec-1 .hc_head { gap: 2px 8px; }
+            #sec-1 .hot3_row { grid-template-columns: 16px minmax(0, 48px) minmax(0, 1fr) max-content 12px; gap: 5px; }
+            #sec-1 .h3_val b { font-size: 22px; }
+        }
+        @media (max-width: 640px) {
+            #sec-1 .deal_hero {
+                grid-template-columns: minmax(0, 1fr);
+                grid-template-areas: "intro" "top" "trust" "ticker" "markets" "trend" "stats";
+                grid-template-rows: none;
+                padding-top: 22px;
+                padding-bottom: 0;
             }
-        }
-        @media screen and (max-width: 760px) {
-            .cat_chips { top: 72px; }
-            .deal_group { scroll-margin-top: 132px; }
-        }
-        @media screen and (max-width: 640px) {
-            .deal_hero h1 { font-size: 3rem; }
-            .hero_sub { font-size: 1.6rem; }
-            .hero_stats { grid-template-columns: 1fr; gap: 10px; }
-            .hc_head { flex-wrap: wrap; gap: 4px 10px; }
-            .deal_item { flex-wrap: wrap; gap: 8px 10px; padding: 14px 15px; }
-            .deal_item .d_title { flex-basis: 100%; order: 3; }
-            .deal_item .best_tag { order: 2; }
-            .deal_item .d_price { order: 4; font-size: 1.35rem; }
-            .deal_item .go { display: none; }
-            .dept_conv { flex-direction: column; align-items: flex-start; gap: 10px; }
-        }
-        /* 정적 집계 설명 — 기존 색상 토큰과 본문 폭을 사용한다. */
-        .seo_method { margin: 4.2rem 0 2.6rem; min-width: 0; }
-        .seo_method .deal_block_title { flex-wrap: wrap; }
-        .seo_copy { font-size: 1.5rem; line-height: 1.8; color: var(--deal-navy);
-            word-break: keep-all; overflow-wrap: anywhere; }
-        .seo_reference { margin-top: 1.6rem; font-size: 1.2rem; line-height: 1.7; }
-        .seo_reference a { color: inherit; text-decoration: underline; }
-        @media (max-width: 640px) {
-            .seo_copy { font-size: 1.38rem; }
-        }
-        .seo_figure { width: 100%; max-width: 960px; margin: 0 auto 2.4rem; }
-        .seo_figure--price { max-width: 540px; }
-        .seo_figure img { display: block; border-radius: 12px; }
-        .seo_figure--deal { max-width: 760px; }
-        .deal_photo_banner { margin: 2.4rem 0; }
-        .deal_photo_banner img { display: block; width: 100%; height: auto; border-radius: 16px; }
-        @media (max-width: 640px) {
-            .deal_photo_banner { margin: 1.6rem 0; }
-            .deal_photo_banner img { border-radius: 12px; }
-        }
-        .seo_labels { display: grid; gap: 12px; padding: 16px 0 0; margin: 0;
-            list-style: none; font-size: 1.4rem; line-height: 1.7; color: var(--deal-navy); }
-        .seo_labels--deal { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-        .seo_labels--price { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .seo_labels li { min-width: 0; word-break: keep-all; overflow-wrap: anywhere; }
-        @media (max-width: 640px) {
-            .seo_labels { grid-template-columns: 1fr; gap: 8px; }
+            #sec-1 .deal_hero::before { grid-area: 1 / 1 / 4 / -1; inset-block-start: -22px; }
+            #sec-1 .deal_hero h1 { font-size: 30px; margin-bottom: 10px; }
+            #sec-1 .hero_eyebrow { margin-bottom: 5px; }
+            #sec-1 .hero_sub2 { font-size: 16px; line-height: 1.55; }
+            #sec-1 .hero_card--top { margin: 16px 0 0; }
+            #sec-1 .hot3_row { min-height: 56px; }
+            #sec-1 .trust_points { margin: 16px 0; }
+            #sec-1 .kgt { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+            #sec-1 .mall_strip { padding-block: 12px; }
+            #sec-1 .hero_stats { margin-top: 12px; }
+            #sec-1 .stat { padding: 8px; }
+            #sec-1 :is(.kgb-inner, .deal_block_title, .seo_method, .safe_section) { grid-template-columns: minmax(0, 1fr); }
+            #sec-1 .kgb-inner, #sec-1 .alert_section { padding: 16px; }
+            #sec-1 .kgb-ticker { padding-inline: 16px; }
+            #sec-1 .cat_chips { margin-bottom: 22px; }
+            #sec-1 .summary_hint { margin-bottom: 28px; }
+            #sec-1 table.summary_table :is(th, td) { padding: 8px 6px; line-height: 1.45; overflow-wrap: normal; }
+            #sec-1 #summaryHead th { min-width: 44px; }
+            #sec-1 #summaryHead th:first-child { min-width: 76px; }
+            #sec-1 .purchase_limits .summary_table th { width: 24%; }
+            #sec-1 .purchase_limits .summary_table td:nth-child(2) { width: 28%; }
+            #sec-1 .deal_item {
+                grid-template-columns: 16px minmax(0, 1fr) minmax(61px, auto) 14px;
+                grid-template-areas: "rank title rate next" ". seller price next" ". tag tag .";
+                gap: 2px 8px;
+                padding: 10px 8px;
+            }
+            #sec-1 .deal_item .d_title { font-size: 15px; }
+            #sec-1 .deal_item .rate_pill { font-size: 20px; }
+            #sec-1 .deal_item .best_tag { text-align: left; }
+            #sec-1 .deal_item.promo {
+                grid-template-columns: minmax(0, 1fr) auto 14px;
+                grid-template-areas: "title title next" "seller tag next" "desc desc .";
+            }
+            #sec-1 .dept_conv { flex-direction: column; align-items: flex-start; }
+            #sec-1 :is(#promoSection, .faq_section, .purchase_limits, .safe_section, .alert_section) { margin-top: 34px; }
+            #sec-1 .seo_method { margin-top: 38px; }
+            #sec-1 .safe_list { margin-top: 12px; }
+            #sec-2 { margin-bottom: 30px; }
         }
     </style>
     <script src="/js/chat-track.js" defer></script>
@@ -911,14 +996,16 @@
     <section id="sec-1" class="row_c mt10 padding_LR">
         <div class="deal_wrap">
 
-            <!-- ===== 히어로: 좌 타이틀·신뢰 포인트 / 우 TOP3·시세 트렌드 ===== -->
+            <!-- 히어로와 보조 데이터 -->
             <div class="deal_hero">
                 <div class="hero_left">
-                    <span class="hero_eyebrow">상품권 시세 정보</span>
-                    <h1>오늘의 <span class="accent">상품권 핫딜</span> · 할인율 비교
-                        <span class="live_badge"><span class="dot"></span>LIVE</span></h1>
-                    <p class="hero_sub">지금 할인 중인 상품권을 실구매가 순으로 확인하세요</p>
-                    <p class="hero_sub2">상품권 핫딜(상품권핫딜·상품권딜)은 컬쳐랜드 문화상품권·도서문화상품권·백화점 상품권 등을 할인가에 살 수 있는 곳을 모아 보여 주는 페이지입니다. 한국상품권협회가 신뢰할 수 있는 판매처의 판매가만 매시간 확인해 할인율과 실구매가로 정리합니다.</p>
+                    <div class="hero_intro">
+                        <span class="hero_eyebrow">상품권 시세 정보</span>
+                        <h1>오늘의 <span class="accent">상품권 핫딜</span><br><span class="hero_title_tail"> · 할인율 비교</span>
+                            <span class="live_badge"><span class="dot"></span>LIVE</span></h1>
+                        <p class="hero_sub">지금 할인 중인 상품권을 실구매가 순으로 확인하세요</p>
+                        <p class="hero_sub2">상품권 핫딜(상품권핫딜·상품권딜)은 컬쳐랜드 문화상품권·도서문화상품권·백화점 상품권 등을 할인가에 살 수 있는 곳을 모아 보여 주는 페이지입니다. 한국상품권협회가 신뢰할 수 있는 판매처의 판매가만 매시간 확인해 할인율과 실구매가로 정리합니다.</p>
+                    </div>
                     <div class="trust_points">
                         <div class="tp">
                             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.2-7 10-4-1.8-7-5.4-7-10V6l7-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -945,7 +1032,7 @@
                         </div>
                         <div class="kgt-update">매시간 자동 업데이트</div>
                         <div class="kgt-stream">
-                            <div class="kgt-track" id="tickerCards"><!--PR:tickerCards--><div class="kgt-row"><div class="kgt-card"><div class="kgt-brand"><i style="background:#6B7684;">에</i><span>에그머니</span></div><div class="kgt-rate"><b>6.5%↓</b><span>46,750원</span></div></div><div class="kgt-card"><div class="kgt-brand"><img class="kgt-logo" src="img/1/ticker-booknlife.png" alt="도서문화상품권" onerror="this.remove()"><i style="background:#0FA47F;">도</i><span>도서문화상품권</span></div><div class="kgt-rate"><b>3.3%↓</b><span>48,350원</span></div></div></div><div class="kgt-row"><div class="kgt-card"><div class="kgt-brand"><i style="background:#6B7684;">에</i><span>에그머니</span></div><div class="kgt-rate"><b>6.5%↓</b><span>46,750원</span></div></div><div class="kgt-card"><div class="kgt-brand"><img class="kgt-logo" src="img/1/ticker-booknlife.png" alt="도서문화상품권" onerror="this.remove()"><i style="background:#0FA47F;">도</i><span>도서문화상품권</span></div><div class="kgt-rate"><b>3.3%↓</b><span>48,350원</span></div></div></div><!--/PR:tickerCards--></div>
+                            <div class="kgt-track" id="tickerCards"><!--PR:tickerCards--><div class="kgt-row"><div class="kgt-card"><div class="kgt-brand"><i style="background:#6B7684;">에</i><span>에그머니</span></div><div class="kgt-rate"><b>6.5%↓</b><span>46,750원</span></div></div><div class="kgt-card"><div class="kgt-brand"><img class="kgt-logo" width="28" height="24" loading="lazy" src="img/1/ticker-booknlife.png" alt="도서문화상품권" onerror="this.remove()"><i style="background:#0FA47F;">도</i><span>도서문화상품권</span></div><div class="kgt-rate"><b>3.3%↓</b><span>48,350원</span></div></div></div><div class="kgt-row"><div class="kgt-card"><div class="kgt-brand"><i style="background:#6B7684;">에</i><span>에그머니</span></div><div class="kgt-rate"><b>6.5%↓</b><span>46,750원</span></div></div><div class="kgt-card"><div class="kgt-brand"><img class="kgt-logo" width="28" height="24" loading="lazy" src="img/1/ticker-booknlife.png" alt="도서문화상품권" onerror="this.remove()"><i style="background:#0FA47F;">도</i><span>도서문화상품권</span></div><div class="kgt-rate"><b>3.3%↓</b><span>48,350원</span></div></div></div><!--/PR:tickerCards--></div>
                         </div>
                         <div class="kgt-foot">
                             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#3182F6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"></path><path d="M9 12l2 2 4-4"></path></svg>
@@ -955,37 +1042,35 @@
                     <div class="mall_strip">
                         <span class="ms_label">집계 대상 주요 마켓</span>
                         <div class="ms_logos">
-                            <img src="img/mall/11st.png" alt="11번가">
-                            <img src="img/mall/gmarket.png" alt="지마켓">
-                            <img src="img/mall/auction.png" alt="옥션">
-                            <img src="img/mall/lotteon.png" alt="롯데온">
-                            <img src="img/mall/naver.png" alt="네이버 스마트스토어">
+                            <img src="img/mall/11st.png" width="240" height="103" loading="lazy" alt="11번가">
+                            <img src="img/mall/gmarket.png" width="118" height="31" loading="lazy" alt="지마켓">
+                            <img src="img/mall/auction.png" width="107" height="17" loading="lazy" alt="옥션">
+                            <img src="img/mall/lotteon.png" width="240" height="53" loading="lazy" alt="롯데온">
+                            <img src="img/mall/naver.png" width="240" height="46" loading="lazy" alt="네이버 스마트스토어">
                         </div>
                     </div>
                 </div>
                 <div class="hero_right">
-                    <div class="hero_card">
+                    <div class="hero_card hero_card--top">
                         <div class="hc_head">
                             <h2>오늘의 핫딜 TOP 3</h2>
                             <span class="update_time">실시간 업데이트 <b id="updatedAt"><!--PR:updatedAt-->2026-12-02 18:02<!--/PR:updatedAt--></b></span>
                         </div>
-                        <div class="hot3_list" id="bestStrip"><!--PR:bestStrip--><a class="hot3_row" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043" target="_blank" rel="nofollow sponsored noopener" title="(특가) (에그머니) 온라인게임상품권 5만원"><span class="medal m1">1</span><span class="h3_seller has_logo"><img class="mall_logo" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><div class="h3_main"><b>에그머니</b><small>5만원권</small></div><div class="h3_val"><b>6.5%</b><small>46,750원</small></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="hot3_row" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF355391843" target="_blank" rel="nofollow sponsored noopener" title="(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용"><span class="medal m2">2</span><span class="h3_seller has_logo"><img class="mall_logo" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><div class="h3_main"><b>도서문화상품권</b><small>5만원권</small></div><div class="h3_val"><b>3.3%</b><small>48,350원</small></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><!--/PR:bestStrip--></div>
+                        <div class="hot3_list" id="bestStrip"><!--PR:bestStrip--><a class="hot3_row" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043" target="_blank" rel="nofollow sponsored noopener" title="(특가) (에그머니) 온라인게임상품권 5만원"><span class="medal m1">1</span><span class="h3_seller has_logo"><img class="mall_logo" width="64" height="20" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><div class="h3_main"><b>에그머니</b><small>5만원권</small></div><div class="h3_val"><b>6.5%</b><small>46,750원</small></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="hot3_row" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF355391843" target="_blank" rel="nofollow sponsored noopener" title="(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용"><span class="medal m2">2</span><span class="h3_seller has_logo"><img class="mall_logo" width="64" height="20" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><div class="h3_main"><b>도서문화상품권</b><small>5만원권</small></div><div class="h3_val"><b>3.3%</b><small>48,350원</small></div><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><!--/PR:bestStrip--></div>
                     </div>
-                    <div class="hero_card">
+                    <div class="hero_card hero_card--trend">
                         <div class="hc_head">
                             <h2>시세 트렌드</h2>
                             <span class="hc_sub">최근 7일 추이</span>
                         </div>
-                        <div class="trend_body" id="trendChart"><!--PR:trendChart--><div class="trend_legend"><span class="lg b">최고 할인율</span><span class="lg a">평균 할인율</span></div><svg class="trend_svg" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="최근 7일 상품권 할인율 추이 (최고·평균)"><defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#097cff" stop-opacity="0.16"/><stop offset="1" stop-color="#097cff" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="17.9" x2="270" y2="17.9" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="20.9" font-size="8.5" fill="#a6adba" text-anchor="end">8.0%</text><line x1="30" y1="51.0" x2="270" y2="51.0" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="54.0" font-size="8.5" fill="#a6adba" text-anchor="end">5.7%</text><line x1="30" y1="84.1" x2="270" y2="84.1" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="87.1" font-size="8.5" fill="#a6adba" text-anchor="end">3.3%</text><path class="t_area" d="M30.0,17.9 C32.5,17.9 40.0,14.4 45.0,17.9 C50.0,21.4 55.0,35.6 60.0,39.1 C65.0,42.6 70.0,39.1 75.0,39.1 C80.0,39.1 85.0,39.1 90.0,39.1 C95.0,39.1 100.0,39.1 105.0,39.1 C110.0,39.1 115.0,39.1 120.0,39.1 C125.0,39.1 130.0,39.1 135.0,39.1 C140.0,39.1 145.0,39.1 150.0,39.1 C155.0,39.1 160.0,39.1 165.0,39.1 C170.0,39.1 175.0,39.1 180.0,39.1 C185.0,39.1 190.0,39.1 195.0,39.1 C200.0,39.1 205.0,39.1 210.0,39.1 C215.0,39.1 220.0,39.1 225.0,39.1 C230.0,39.1 235.0,39.1 240.0,39.1 C245.0,39.1 250.0,39.1 255.0,39.1 C260.0,39.1 267.5,39.1 270.0,39.1 L270.0,94 L30.0,94 Z" fill="url(#trendFill)"/><path class="t_avg" d="M30.0,81.0 C32.5,81.0 40.0,80.5 45.0,81.0 C50.0,81.5 55.0,83.6 60.0,84.1 C65.0,84.6 70.0,84.1 75.0,84.1 C80.0,84.1 85.0,84.1 90.0,84.1 C95.0,84.1 100.0,84.1 105.0,84.1 C110.0,84.1 115.0,84.1 120.0,84.1 C125.0,84.1 130.0,84.1 135.0,84.1 C140.0,84.1 145.0,84.1 150.0,84.1 C155.0,84.1 160.0,84.1 165.0,84.1 C170.0,84.1 175.0,84.1 180.0,84.1 C185.0,84.1 190.0,84.1 195.0,84.1 C200.0,84.1 205.0,87.7 210.0,84.1 C215.0,80.5 220.0,66.0 225.0,62.4 C230.0,58.8 235.0,62.4 240.0,62.4 C245.0,62.4 250.0,62.4 255.0,62.4 C260.0,62.4 267.5,62.4 270.0,62.4" fill="none" stroke="#9dc4f2" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><circle class="t_avg_dot" cx="270.0" cy="62.4" r="2.4" fill="#9dc4f2"/><path class="t_line" d="M30.0,17.9 C32.5,17.9 40.0,14.4 45.0,17.9 C50.0,21.4 55.0,35.6 60.0,39.1 C65.0,42.6 70.0,39.1 75.0,39.1 C80.0,39.1 85.0,39.1 90.0,39.1 C95.0,39.1 100.0,39.1 105.0,39.1 C110.0,39.1 115.0,39.1 120.0,39.1 C125.0,39.1 130.0,39.1 135.0,39.1 C140.0,39.1 145.0,39.1 150.0,39.1 C155.0,39.1 160.0,39.1 165.0,39.1 C170.0,39.1 175.0,39.1 180.0,39.1 C185.0,39.1 190.0,39.1 195.0,39.1 C200.0,39.1 205.0,39.1 210.0,39.1 C215.0,39.1 220.0,39.1 225.0,39.1 C230.0,39.1 235.0,39.1 240.0,39.1 C245.0,39.1 250.0,39.1 255.0,39.1 C260.0,39.1 267.5,39.1 270.0,39.1" pathLength="100" fill="none" stroke="#097cff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle class="t_halo" cx="270.0" cy="39.1" r="7" fill="#097cff" opacity="0"/><circle class="t_dot" cx="270.0" cy="39.1" r="3.4" fill="#097cff"/></svg><div class="trend_axis"><span>11.26</span><span>12.02 18:02</span></div><div class="trend_delta">7일 최고 8% · 최저 6.5%</div><!--/PR:trendChart--></div>
+                        <div class="trend_body" id="trendChart"><!--PR:trendChart--><div class="trend_legend"><span class="lg b">최고 할인율</span><span class="lg a">평균 할인율</span></div><svg class="trend_svg" viewBox="0 0 280 100" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="최근 7일 상품권 할인율 추이 (최고·평균)"><defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#097cff" stop-opacity="0.16"/><stop offset="1" stop-color="#097cff" stop-opacity="0"/></linearGradient></defs><line x1="30" y1="17.9" x2="270" y2="17.9" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="20.9" font-size="8.5" fill="#a6adba" text-anchor="end">8.0%</text><line x1="30" y1="51.0" x2="270" y2="51.0" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="54.0" font-size="8.5" fill="#a6adba" text-anchor="end">5.7%</text><line x1="30" y1="84.1" x2="270" y2="84.1" stroke="#e7edf6" stroke-width="1" stroke-dasharray="3 3"/><text x="26" y="87.1" font-size="8.5" fill="#a6adba" text-anchor="end">3.3%</text><path class="t_area" d="M30.0,17.9 C32.7,21.4 40.7,35.6 46.0,39.1 C51.3,42.6 56.7,39.1 62.0,39.1 C67.3,39.1 72.7,39.1 78.0,39.1 C83.3,39.1 88.7,39.1 94.0,39.1 C99.3,39.1 104.7,39.1 110.0,39.1 C115.3,39.1 120.7,39.1 126.0,39.1 C131.3,39.1 136.7,39.1 142.0,39.1 C147.3,39.1 152.7,39.1 158.0,39.1 C163.3,39.1 168.7,39.1 174.0,39.1 C179.3,39.1 184.7,39.1 190.0,39.1 C195.3,39.1 200.7,39.1 206.0,39.1 C211.3,39.1 216.7,39.1 222.0,39.1 C227.3,39.1 232.7,39.1 238.0,39.1 C243.3,39.1 248.7,39.1 254.0,39.1 C259.3,39.1 267.3,39.1 270.0,39.1 L270.0,94 L30.0,94 Z" fill="url(#trendFill)"/><path class="t_avg" d="M30.0,78.0 C32.7,79.0 40.7,83.1 46.0,84.1 C51.3,85.1 56.7,84.1 62.0,84.1 C67.3,84.1 72.7,84.1 78.0,84.1 C83.3,84.1 88.7,84.1 94.0,84.1 C99.3,84.1 104.7,84.1 110.0,84.1 C115.3,84.1 120.7,84.1 126.0,84.1 C131.3,84.1 136.7,84.1 142.0,84.1 C147.3,84.1 152.7,84.1 158.0,84.1 C163.3,84.1 168.7,84.1 174.0,84.1 C179.3,84.1 184.7,84.1 190.0,84.1 C195.3,84.1 200.7,87.7 206.0,84.1 C211.3,80.5 216.7,66.0 222.0,62.4 C227.3,58.8 232.7,62.4 238.0,62.4 C243.3,62.4 248.7,62.4 254.0,62.4 C259.3,62.4 267.3,62.4 270.0,62.4" fill="none" stroke="#9dc4f2" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><circle class="t_avg_dot" cx="270.0" cy="62.4" r="2.4" fill="#9dc4f2"/><path class="t_line" d="M30.0,17.9 C32.7,21.4 40.7,35.6 46.0,39.1 C51.3,42.6 56.7,39.1 62.0,39.1 C67.3,39.1 72.7,39.1 78.0,39.1 C83.3,39.1 88.7,39.1 94.0,39.1 C99.3,39.1 104.7,39.1 110.0,39.1 C115.3,39.1 120.7,39.1 126.0,39.1 C131.3,39.1 136.7,39.1 142.0,39.1 C147.3,39.1 152.7,39.1 158.0,39.1 C163.3,39.1 168.7,39.1 174.0,39.1 C179.3,39.1 184.7,39.1 190.0,39.1 C195.3,39.1 200.7,39.1 206.0,39.1 C211.3,39.1 216.7,39.1 222.0,39.1 C227.3,39.1 232.7,39.1 238.0,39.1 C243.3,39.1 248.7,39.1 254.0,39.1 C259.3,39.1 267.3,39.1 270.0,39.1" pathLength="100" fill="none" stroke="#097cff" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><circle class="t_halo" cx="270.0" cy="39.1" r="7" fill="#097cff" opacity="0"/><circle class="t_dot" cx="270.0" cy="39.1" r="3.4" fill="#097cff"/></svg><div class="trend_axis"><span>11.27</span><span>12.02 18:02</span></div><div class="trend_delta">7일 최고 8% · 최저 6.5%</div><!--/PR:trendChart--></div>
                     </div>
                 </div>
+                <!-- 실측 통계 (실데이터만 표기 — 허수 금지) -->
+                <div class="hero_stats" id="heroStats"><!--PR:heroStats--><div class="stat"><b>2곳</b><span>오늘 딜 노출 판매처 · 신뢰 필터 통과</span></div><div class="stat"><b>2종 · 6건</b><span>오늘의 상품권 종류 · 등록 딜</span></div><div class="stat"><b>24회</b><span>매일 자동 갱신 · 매시간 집계</span></div><!--/PR:heroStats--></div>
             </div><!-- deal hero -->
 
-            <!-- 실측 통계 (실데이터만 표기 — 허수 금지) -->
-            <div class="hero_stats" id="heroStats"><!--PR:heroStats--><div class="stat"><b>2곳</b><span>오늘 딜 노출 판매처 · 신뢰 필터 통과</span></div><div class="stat"><b>2종 · 6건</b><span>오늘의 상품권 종류 · 등록 딜</span></div><div class="stat"><b>24회</b><span>매일 자동 갱신 · 매시간 집계</span></div><!--/PR:heroStats--></div>
-
-            <!-- 채널톡 상담 배너 (1b 다이내믹 그라디언트) — 디자인 원본: banner-1b-embed.html
-                 문구·스텝 수정 시 이 블록만 고치면 된다 (프리렌더 마커 밖이라 자동 갱신 영향 없음). -->
+            <!-- 채널톡 상담 배너 -->
             <div class="kgb">
               <div class="kgb-glow1"></div><div class="kgb-glow2"></div>
               <div class="kgb-card1"></div><div class="kgb-card2"></div>
@@ -1067,7 +1152,7 @@
             <div class="summary_scroll">
                 <table class="summary_table">
                     <thead id="summaryHead"><!--PR:summaryHead--><tr><th>판매처</th><th>컬처</th><th>문화</th><th>롯데</th><th>현대</th><th>신세계</th></tr><!--/PR:summaryHead--></thead>
-                    <tbody id="summaryBody"><!--PR:summaryBody--><tr><th><span class="seller_cell has_logo"><img class="mall_logo" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span></th><td class="none">-</td><td><span class="rate best">3.3%</span></td><td class="none">-</td><td class="none">-</td><td class="none">-</td></tr><tr><th><span class="seller_cell has_logo"><img class="mall_logo" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span></th><td class="none">-</td><td><span class="rate best">3.3%</span></td><td class="none">-</td><td class="none">-</td><td class="none">-</td></tr><!--/PR:summaryBody--></tbody>
+                    <tbody id="summaryBody"><!--PR:summaryBody--><tr><th><span class="seller_cell has_logo"><img class="mall_logo" width="64" height="20" loading="lazy" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span></th><td class="none">-</td><td><span class="rate best">3.3%</span></td><td class="none">-</td><td class="none">-</td><td class="none">-</td></tr><tr><th><span class="seller_cell has_logo"><img class="mall_logo" width="64" height="20" loading="lazy" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span></th><td class="none">-</td><td><span class="rate best">3.3%</span></td><td class="none">-</td><td class="none">-</td><td class="none">-</td></tr><!--/PR:summaryBody--></tbody>
                 </table>
             </div>
             <p class="summary_hint">* 할인율은 각 마켓의 최고 금액권 기준이며, 강조된 칸이 종류별 최고 할인율입니다.</p>
@@ -1077,7 +1162,7 @@
                 <h2>상품권 종류별 딜</h2>
                 <span>카테고리별 할인율 순으로 정렬된 실시간 딜</span>
             </div>
-            <div id="dealGroups"><!--PR:dealGroups--><div class="deal_group" id="dealcat-0"><h3 class="deal_cat_title">도서문화상품권 핫딜 (북앤라이프)</h3><p class="cat_intro">도서문화상품권은 북앤라이프가 발행하며 교보문고·예스24·알라딘 등 주요 인터넷 서점에서 도서 구매에 사용할 수 있습니다. 같은 액면가라도 판매 상품에 따라 할인율이 달라지므로 아래 목록에서 실구매가를 확인하고 고르시는 편이 좋습니다.</p><div class="deal_list"><a class="deal_item top" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF355391843" target="_blank" rel="nofollow sponsored noopener"><span class="rank">1</span><span class="seller has_logo"><img class="mall_logo" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill">3.3%</span><span class="d_title">(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용</span><span class="d_price">48,350원</span><span class="best_tag">최고</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="deal_item" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551232530" target="_blank" rel="nofollow sponsored noopener"><span class="rank">2</span><span class="seller has_logo"><img class="mall_logo" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill">3.3%</span><span class="d_title">(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용</span><span class="d_price">48,350원</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="deal_item" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DE917052884" target="_blank" rel="nofollow sponsored noopener"><span class="rank">3</span><span class="seller has_logo"><img class="mall_logo" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill">3%</span><span class="d_title">(북앤라이프) 도서문화상품권 2만원권 / 온라인전용</span><span class="d_price">19,400원</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div><div class="deal_group" id="dealcat-1"><h3 class="deal_cat_title">에그머니 핫딜</h3><p class="cat_intro">에그머니는 온라인 게임 결제에 주로 쓰이는 상품권입니다. 소액권 위주로 유통되므로 필요한 금액만큼 나누어 구매하는 경우가 많습니다.</p><div class="deal_list"><a class="deal_item top" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043" target="_blank" rel="nofollow sponsored noopener"><span class="rank">1</span><span class="seller has_logo"><img class="mall_logo" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill hot">6.5%</span><span class="d_title">(특가) (에그머니) 온라인게임상품권 5만원</span><span class="d_price">46,750원</span><span class="best_tag">최고</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="deal_item" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551559109" target="_blank" rel="nofollow sponsored noopener"><span class="rank">2</span><span class="seller has_logo"><img class="mall_logo" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill hot">6.5%</span><span class="d_title">(특가) (에그머니) 온라인게임상품권 50만원</span><span class="d_price">467,500원</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="deal_item" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356726343" target="_blank" rel="nofollow sponsored noopener"><span class="rank">3</span><span class="seller has_logo"><img class="mall_logo" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill hot">6.5%</span><span class="d_title">(특가) (에그머니) 온라인게임상품권 5만원</span><span class="d_price">46,750원</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div><!--/PR:dealGroups--></div>
+            <div id="dealGroups"><!--PR:dealGroups--><div class="deal_group" id="dealcat-0"><h3 class="deal_cat_title">도서문화상품권 핫딜 (북앤라이프)</h3><p class="cat_intro">도서문화상품권은 북앤라이프가 발행하며 교보문고·예스24·알라딘 등 주요 인터넷 서점에서 도서 구매에 사용할 수 있습니다. 같은 액면가라도 판매 상품에 따라 할인율이 달라지므로 아래 목록에서 실구매가를 확인하고 고르시는 편이 좋습니다.</p><div class="deal_list"><a class="deal_item top" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF355391843" target="_blank" rel="nofollow sponsored noopener"><span class="rank">1</span><span class="seller has_logo"><img class="mall_logo" width="64" height="20" loading="lazy" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill">3.3%</span><span class="d_title">(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용</span><span class="d_price">48,350원</span><span class="best_tag">최고</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="deal_item" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551232530" target="_blank" rel="nofollow sponsored noopener"><span class="rank">2</span><span class="seller has_logo"><img class="mall_logo" width="64" height="20" loading="lazy" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill">3.3%</span><span class="d_title">(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용</span><span class="d_price">48,350원</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="deal_item" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DE917052884" target="_blank" rel="nofollow sponsored noopener"><span class="rank">3</span><span class="seller has_logo"><img class="mall_logo" width="64" height="20" loading="lazy" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill">3%</span><span class="d_title">(북앤라이프) 도서문화상품권 2만원권 / 온라인전용</span><span class="d_price">19,400원</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div><div class="deal_group" id="dealcat-1"><h3 class="deal_cat_title">에그머니 핫딜</h3><p class="cat_intro">에그머니는 온라인 게임 결제에 주로 쓰이는 상품권입니다. 소액권 위주로 유통되므로 필요한 금액만큼 나누어 구매하는 경우가 많습니다.</p><div class="deal_list"><a class="deal_item top" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043" target="_blank" rel="nofollow sponsored noopener"><span class="rank">1</span><span class="seller has_logo"><img class="mall_logo" width="64" height="20" loading="lazy" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill hot">6.5%</span><span class="d_title">(특가) (에그머니) 온라인게임상품권 5만원</span><span class="d_price">46,750원</span><span class="best_tag">최고</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="deal_item" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551559109" target="_blank" rel="nofollow sponsored noopener"><span class="rank">2</span><span class="seller has_logo"><img class="mall_logo" width="64" height="20" loading="lazy" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill hot">6.5%</span><span class="d_title">(특가) (에그머니) 온라인게임상품권 50만원</span><span class="d_price">467,500원</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="deal_item" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356726343" target="_blank" rel="nofollow sponsored noopener"><span class="rank">3</span><span class="seller has_logo"><img class="mall_logo" width="64" height="20" loading="lazy" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"></span><span class="rate_pill hot">6.5%</span><span class="d_title">(특가) (에그머니) 온라인게임상품권 5만원</span><span class="d_price">46,750원</span><span class="go"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div></div><!--/PR:dealGroups--></div>
 
             <!-- 백화점상품권 → 협회 할부구매 전환 안내 (정적 — 렌더러와 무관) -->
             <a class="dept_conv" href="/백화점상품권-할부구매">
@@ -1094,7 +1179,7 @@
             </a>
 
             <!-- 추천 특가(제휴) 섹션 -->
-            <div id="promoSection" style="display:none; margin-top:4.5rem;">
+            <div id="promoSection" style="display:none;">
                 <div class="deal_block_title">
                     <h2>함께 보는 추천 특가</h2>
                     <span>협회가 선별한 제휴 쇼핑몰 특가 상품</span>
@@ -1111,7 +1196,7 @@
             <!-- 자주 묻는 질문 — 검색 유입 키워드를 질문 형태로 담는 본문 자산.
                  답변에는 시세처럼 변하는 값을 넣지 않는다(정적 문안이라 금방 낡는다).
                  아래 질문·답변을 고칠 때는 하단의 FAQPage 구조화 데이터도 함께 고칠 것. -->
-            <div style="margin-top:4.5rem;">
+            <div class="faq_section">
                 <div class="deal_block_title">
                     <h2>상품권 핫딜 자주 묻는 질문</h2>
                     <span>구매 전 자주 확인하시는 내용을 모았습니다</span>
@@ -1210,26 +1295,28 @@
 
             <!-- 구매 한도·안전 코너 — 상테크 커뮤니티 분석(2026-10) 기반 정적 자산.
                  규정이 바뀌면 이 표와 아래 체크리스트를 함께 갱신할 것. -->
-            <div style="margin-top:4.5rem;">
+            <div class="purchase_limits">
                 <div class="deal_block_title">
                     <h2>상품권 구매 한도는 얼마인가요?</h2>
                     <span>2026년 10월 기준 — 정책은 수시로 바뀌니 결제 전 꼭 확인하세요</span>
                 </div>
-                <table class="summary_table">
-                    <thead>
-                        <tr><th>구분</th><td>한도</td><td>참고</td></tr>
-                    </thead>
-                    <tbody>
-                        <tr><th>신용카드 상품권 결제</th><td><b>카드사별 월 100만원</b></td><td>초기화 기준일이 카드사마다 다름(매월 1일 또는 월중 특정일). 일부 체크카드에도 동일 한도 적용</td></tr>
-                        <tr><th>지마켓·옥션 상품권 구매</th><td><b>통합 24시간 50만원</b> (5만원권 10장)</td><td>자정이 아니라 마지막 결제 시점부터 24시간 계산</td></tr>
-                        <tr><th>11번가·네이버 등 딜</th><td>딜별 1인당 수량 제한</td><td>상품 페이지의 구매 제한 표기를 확인</td></tr>
-                        <tr><th>백화점 모바일 → 지류 교환</th><td>통상 1인 1일 100만원</td><td>본인 인증 필요, 지점별 운영이 다름</td></tr>
-                    </tbody>
-                </table>
+                <div class="summary_scroll">
+                    <table class="summary_table">
+                        <thead>
+                            <tr><th>구분</th><td>한도</td><td>참고</td></tr>
+                        </thead>
+                        <tbody>
+                            <tr><th>신용카드 상품권 결제</th><td><b>카드사별 월 100만원</b></td><td>초기화 기준일이 카드사마다 다름(매월 1일 또는 월중 특정일). 일부 체크카드에도 동일 한도 적용</td></tr>
+                            <tr><th>지마켓·옥션 상품권 구매</th><td><b>통합 24시간 50만원</b> (5만원권 10장)</td><td>자정이 아니라 마지막 결제 시점부터 24시간 계산</td></tr>
+                            <tr><th>11번가·네이버 등 딜</th><td>딜별 1인당 수량 제한</td><td>상품 페이지의 구매 제한 표기를 확인</td></tr>
+                            <tr><th>백화점 모바일 → 지류 교환</th><td>통상 1인 1일 100만원</td><td>본인 인증 필요, 지점별 운영이 다름</td></tr>
+                        </tbody>
+                    </table>
+                </div>
                 <p class="limit_note">카드사 한도와 오픈마켓 한도는 <b>별개로 동시에</b> 적용됩니다. 고액·할부 구매가 필요하시면 오픈마켓 수량 제한 없이 상담 가능한 협회 <a href="/신용카드-상품권-할부구매" style="color:var(--deal-navy);font-weight:700;text-decoration:underline;">신용카드 할부 구매 상담</a>을 이용해 보세요.</p>
             </div>
 
-            <div style="margin-top:3.5rem;">
+            <div class="safe_section">
                 <div class="deal_block_title">
                     <h2>상품권을 안전하게 사려면 무엇을 확인해야 하나요?</h2>
                     <span>사기·손실을 피하는 다섯 가지 기본 수칙</span>
@@ -1254,7 +1341,7 @@
             </div>
 
             <!-- 핫딜 알림 받기 — deals_rss.xml 은 수집기가 고할인 복귀를 감지할 때마다 갱신 -->
-            <div style="margin-top:3.5rem;">
+            <div class="alert_section">
                 <div class="deal_block_title">
                     <h2>핫딜 알림 받기</h2>
                     <span>고할인 딜이 돌아오는 순간을 놓치지 마세요</span>
@@ -1270,11 +1357,11 @@
             </div>
 
             <!-- 시세 페이지 상호 링크 (내부링크 강화) -->
-            <p class="rate_crosslink" style="margin:2.4rem 0 0;padding:14px 16px;border-radius:12px;background:#f5f8ff;border:1px solid #dbe6ff;font-size:1.4rem;line-height:1.7;color:#33517f;">한국상품권협회의 <a href="/상품권시세" style="font-weight:700;color:var(--deal-navy);text-decoration:underline;">백화점 상품권 시세</a>에서 신세계·롯데·현대·갤러리아·AK의 살때·팔때 가격을 함께 확인해 보세요.</p>
+            <p class="rate_crosslink">한국상품권협회의 <a href="/상품권시세" style="font-weight:700;color:var(--deal-navy);text-decoration:underline;">백화점 상품권 시세</a>에서 신세계·롯데·현대·갤러리아·AK의 살때·팔때 가격을 함께 확인해 보세요.</p>
             <p class="seo_reference"><b>참고 자료</b> · 공정거래위원회, <a href="https://www.ftc.go.kr" target="_blank" rel="noopener">「신유형 상품권 표준약관」 개정 보도자료</a>, 2025-09-16</p>
 
             <!-- 협회 안내 문단 -->
-            <div class="sub_body deal_guide">
+            <div class="deal_guide">
                 <p>본 시세 정보는 한국상품권협회가 신뢰할 수 있는 오픈마켓·공식 스토어의 상품권 판매가를 선별 집계하여 제공합니다. 상품권은 판매처·금액권·결제수단에 따라 할인율이 달라질 수 있으므로, 구매 전 판매처의 상세 조건을 반드시 확인하시기 바랍니다.</p>
                 <p>보다 큰 금액의 상품권을 안전하게 구매하고 싶으시다면, 협회 공식 서비스인 신용카드 할부 구매를 이용하실 수 있습니다. 대량 구매·무이자 할부·안전 거래가 필요하신 경우 아래에서 확인해보세요.</p>
             </div>
@@ -1356,14 +1443,15 @@
         const NAVER_RE = /(smartstore|brand|shopping)\.naver\.com/;
         const naverSellers = new Set();
 
-        const sellerMark = name => {
+        const sellerMark = (name, eager = false) => {
+            const loading = eager ? '' : ' loading="lazy"';
             const src = MALL_LOGO[name];
             if (src) {
-                return `<img class="mall_logo" src="${src}" alt="${esc(name)}" onerror="${logoFallback}">`;
+                return `<img class="mall_logo" width="64" height="20"${loading} src="${src}" alt="${esc(name)}" onerror="${logoFallback}">`;
             }
             // 네이버 스토어는 '네이버 로고 + 스토어명'으로 어디서 사는지 함께 보여준다
             if (naverSellers.has(name)) {
-                return `<img class="platform_logo" src="img/mall/naver.png" alt="네이버"` +
+                return `<img class="platform_logo" width="42" height="12"${loading} src="img/mall/naver.png" alt="네이버"` +
                        ` onerror="this.remove();">` +
                        `<span class="store_name" title="${esc(name)}">${esc(name)}</span>`;
             }
@@ -1461,7 +1549,7 @@
                 const bestHTML = catBest.slice(0, 3).map(([cat, it], i) =>
                     `<a class="hot3_row" href="${esc(it.url)}" target="_blank" rel="nofollow sponsored noopener" title="${esc(it.title)}">` +
                     `<span class="medal m${i + 1}">${i + 1}</span>` +
-                    `<span class="h3_seller${sellerClass(it.seller)}">${sellerMark(it.seller)}</span>` +
+                    `<span class="h3_seller${sellerClass(it.seller)}">${sellerMark(it.seller, true)}</span>` +
                     `<div class="h3_main"><b>${esc(cat)}</b>${it.face ? `<small>${fmtFace(it.face)}</small>` : ''}</div>` +
                     `<div class="h3_val"><b>${it.rate}%</b>${it.price ? `<small>${fmtWon(it.price)}</small>` : ''}</div>` +
                     `<span class="go">${CHEVRON}</span></a>`).join('');
@@ -1473,7 +1561,7 @@
                 // 라이브 시세 스트림 티커 (py 렌더러와 동일 로직, 마퀴용 2행 복제)
                 const tickerCards = catBest.map(([cat, it]) => {
                     const logo = TICKER_LOGO[cat];
-                    const img = logo ? `<img class="kgt-logo" src="${logo}" alt="${esc(cat)}" onerror="this.remove()">` : '';
+                    const img = logo ? `<img class="kgt-logo" width="28" height="24" loading="lazy" src="${logo}" alt="${esc(cat)}" onerror="this.remove()">` : '';
                     const chip = `<i style="background:${TICKER_CHIP[cat] || '#6B7684'};">${esc(cat.slice(0, 1))}</i>`;
                     const sub = it.price ? fmtWon(it.price) : (it.face ? fmtFace(it.face) : esc(it.seller));
                     return `<div class="kgt-card"><div class="kgt-brand">${img}${chip}<span>${esc(cat)}</span></div>` +
