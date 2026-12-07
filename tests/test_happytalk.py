@@ -53,7 +53,7 @@ class HappytalkMigrationTest(unittest.TestCase):
     def test_happytalk_js_config(self):
         text = (HTML / "js" / "happytalk.js").read_text(encoding="utf-8")
         self.assertIn("chat-static.happytalkio.com/sdk/happytalk.chat.v2.min.js", text)
-        self.assertIn("'4000004995'", text)
+        self.assertIn("'4000004895'", text)
         self.assertIn("data-ht-page", text)
 
     def test_chat_track_js_hooks(self):

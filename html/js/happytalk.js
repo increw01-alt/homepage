@@ -10,7 +10,7 @@
     var SDK_ID = 'happytalkSDK';
     var SDK_SRC = 'https://chat-static.happytalkio.com/sdk/happytalk.chat.v2.min.js';
     var SITE = {
-        siteId: '4000004995',
+        siteId: '4000004895',
         siteName: '해피웨이브',
         categoryId: '220200',
         divisionId: '220201'
