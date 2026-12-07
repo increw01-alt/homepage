@@ -278,10 +278,10 @@
                     </li>
                 </ul><!-- nav menu -->
 
-                <a href="https://koreagiftcard.channel.io/home?page=문의-헤더" target="_blank"
+                <a href="#" data-ht-page="문의-헤더"
                     class="navi_btn">
                     <img src="img/talk_icon.svg" alt="말풍선 아이콘">
-                    <p>채널톡 상담</p>
+                    <p>채팅 상담</p>
                 </a><!-- nab btn -->
 
             </div><!-- navi wrap -->
@@ -297,7 +297,7 @@
                 </div><!-- logo -->
 
                 <div class="mob_nav_btn">
-                    <a href="https://koreagiftcard.channel.io/home?page=문의-헤더" target="_blank"
+                    <a href="#" data-ht-page="문의-헤더"
                         class="navi_btn">
                         <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                     </a><!-- nab btn -->
@@ -314,13 +314,7 @@
 
         </div><!-- gnb -->
 
-        <script>
-            (function () { var w = window; if (w.ChannelIO) { return w.console.error("ChannelIO script included twice."); } var ch = function () { ch.c(arguments); }; ch.q = []; ch.c = function (args) { ch.q.push(args); }; w.ChannelIO = ch; function l() { if (w.ChannelIOInitialized) { return; } w.ChannelIOInitialized = true; var s = document.createElement("script"); s.type = "text/javascript"; s.async = true; s.src = "https://cdn.channel.io/plugin/ch-plugin-web.js"; var x = document.getElementsByTagName("script")[0]; if (x.parentNode) { x.parentNode.insertBefore(s, x); } } if (document.readyState === "complete") { l(); } else { w.addEventListener("DOMContentLoaded", l); w.addEventListener("load", l); } })();
-
-            ChannelIO('boot', {
-                "pluginKey": "11aaed06-5686-491b-8e9b-5f8848a5b94d"
-            });
-        </script>
+        <script src="/js/happytalk.js" defer></script>
     </header>
     <section id="sec-1" class="row_c padding_LR">
         <div class="top">
@@ -345,7 +339,7 @@
                 <b>상품권 할부 구매</b>
                 <p>신용카드 무이자 할부로 안전하게 — 한도 걱정 없이 상담</p>
             </a>
-            <a href="https://koreagiftcard.channel.io/home?page=문의-카드" target="_blank" rel="noopener">
+            <a href="#" data-ht-page="문의-카드">
                 <span class="qh_icon" aria-hidden="true">💰</span>
                 <b>상품권 매입(현금화)</b>
                 <p>모바일·백화점상품권 24시간 매입 — 검증 후 평균 5분 입금</p>
@@ -593,18 +587,18 @@
         </div><!-- tab body -->
         </div><!-- wrap -->
 
-        <!-- 채널톡 버튼 -->
-        <a href="https://koreagiftcard.channel.io/home?page=문의-배너" target="_blank"
+        <!-- 채팅 상담 버튼 -->
+        <a href="#" data-ht-page="문의-배너"
             class="c_talk">
             <div class="img_txt">
                 <img src="img/channel.png" alt="">
                 <div class="txt">
                     <p>문의사항은</p>
-                    <span>채널톡으로 바로 문의!</span>
+                    <span>1:1 채팅으로 바로 문의!</span>
                 </div><!-- txt -->
             </div><!-- img txt -->
             <div class="ct_btn">
-                <p>채널톡 상담 바로가기</p>
+                <p>1:1 채팅 상담 바로가기</p>
                 <svg class="arrow" xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960"
                     width="24px" fill="#222">
                     <path d="m216-160-56-56 464-464H360v-80h400v400h-80v-264L216-160Z"></path>

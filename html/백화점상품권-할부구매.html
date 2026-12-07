@@ -136,6 +136,8 @@
 
         gtag('config', 'G-W2Y87NWC7W');
     </script>
+    <script>window.HAPPYTALK_OPTIONS = { mobileButtonBottom: 96 };</script>
+    <script src="/js/happytalk.js" defer></script>
     <script src="/js/chat-track.js" defer></script>
     <style>
         /* 모바일 하단 고정 상담 바 */
@@ -227,10 +229,10 @@
                   </li>
               </ul><!-- nav menu -->
 
-              <a href="https://koreagiftcard.channel.io/home?page=백화점할부-헤더" target="_blank"
+              <a href="#" data-ht-page="백화점할부-헤더"
                   class="navi_btn">
                   <img src="img/talk_icon.svg" alt="말풍선 아이콘">
-                  <p>채널톡 상담</p>
+                  <p>채팅 상담</p>
               </a><!-- nab btn -->
 
           </div><!-- navi wrap -->
@@ -246,7 +248,7 @@
               </div><!-- logo -->
 
               <div class="mob_nav_btn">
-                  <a href="https://koreagiftcard.channel.io/home?page=백화점할부-헤더" target="_blank"
+                  <a href="#" data-ht-page="백화점할부-헤더"
                       class="navi_btn">
                       <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                   </a><!-- nab btn -->
@@ -263,17 +265,6 @@
 
       </div><!-- gnb -->
 
-      <script>
-          (function () { var w = window; if (w.ChannelIO) { return w.console.error("ChannelIO script included twice."); } var ch = function () { ch.c(arguments); }; ch.q = []; ch.c = function (args) { ch.q.push(args); }; w.ChannelIO = ch; function l() { if (w.ChannelIOInitialized) { return; } w.ChannelIOInitialized = true; var s = document.createElement("script"); s.type = "text/javascript"; s.async = true; s.src = "https://cdn.channel.io/plugin/ch-plugin-web.js"; var x = document.getElementsByTagName("script")[0]; if (x.parentNode) { x.parentNode.insertBefore(s, x); } } if (document.readyState === "complete") { l(); } else { w.addEventListener("DOMContentLoaded", l); w.addEventListener("load", l); } })();
-
-          ChannelIO('boot', {
-              "pluginKey": "11aaed06-5686-491b-8e9b-5f8848a5b94d"
-          }, function (error) {
-              // 모바일에서는 하단 고정 상담 바와 겹치지 않도록 기본 채널톡 버튼을 숨긴다
-              if (error) return;
-              if (window.matchMedia('(max-width: 768px)').matches) ChannelIO('hideChannelButton');
-          });
-      </script>
   </header>
   <section id="sec-1" class="row_c padding_LR">
     <div class="wrap">
@@ -300,7 +291,7 @@
             </p>
 
             <p>
-              보다 자세한 내용이나 이용 방법이 궁금하신 경우, 채널톡 상담을 통해 언제든 문의해 주세요.
+              보다 자세한 내용이나 이용 방법이 궁금하신 경우, 1:1 채팅 상담을 통해 언제든 문의해 주세요.
               전문 상담원이 친절하게 안내해 드리겠습니다.
             </p>
 
@@ -326,7 +317,7 @@
   </section><!-- sec-1 -->
 
   <div class="cht_banner row_c padding_LR">
-    <a href="https://koreagiftcard.channel.io/home?page=백화점할부-배너" target="_blank"
+    <a href="#" data-ht-page="백화점할부-배너"
       class="banner_link"></a>
   </div>
 
@@ -478,8 +469,8 @@
 
           <!-- 카드 3 -->
           <div class="installment_card swiper-slide">
-            <a href="https://koreagiftcard.channel.io/home?page=백화점할부-카드" target="_blank">
-              <img src="img/installment/card03.png" alt="채널톡 상담">
+            <a href="#" data-ht-page="백화점할부-카드">
+              <img src="img/installment/card03.png" alt="1:1 채팅 상담">
             </a>
           </div>
         </div>
@@ -579,17 +570,16 @@
       </div>
     </section>
     <section class="row_c padding_LR">
-      <a class="kv_work_btn voucher" href="https://koreagiftcard.channel.io/home?page=백화점할부-본문1"
-        target="_blank">
+      <a class="kv_work_btn voucher" href="#" data-ht-page="백화점할부-본문1">
         <div class="left">
-          <span>지금 채널톡에서</span>
+          <span>지금 1:1 채팅에서</span>
           <p>상품권 할부 구매 문의</p>
         </div><!-- left -->
 
         <div class="center line"></div>
 
         <div class="right">
-          <p><span>채널톡 상담</span> <ruby>바로가기<rt>채널톡</rt></ruby></p>
+          <p><span>1:1 채팅 상담</span> <ruby>바로가기<rt>1:1 채팅</rt></ruby></p>
           <span class="material-symbols-outlined arrow">
             chevron_right
           </span>
@@ -661,7 +651,7 @@
             <div class="faq_inner">
               <span class="label">A.</span>
               <p class="text">
-                한국상품권협회는 정식 등록된 채널톡을 통해 1:1 상담을 진행합니다.
+                한국상품권협회는 공식 홈페이지의 채팅 상담을 통해 1:1 상담을 진행합니다.
                 상품권 전문 기업으로 안심하고 이용하실 수 있습니다.
               </p>
             </div>
@@ -707,8 +697,7 @@
 
   <!-- CTA -->
   <section class="row_c padding_LR">
-    <a class="kv_work_btn voucher" href="https://koreagiftcard.channel.io/home?page=백화점할부-본문2"
-      target="_blank">
+    <a class="kv_work_btn voucher" href="#" data-ht-page="백화점할부-본문2">
       <div class="left">
         <span>지금 상담하시면 오늘 안에,</span>
         <p>내 조건에 맞는 절차를 안내해 드립니다</p>
@@ -717,7 +706,7 @@
       <div class="center line"></div>
 
       <div class="right">
-        <p><span>채널톡 상담</span> <ruby>바로가기<rt>채널톡</rt></ruby></p>
+        <p><span>1:1 채팅 상담</span> <ruby>바로가기<rt>1:1 채팅</rt></ruby></p>
         <span class="material-symbols-outlined arrow">
           chevron_right
         </span>
@@ -759,7 +748,7 @@
   </footer>
     <!-- 모바일 하단 고정 상담 바 -->
     <div class="kgc-sticky-cta" role="region" aria-label="빠른 상담">
-        <a class="kgc-cta-chat" href="https://koreagiftcard.channel.io/home?page=백화점할부-고정바" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채널톡 상담</a>
+        <a class="kgc-cta-chat" href="#" data-ht-page="백화점할부-고정바"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채팅 상담</a>
         <a class="kgc-cta-tel" href="tel:1800-2434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
     </div>
 </body>

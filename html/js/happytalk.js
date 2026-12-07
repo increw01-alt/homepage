@@ -1,0 +1,87 @@
+/* 해피톡 웹채팅 로더 + 상담 링크 연결 (2026-12 채널톡에서 교체)
+ * - SDK(happytalk.chat.v2)를 비동기 로드해 window.ht 인스턴스를 만든다.
+ * - a[data-ht-page] 클릭 → 채팅창 열기. data-ht-page 값은 상담 유입 구분값으로
+ *   GA4 추적(chat-track.js)과 해피톡 parameter1에 함께 쓴다.
+ * - 페이지별 버튼 위치 등은 include 전에 window.HAPPYTALK_OPTIONS(SDK options 객체)로 지정한다.
+ */
+(function () {
+    'use strict';
+
+    var SDK_ID = 'happytalkSDK';
+    var SDK_SRC = 'https://chat-static.happytalkio.com/sdk/happytalk.chat.v2.min.js';
+    var SITE = {
+        siteId: '4000004995',
+        siteName: '해피웨이브',
+        categoryId: '220200',
+        divisionId: '220201'
+    };
+
+    var ready = false;
+    var pendingPage = null; /* SDK 준비 전에 클릭된 상담 링크의 구분값 */
+
+    function openChat(page) {
+        if (!window.ht) return;
+        try { if (page) window.ht.setParams('parameter1=' + page); } catch (e) { /* 구분값 전달 실패는 무시 */ }
+        try { window.ht.open(); } catch (e) { /* 열기 실패는 무시 */ }
+    }
+
+    /* 모바일 하단 고정 바가 있는 페이지에서 버튼을 바 위로 올린다.
+     * SDK options.mobileButtonBottom이 인라인 스타일(bottom:10px)에 반영되지 않아
+     * 버튼 iframe(#HappytalkIframe)의 스타일을 직접 보정한다. */
+    function fixButtonOffset() {
+        var off = window.HAPPYTALK_OPTIONS && window.HAPPYTALK_OPTIONS.mobileButtonBottom;
+        if (!off || !window.matchMedia('(max-width: 768px)').matches) return;
+        /* SDK가 초기화 중 스타일을 다시 쓰므로 일정 시간 반복 적용한다 */
+        var tries = 0;
+        var timer = setInterval(function () {
+            var f = document.getElementById('HappytalkIframe');
+            if (f && f.style.bottom !== off + 'px') { f.style.bottom = off + 'px'; }
+            if (++tries >= 50) clearInterval(timer);
+        }, 300);
+    }
+
+    function boot() {
+        if (window.ht || typeof window.Happytalk !== 'function') return;
+        var conf = {
+            siteId: SITE.siteId,
+            siteName: SITE.siteName,
+            categoryId: SITE.categoryId,
+            divisionId: SITE.divisionId
+        };
+        if (window.HAPPYTALK_OPTIONS) conf.options = window.HAPPYTALK_OPTIONS;
+        window.ht = new window.Happytalk(conf);
+        try {
+            window.ht.event.on('happytalk:ready', function () {
+                ready = true;
+                if (pendingPage !== null) {
+                    var p = pendingPage;
+                    pendingPage = null;
+                    openChat(p);
+                }
+            });
+            window.ht.event.on('happytalk:close', fixButtonOffset);
+        } catch (e) { ready = true; /* ready 이벤트를 못 걸어도 열기는 시도한다 */ }
+        fixButtonOffset();
+    }
+
+    (function load() {
+        if (document.getElementById(SDK_ID)) return;
+        var s = document.createElement('script');
+        s.id = SDK_ID;
+        s.async = true;
+        s.src = SDK_SRC;
+        s.addEventListener('load', boot, false);
+        var x = document.getElementsByTagName('script')[0];
+        if (x && x.parentNode) { x.parentNode.insertBefore(s, x); }
+        else { document.head.appendChild(s); }
+    })();
+
+    document.addEventListener('click', function (ev) {
+        var a = ev.target && ev.target.closest ? ev.target.closest('a[data-ht-page]') : null;
+        if (!a) return;
+        ev.preventDefault();
+        var page = a.getAttribute('data-ht-page') || '';
+        if (ready) { openChat(page); }
+        else { pendingPage = page; }
+    }, true);
+})();

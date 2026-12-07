@@ -98,7 +98,7 @@
     "tool": [
       {
         "@type": "HowToTool",
-        "name": "한국상품권협회 채널톡 상담"
+        "name": "한국상품권협회 1:1 채팅 상담"
       }
     ],
     "step": [
@@ -134,7 +134,7 @@
         "@type": "HowToStep",
         "position": "5",
         "name": "처음이라면 이렇게 진행하세요",
-        "text": "① 채널톡 문의 → ② 상품권 종류·금액 확인 → ③ 결제 방식(할부 여부) 안내 → ④ 구입 진행 → ⑤ 판매 신청·정산. 전담 매니저가 단계별로 안내합니다.",
+        "text": "① 1:1 채팅 문의 → ② 상품권 종류·금액 확인 → ③ 결제 방식(할부 여부) 안내 → ④ 구입 진행 → ⑤ 판매 신청·정산. 전담 매니저가 단계별로 안내합니다.",
         "url": "https://koreagiftcard.co.kr/컬쳐랜드-할부구매"
       },
       {
@@ -147,9 +147,9 @@
       {
         "@type": "HowToStep",
         "position": "7",
-        "name": "한국상품권협회 채널톡으로 상담 시작",
-        "text": "할부 가능 여부·구매 가능 상품권 종류·판매 절차·정산 기준은 개인마다 달라집니다. 한국상품권협회 채널톡 상담으로 먼저 안전하게 확인하세요.",
-        "url": "https://koreagiftcard.channel.io/"
+        "name": "한국상품권협회 1:1 채팅 상담으로 상담 시작",
+        "text": "할부 가능 여부·구매 가능 상품권 종류·판매 절차·정산 기준은 개인마다 달라집니다. 한국상품권협회 1:1 채팅 상담으로 먼저 안전하게 확인하세요.",
+        "url": "https://koreagiftcard.co.kr/컬쳐랜드-할부구매"
       }
     ]
   }
@@ -171,6 +171,8 @@
 
         gtag('config', 'G-W2Y87NWC7W');
     </script>
+    <script>window.HAPPYTALK_OPTIONS = { mobileButtonBottom: 96 };</script>
+    <script src="/js/happytalk.js" defer></script>
     <script src="/js/chat-track.js" defer></script>
     <style>
         /* 모바일 하단 고정 상담 바 */
@@ -261,10 +263,10 @@
                   </li>
               </ul><!-- nav menu -->
 
-              <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-헤더" target="_blank"
+              <a href="#" data-ht-page="컬쳐랜드할부-헤더"
                   class="navi_btn">
                   <img src="img/talk_icon.svg" alt="말풍선 아이콘">
-                  <p>채널톡 상담</p>
+                  <p>채팅 상담</p>
               </a><!-- nab btn -->
 
           </div><!-- navi wrap -->
@@ -280,7 +282,7 @@
               </div><!-- logo -->
 
               <div class="mob_nav_btn">
-                  <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-헤더" target="_blank"
+                  <a href="#" data-ht-page="컬쳐랜드할부-헤더"
                       class="navi_btn">
                       <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                   </a><!-- nab btn -->
@@ -297,17 +299,6 @@
 
       </div><!-- gnb -->
 
-      <script>
-          (function () { var w = window; if (w.ChannelIO) { return w.console.error("ChannelIO script included twice."); } var ch = function () { ch.c(arguments); }; ch.q = []; ch.c = function (args) { ch.q.push(args); }; w.ChannelIO = ch; function l() { if (w.ChannelIOInitialized) { return; } w.ChannelIOInitialized = true; var s = document.createElement("script"); s.type = "text/javascript"; s.async = true; s.src = "https://cdn.channel.io/plugin/ch-plugin-web.js"; var x = document.getElementsByTagName("script")[0]; if (x.parentNode) { x.parentNode.insertBefore(s, x); } } if (document.readyState === "complete") { l(); } else { w.addEventListener("DOMContentLoaded", l); w.addEventListener("load", l); } })();
-
-          ChannelIO('boot', {
-              "pluginKey": "11aaed06-5686-491b-8e9b-5f8848a5b94d"
-          }, function (error) {
-              // 모바일에서는 하단 고정 상담 바와 겹치지 않도록 기본 채널톡 버튼을 숨긴다
-              if (error) return;
-              if (window.matchMedia('(max-width: 768px)').matches) ChannelIO('hideChannelButton');
-          });
-      </script>
   </header>
   <section id="sec-1" class="row_c padding_LR">
     <div class="wrap">
@@ -337,7 +328,7 @@
             </span>
 
             <p>
-              자세한 사항이나 궁금하신 사항은 채널톡으로 문의 주시면 친절히 답변드리겠습니다.
+              자세한 사항이나 궁금하신 사항은 1:1 채팅으로 문의 주시면 친절히 답변드리겠습니다.
             </p>
 
           </div><!-- top -->
@@ -362,7 +353,7 @@
   </section><!-- sec-1 -->
 
   <div class="cht_banner row_c padding_LR">
-    <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-배너" target="_blank"
+    <a href="#" data-ht-page="컬쳐랜드할부-배너"
       class="banner_link"></a>
   </div>
 
@@ -377,7 +368,7 @@
         <p>
           갑자기 현금이 필요할 때 복잡한 대출 심사 없이도 방법이 있습니다.<br>
           신용카드로 상품권을 할부 구입하고, 전문 매입업체에 판매하면 현금 흐름을 만들 수 있습니다.<br>
-          한국상품권협회가 <strong>구입부터 정산까지</strong> 1:1 채널톡으로 안내해 드립니다.
+          한국상품권협회가 <strong>구입부터 정산까지</strong> 1:1 채팅 상담으로 안내해 드립니다.
         </p>
       </div>
 
@@ -490,7 +481,7 @@
           </div>
           <h3>처음이라면 이렇게 진행하세요</h3>
           <p>
-            ① 채널톡 문의 → ② 상품권 종류·금액 확인 → ③ 결제 방식(할부 여부) 안내 →
+            ① 1:1 채팅 문의 → ② 상품권 종류·금액 확인 → ③ 결제 방식(할부 여부) 안내 →
             ④ 구입 진행 → ⑤ 판매 신청·정산.
             <strong>전담 매니저</strong>가 단계별로 안내해 드립니다.
           </p>
@@ -531,7 +522,7 @@
           <h3>지금 바로 확인하고 시작하세요</h3>
           <p>
             할부 가능 여부·구매 가능 상품권 종류·판매 절차·정산 기준은 개인마다 달라집니다.
-            혼자 판단하지 마시고 <strong>한국상품권협회 채널톡</strong> 상담으로 먼저 안전하게 확인하세요.
+            혼자 판단하지 마시고 <strong>한국상품권협회 1:1 채팅</strong> 상담으로 먼저 안전하게 확인하세요.
           </p>
         </div>
 
@@ -542,10 +533,10 @@
         <h3>신용카드 할부로 상품권 구입, 절차부터 확인하세요</h3>
         <p>
           상품권 구입+판매=현금화 절차가 궁금하다면 지금 바로 한국상품권협회에 문의하세요.<br>
-          채널톡 1:1 상담으로 오늘 중 개인 상황에 맞는 안내를 받으실 수 있습니다.
+          1:1 채팅 상담으로 오늘 중 개인 상황에 맞는 안내를 받으실 수 있습니다.
         </p>
-        <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-가이드" target="_blank">
-          1:1 채널톡 상담 바로가기
+        <a href="#" data-ht-page="컬쳐랜드할부-가이드">
+          1:1 1:1 채팅 상담 바로가기
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="9 6 15 12 9 18"/>
           </svg>
@@ -702,8 +693,8 @@
 
           <!-- 카드 3 -->
           <div class="installment_card swiper-slide">
-            <a href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-카드" target="_blank">
-              <img src="img/installment/card03.png" alt="채널톡 상담">
+            <a href="#" data-ht-page="컬쳐랜드할부-카드">
+              <img src="img/installment/card03.png" alt="1:1 채팅 상담">
             </a>
           </div>
         </div>
@@ -803,17 +794,16 @@
       </div>
     </section>
     <section class="row_c padding_LR">
-      <a class="kv_work_btn giftcard" href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-본문1"
-        target="_blank">
+      <a class="kv_work_btn giftcard" href="#" data-ht-page="컬쳐랜드할부-본문1">
         <div class="left">
-          <span>지금 채널톡에서</span>
+          <span>지금 1:1 채팅에서</span>
           <p>상품권 할부 구매 문의</p>
         </div><!-- left -->
 
         <div class="center line"></div>
 
         <div class="right">
-          <p><span>채널톡 상담</span> <ruby>바로가기<rt>채널톡</rt></ruby></p>
+          <p><span>1:1 채팅 상담</span> <ruby>바로가기<rt>1:1 채팅</rt></ruby></p>
           <span class="material-symbols-outlined arrow">
             chevron_right
           </span>
@@ -885,7 +875,7 @@
             <div class="faq_inner">
               <span class="label">A.</span>
               <p class="text">
-                한국상품권협회는 정식 등록된 채널톡을 통해 1:1 상담을 진행합니다.
+                한국상품권협회는 공식 홈페이지의 채팅 상담을 통해 1:1 상담을 진행합니다.
                 상품권 전문 기업으로 안심하고 이용하실 수 있습니다.
               </p>
             </div>
@@ -931,8 +921,7 @@
 
   <!-- CTA -->
   <section class="row_c padding_LR">
-    <a class="kv_work_btn giftcard" href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-본문2"
-      target="_blank">
+    <a class="kv_work_btn giftcard" href="#" data-ht-page="컬쳐랜드할부-본문2">
       <div class="left">
         <span>지금 상담하시면 오늘 안에,</span>
         <p>내 조건에 맞는 절차를 안내해 드립니다</p>
@@ -941,7 +930,7 @@
       <div class="center line"></div>
 
       <div class="right">
-        <p><span>채널톡 상담</span> <ruby>바로가기<rt>채널톡</rt></ruby></p>
+        <p><span>1:1 채팅 상담</span> <ruby>바로가기<rt>1:1 채팅</rt></ruby></p>
         <span class="material-symbols-outlined arrow">
           chevron_right
         </span>
@@ -983,7 +972,7 @@
   </footer>
     <!-- 모바일 하단 고정 상담 바 -->
     <div class="kgc-sticky-cta" role="region" aria-label="빠른 상담">
-        <a class="kgc-cta-chat" href="https://koreagiftcard.channel.io/home?page=컬쳐랜드할부-고정바" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채널톡 상담</a>
+        <a class="kgc-cta-chat" href="#" data-ht-page="컬쳐랜드할부-고정바"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채팅 상담</a>
         <a class="kgc-cta-tel" href="tel:1800-2434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
     </div>
 </body>

@@ -51,10 +51,10 @@
                 </li>
             </ul><!-- nav menu -->
 
-            <a href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/" target="_blank"
+            <a href="#" data-ht-page="헤더"
                 class="navi_btn">
                 <img src="img/talk_icon.svg" alt="말풍선 아이콘">
-                <p>채널톡 상담</p>
+                <p>채팅 상담</p>
             </a><!-- nab btn -->
 
         </div><!-- navi wrap -->
@@ -70,7 +70,7 @@
             </div><!-- logo -->
 
             <div class="mob_nav_btn">
-                <a href="https://koreagiftcard.channel.io/home?page=https://koreagiftcard.co.kr/" target="_blank"
+                <a href="#" data-ht-page="헤더"
                     class="navi_btn">
                     <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                 </a><!-- nab btn -->
@@ -87,11 +87,5 @@
 
     </div><!-- gnb -->
 
-    <script>
-        (function () { var w = window; if (w.ChannelIO) { return w.console.error("ChannelIO script included twice."); } var ch = function () { ch.c(arguments); }; ch.q = []; ch.c = function (args) { ch.q.push(args); }; w.ChannelIO = ch; function l() { if (w.ChannelIOInitialized) { return; } w.ChannelIOInitialized = true; var s = document.createElement("script"); s.type = "text/javascript"; s.async = true; s.src = "https://cdn.channel.io/plugin/ch-plugin-web.js"; var x = document.getElementsByTagName("script")[0]; if (x.parentNode) { x.parentNode.insertBefore(s, x); } } if (document.readyState === "complete") { l(); } else { w.addEventListener("DOMContentLoaded", l); w.addEventListener("load", l); } })();
-
-        ChannelIO('boot', {
-            "pluginKey": "11aaed06-5686-491b-8e9b-5f8848a5b94d"
-        });
-    </script>
+    <script src="/js/happytalk.js" defer></script>
 </header>

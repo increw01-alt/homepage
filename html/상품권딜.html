@@ -223,7 +223,7 @@
           "name": "상품권을 사두고 오래 보관해도 괜찮은가요?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "권장되지 않습니다. 최근 수년 사이 발행사 부실로 상품권 사용이 중단된 사례가 실제로 있었고, 환급이 이뤄지더라도 금액의 일부에 그쳤습니다. 구매 후에는 가급적 빨리 사용하시거나 현금화하시는 것이 안전합니다. 백화점·모바일상품권 처분이 필요하시면 협회 채널톡으로 매입 상담을 도와드리겠습니다."
+            "text": "권장되지 않습니다. 최근 수년 사이 발행사 부실로 상품권 사용이 중단된 사례가 실제로 있었고, 환급이 이뤄지더라도 금액의 일부에 그쳤습니다. 구매 후에는 가급적 빨리 사용하시거나 현금화하시는 것이 안전합니다. 백화점·모바일상품권 처분이 필요하시면 협회 1:1 채팅 상담으로 매입 상담을 도와드리겠습니다."
           }
         },
         {
@@ -341,10 +341,10 @@
       min-height: 44px; padding: 8px 14px; border: 1px solid transparent; border-radius: var(--radius);
       font-size: 14px; font-weight: 700; line-height: 1.35; text-align: center;
     }
-    #sec-1 .h-btn.solid, #sec-1 .ib-nav a[href*="channel.io"] {
+    #sec-1 .h-btn.solid, #sec-1 .ib-nav a[data-ht-page] {
       background: var(--brand-action); color: var(--surface);
     }
-    #sec-1 .h-btn.solid:hover, #sec-1 .ib-nav a[href*="channel.io"]:hover {
+    #sec-1 .h-btn.solid:hover, #sec-1 .ib-nav a[data-ht-page]:hover {
       background: var(--navy-mid);
     }
     /* 히어로 */
@@ -1043,6 +1043,8 @@
       }
     }
     </style>
+    <script>window.HAPPYTALK_OPTIONS = { mobileButtonBottom: 96 };</script>
+    <script src="/js/happytalk.js" defer></script>
     <script src="/js/chat-track.js" defer></script>
     <style>
         /* 모바일 하단 고정 상담 바 */
@@ -1132,10 +1134,10 @@
                     </li>
                 </ul><!-- nav menu -->
 
-                <a href="https://koreagiftcard.channel.io/home?page=핫딜-헤더" target="_blank"
+                <a href="#" data-ht-page="핫딜-헤더"
                     class="navi_btn">
                     <img src="img/talk_icon.svg" alt="말풍선 아이콘">
-                    <p>채널톡 상담</p>
+                    <p>채팅 상담</p>
                 </a><!-- nav btn -->
 
             </div><!-- navi wrap -->
@@ -1151,7 +1153,7 @@
                 </div><!-- logo -->
 
                 <div class="mob_nav_btn">
-                    <a href="https://koreagiftcard.channel.io/home?page=핫딜-헤더" target="_blank"
+                    <a href="#" data-ht-page="핫딜-헤더"
                         class="navi_btn">
                         <img src="img/talk_icon.svg" alt="말풍선 아이콘">
                     </a><!-- nav btn -->
@@ -1198,8 +1200,8 @@
 
         <div class="hero-btns">
           <a href="#deal-list" class="h-btn outline">할인 딜 보기</a>
-          <a href="https://koreagiftcard.channel.io/home?page=핫딜-히어로" target="_blank" rel="noopener" class="h-btn solid">채널톡 문의하기</a>
-          <a class="h-btn ghost" href="https://koreagiftcard.channel.io/home?page=핫딜-제보" target="_blank" rel="noopener">핫딜 제보하기</a>
+          <a href="#" data-ht-page="핫딜-히어로" class="h-btn solid">1:1 채팅 문의하기</a>
+          <a class="h-btn ghost" href="#" data-ht-page="핫딜-제보">핫딜 제보하기</a>
         </div>
       </div>
 
@@ -1217,7 +1219,7 @@
 
         <div class="sc-top3" id="bestStrip"><!--PR:bestStrip--><a class="sc-row" href="https://click.linkprice.com/click.php?m=gmarket&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043" target="_blank" rel="nofollow sponsored noopener" title="(특가) (에그머니) 온라인게임상품권 5만원"><span class="sc-medal m1">1</span><span class="sc-brand-thumb"><span class="brand-media"><img width="30" height="30" src="img/seo/brands/mark-eggmoney.webp" alt="에그머니" onerror="this.closest('.brand-media').remove()"></span><i class="brand-letter" aria-hidden="true">에</i></span><div class="sc-info"><b>에그머니<span class="sc-face">5만원권</span></b><div class="sc-meta"><span class="mall-badge has_logo"><img class="mall_logo" width="64" height="20" src="img/mall/gmarket.png" alt="지마켓" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"><span>지마켓</span></span><small>판매가 기준</small></div></div><div class="sc-val"><b>10%↓</b><small>45,000원</small></div></a><a class="sc-row" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DE917950563" target="_blank" rel="nofollow sponsored noopener" title="(특가) 컬쳐랜드 모바일 문화상품권 5만원권 /컬쳐캐시 충전"><span class="sc-medal m2">2</span><span class="sc-brand-thumb"><span class="brand-media"><img width="30" height="30" src="img/seo/brands/mark-cultureland-icon.webp" alt="컬쳐랜드" onerror="this.closest('.brand-media').remove()"></span><i class="brand-letter" aria-hidden="true">컬</i></span><div class="sc-info"><b>컬쳐랜드<span class="sc-face">5만원권</span></b><div class="sc-meta"><span class="mall-badge has_logo"><img class="mall_logo" width="64" height="20" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"><span>옥션</span></span><small>판매가 기준</small></div></div><div class="sc-val"><b>6.9%↓</b><small>46,550원</small></div></a><a class="sc-row" href="https://click.linkprice.com/click.php?m=auction&amp;a=A100706248&amp;l=9999&amp;tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF355391843" target="_blank" rel="nofollow sponsored noopener" title="(특가) 북앤라이프 도서문화상품권 5만원권 / 온라인전용"><span class="sc-medal m3">3</span><span class="sc-brand-thumb"><span class="brand-media"><img width="30" height="30" src="img/seo/brands/mark-booknlife.webp" alt="도서문화상품권" onerror="this.closest('.brand-media').remove()"></span><i class="brand-letter" aria-hidden="true">도</i></span><div class="sc-info"><b>도서문화상품권<span class="sc-face">5만원권</span></b><div class="sc-meta"><span class="mall-badge has_logo"><img class="mall_logo" width="64" height="20" src="img/mall/auction.png" alt="옥션" onerror="this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"><span>옥션</span></span><small>판매가 기준</small></div></div><div class="sc-val"><b>6.9%↓</b><small>46,550원</small></div></a><!--/PR:bestStrip--></div>
 
-        <a class="showcase-cta" href="https://koreagiftcard.channel.io/home?page=핫딜-쇼케이스" target="_blank" rel="noopener">
+        <a class="showcase-cta" href="#" data-ht-page="핫딜-쇼케이스">
           <span>대량·할부 구매 상담하기</span>
           <span>→</span>
         </a>
@@ -1422,7 +1424,7 @@
   </section>
 
   <div class="content-sec deal_wrap deal-support">
-            <!-- 채널톡 상담 배너 -->
+            <!-- 채팅 상담 배너 -->
             <div class="kgb">
               <div class="kgb-glow1"></div><div class="kgb-glow2"></div>
               <div class="kgb-card1"></div><div class="kgb-card2"></div>
@@ -1436,7 +1438,7 @@
                   <div class="kgb-title">상품권 <b>구입</b> + <b>판매</b> 상담</div>
                   <div class="kgb-sub">구입부터 판매까지 한 번에 안내받고 빠르게 진행하세요</div>
                   <div class="kgb-note">신용카드 · 소액결제 · 상품권 상담 가능</div>
-                  <a class="kgb-cta" href="https://koreagiftcard.channel.io/home?page=핫딜-배너" target="_blank" rel="noopener">
+                  <a class="kgb-cta" href="#" data-ht-page="핫딜-배너">
                     <svg width="19" height="19" viewBox="0 0 24 24" fill="#1B64DA" stroke="none"><path d="M20 4H4v12h4v4l5-4h7V4z"></path></svg>
                     구입문의 상담하기
                     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1B64DA" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"></path></svg>
@@ -1600,7 +1602,7 @@
                     </details>
                     <details class="faq_item">
                         <summary>상품권을 사두고 오래 보관해도 괜찮은가요?</summary>
-                        <p class="faq_a">권장되지 않습니다. 최근 수년 사이 발행사 부실로 상품권 사용이 중단된 사례가 실제로 있었고, 환급이 이뤄지더라도 금액의 일부에 그쳤습니다. 구매 후에는 가급적 빨리 사용하시거나 현금화하시는 것이 안전합니다. 백화점·모바일상품권 처분이 필요하시면 협회 채널톡으로 매입 상담을 도와드리겠습니다.</p>
+                        <p class="faq_a">권장되지 않습니다. 최근 수년 사이 발행사 부실로 상품권 사용이 중단된 사례가 실제로 있었고, 환급이 이뤄지더라도 금액의 일부에 그쳤습니다. 구매 후에는 가급적 빨리 사용하시거나 현금화하시는 것이 안전합니다. 백화점·모바일상품권 처분이 필요하시면 협회 1:1 채팅 상담으로 매입 상담을 도와드리겠습니다.</p>
                     </details>
                     <details class="faq_item">
                         <summary>한국상품권협회는 어떤 기준으로 상품권 핫딜을 고르나요?</summary>
@@ -1689,8 +1691,8 @@
                     <p>컬쳐랜드·도서문화상품권 같은 인기 상품권이 <b>6% 이상 고할인으로 복귀하는 순간</b>을
                         매시간 자동으로 감지합니다. 월초 특가는 보통 며칠 만에 조기 마감되니 알림으로 받아보시면 유리합니다.</p>
                     <a class="alert_btn" href="/deals_rss.xml" target="_blank" rel="noopener">핫딜 알림 RSS 구독</a>
-                    <a class="alert_btn" href="https://koreagiftcard.channel.io/home?page=핫딜-알림" target="_blank" rel="noopener">채널톡 소식·상담 받기</a>
-                    <p class="alert_hint">채널톡에서는 1:1 상담과 함께 주요 딜 소식과 사기 예방 안내를
+                    <a class="alert_btn" href="#" data-ht-page="핫딜-알림">1:1 채팅 상담·소식 받기</a>
+                    <p class="alert_hint">채팅 상담창에서는 1:1 상담과 함께 주요 딜 소식과 사기 예방 안내를
                         받아보실 수 있습니다.</p>
                 </div>
             </div>
@@ -1711,13 +1713,13 @@
     <div class="ib-inner">
       <div class="ib-text">
         <h2>상품권 할부 / 추가 구매 · 24시간 매입</h2>
-        <p>오픈마켓 구매 한도가 부족하거나 백화점·모바일 상품권 대량 구매·매입이 필요하시면 채널톡으로 문의해 주세요.</p>
+        <p>오픈마켓 구매 한도가 부족하거나 백화점·모바일 상품권 대량 구매·매입이 필요하시면 1:1 채팅으로 문의해 주세요.</p>
         <nav class="ib-nav">
           <a href="https://koreagiftcard.co.kr/컬쳐랜드-할부구매">컬쳐랜드 할부 구매</a>
           <a href="https://koreagiftcard.co.kr/백화점상품권-할부구매">백화점 상품권 할부 구매</a>
           <a href="https://koreagiftcard.co.kr/신용카드-상품권-할부구매">신용카드 할부 안내</a>
           <a href="https://koreagiftcard.co.kr/상품권시세">백화점 매입 시세표</a>
-          <a href="https://koreagiftcard.channel.io/home?page=핫딜-할부배너" target="_blank" rel="noopener">채널톡 바로 상담</a>
+          <a href="#" data-ht-page="핫딜-할부배너">1:1 채팅 바로 상담</a>
           <a href="tel:1800-2434">TEL 1800-2434</a>
         </nav>
       </div>
@@ -1735,10 +1737,10 @@
           <h3>백화점상품권 할부 구매</h3>
           <p>신세계 · 롯데 · 현대 대량 및 할부 결제</p>
         </a>
-        <a href="https://koreagiftcard.channel.io/home?page=핫딜-카드" target="_blank" rel="noopener" class="ib-card">
+        <a href="#" data-ht-page="핫딜-카드" class="ib-card">
           <div class="ib-icon has-img"><img src="img/seo/brands/kgca-symbol.webp" alt="한국상품권협회" width="339" height="170" loading="lazy"></div>
           <svg class="ib-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10M7 17 17 7"/></svg>
-          <h3>채널톡으로 바로 문의하기!</h3>
+          <h3>1:1 채팅으로 바로 문의하기!</h3>
           <p>전담 매니저 1:1 실시간 구입 · 판매 상담</p>
         </a>
       </div>
@@ -2218,7 +2220,7 @@
 
     <!-- 모바일 하단 고정 상담 바 -->
     <div class="kgc-sticky-cta" role="region" aria-label="빠른 상담">
-        <a class="kgc-cta-chat" href="https://koreagiftcard.channel.io/home?page=핫딜-고정바" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채널톡 상담</a>
+        <a class="kgc-cta-chat" href="#" data-ht-page="핫딜-고정바"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>1:1 채팅 상담</a>
         <a class="kgc-cta-tel" href="tel:1800-2434"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>전화 상담</a>
     </div>
 </body>
