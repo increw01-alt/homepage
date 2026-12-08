@@ -924,7 +924,7 @@ def build_prerender(data):
         "파리바게뜨": "mark-parisbaguette", "PSN": "mark-playstation",
         "틴캐시": "mark-teencash", "빕스·이디야": "mark-pays",
         "올리브영": "mark-oliveyoung",
-        "배달의민족": "mark-baemin", "아이파킹": "mark-iparking", "로블록스": "mark-roblox",
+        "배달의민족": "mark-baemin", "아이파킹": "mark-iparking", "로블록스": "mark-roblox", "게임온패스": "mark-gameonpass",
     }
     # 표에 없는 종류(올리브영·외식 금액권 등)는 "life" 탭으로 간다.
     category_tabs = {
