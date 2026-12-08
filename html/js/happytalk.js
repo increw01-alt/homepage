@@ -7,6 +7,11 @@
 (function () {
     'use strict';
 
+    /* 자체 상담챗 시험 운영(2026-12-08): 값이 있으면 상담 링크가 해피톡 대신
+     * 이 주소를 새 탭으로 연다(data-ht-page 구분값은 ?from=으로 전달).
+     * 빈 문자열('')로 바꾸면 아래 해피톡 SDK 방식으로 되돌아간다. */
+    var CUSTOM_CHAT_URL = 'https://chat-test.koreagift.cc/';
+
     var SDK_ID = 'happytalkSDK';
     var SDK_SRC = 'https://chat-static.happytalkio.com/sdk/happytalk.chat.v2.min.js';
     var SITE = {
@@ -65,6 +70,7 @@
     }
 
     (function load() {
+        if (CUSTOM_CHAT_URL) return; /* 자체 챗 시험 중에는 SDK를 싣지 않는다 */
         if (document.getElementById(SDK_ID)) return;
         var s = document.createElement('script');
         s.id = SDK_ID;
@@ -81,6 +87,11 @@
         if (!a) return;
         ev.preventDefault();
         var page = a.getAttribute('data-ht-page') || '';
+        if (CUSTOM_CHAT_URL) {
+            var url = CUSTOM_CHAT_URL + (page ? '?from=' + encodeURIComponent(page) : '');
+            window.open(url, '_blank', 'noopener');
+            return;
+        }
         if (ready) { openChat(page); }
         else { pendingPage = page; }
     }, true);
