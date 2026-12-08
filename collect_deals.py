@@ -919,10 +919,14 @@ def build_prerender(data):
         "컬쳐랜드": "mark-cultureland-icon", "도서문화상품권": "mark-booknlife",
         "롯데": "mark-lotte", "현대백화점": "mark-hyundai", "신세계": "mark-shinsegae",
         "구글플레이": "mark-googleplay", "에그머니": "mark-eggmoney",
+        "AK플라자": "mark-ak", "갤러리아": "mark-galleria",
     }
+    # 표에 없는 종류(올리브영·외식 금액권 등)는 "life" 탭으로 간다.
     category_tabs = {
         "컬쳐랜드": "culture", "도서문화상품권": "culture", "에그머니": "culture",
+        "게임온패스": "culture", "틴캐시": "culture", "PSN": "culture", "로블록스": "culture",
         "롯데": "dept", "현대백화점": "dept", "신세계": "dept", "이마트": "dept",
+        "AK플라자": "dept", "갤러리아": "dept",
     }
 
     def brand_mark(cat, css_class, size, *, eager=False, ticker=False, decorative=False):

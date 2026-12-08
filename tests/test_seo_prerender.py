@@ -103,6 +103,8 @@ class TestSeoPrerender(unittest.TestCase):
     def test_deal_external_titles_cannot_close_json_script(self):
         data = copy.deepcopy(self.deals)
         data['deals'][0]['items'][0]['title'] = '</script><!--PR:jsonld--><script>'
+        data['deals'][0]['items'][0]['rate'] = 99  # 실데이터와 무관하게 TOP 10 JSON-LD 에 들어가게
+
         fragment = cd.build_prerender(data)['jsonld']
         self.assertEqual(fragment.count('</script>'), 1)
         self.assertNotIn('<!--PR:', fragment)

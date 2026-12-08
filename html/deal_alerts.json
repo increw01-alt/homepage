@@ -1,6 +1,56 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-08 11:58",
+   "category": "파스쿠찌 모바일상품권",
+   "seller": "11번가",
+   "title": "파스쿠찌 모바일상품권 5만원권 (잔액관리형)",
+   "rate": 20.0,
+   "price": 40000,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9801906631"
+  },
+  {
+   "ts": "2026-12-08 11:58",
+   "category": "배스킨라빈스 모바일 금액권",
+   "seller": "11번가",
+   "title": "배스킨라빈스 모바일 금액권 1만원권(일시 사용권)",
+   "rate": 18.0,
+   "price": 8200,
+   "face": 10000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9799508004"
+  },
+  {
+   "ts": "2026-12-08 11:58",
+   "category": "파리바게뜨 금액권",
+   "seller": "11번가",
+   "title": "파리바게뜨 3만원 금액권(잔액관리형)",
+   "rate": 15.0,
+   "price": 25500,
+   "face": 30000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9793717739"
+  },
+  {
+   "ts": "2026-12-08 11:58",
+   "category": "게임온패스 기프트카드",
+   "seller": "옥션",
+   "title": "(특판) 게임 온 패스 기프트카드 5만원권",
+   "rate": 7.0,
+   "price": 46500,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF653235905"
+  },
+  {
+   "ts": "2026-12-08 11:58",
+   "category": "틴캐시",
+   "seller": "지마켓",
+   "title": "(특가) 틴캐시 5만원권 / 0.5% 추가충전",
+   "rate": 7.0,
+   "price": 46500,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551589833"
+  },
+  {
    "ts": "2026-12-03 19:07",
    "category": "컬쳐랜드 문화상품권",
    "seller": "옥션",
