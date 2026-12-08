@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08 11:47",
+  "updated_at": "2026-12-08 11:54",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
-    "live_items": 19,
+    "live_items": 22,
     "live_zero_streak": 0,
     "auto_items": 0,
     "naver_shop_api": "disabled",
     "new_alerts": 0,
     "live_cached": 0,
     "manual_expiring": [],
-    "manual_expired": 2
+    "manual_expired": 0
   },
   "summary": {
     "columns": [
@@ -21,23 +21,13 @@
     ],
     "rows": [
       {
-        "seller": "11번가",
-        "rates": [
-          5.2,
-          6.0,
-          0.7,
-          2.0,
-          2.0
-        ]
-      },
-      {
         "seller": "옥션",
         "rates": [
           6.9,
           6.9,
-          null,
-          null,
-          null
+          2.6,
+          2.9,
+          2.1
         ]
       },
       {
@@ -45,9 +35,19 @@
         "rates": [
           6.9,
           6.9,
-          null,
-          null,
-          null
+          2.6,
+          2.9,
+          2.3
+        ]
+      },
+      {
+        "seller": "11번가",
+        "rates": [
+          5.2,
+          6.0,
+          0.7,
+          2.0,
+          2.0
         ]
       }
     ]
@@ -163,18 +163,90 @@
       "category": "롯데 상품권",
       "items": [
         {
-          "seller": "11번가",
-          "rate": 0.7,
-          "title": "롯데모바일교환권 100,000원(롯데백화점)",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9436987138",
-          "price": 99300,
-          "face": 100000
+          "seller": "지마켓",
+          "rate": 2.6,
+          "title": "롯데 모바일교환권 (온/오프라인) 50만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4774938785",
+          "price": 487000,
+          "face": 500000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.6,
+          "title": "롯데 모바일교환권 (온/오프라인) 50만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF583058828",
+          "price": 487000,
+          "face": 500000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.6,
+          "title": "롯데 모바일교환권 (온/오프라인) 30만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4774938756",
+          "price": 292200,
+          "face": 300000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.6,
+          "title": "롯데 모바일교환권 (온/오프라인) 30만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF583058282",
+          "price": 292200,
+          "face": 300000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.6,
+          "title": "롯데 모바일교환권 (온/오프라인) 20만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4774938731",
+          "price": 194800,
+          "face": 200000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.6,
+          "title": "롯데 모바일교환권 (온/오프라인) 20만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF583057367",
+          "price": 194800,
+          "face": 200000
         }
       ]
     },
     {
       "category": "현대백화점 상품권",
       "items": [
+        {
+          "seller": "옥션",
+          "rate": 2.9,
+          "title": "현대백화점 상품권 교환권 50만원",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF381893090",
+          "price": 485500,
+          "face": 500000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.9,
+          "title": "현대백화점 상품권 교환권 10만원",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF388851433",
+          "price": 97100,
+          "face": 100000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.9,
+          "title": "현대백화점 상품권 교환권 50만원",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4576203123",
+          "price": 485500,
+          "face": 500000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.9,
+          "title": "현대백화점 상품권 교환권 10만원",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4576204166",
+          "price": 97100,
+          "face": 100000
+        },
         {
           "seller": "11번가",
           "rate": 2.0,
@@ -189,27 +261,51 @@
       "category": "신세계 상품권",
       "items": [
         {
-          "seller": "11번가",
-          "rate": 2.0,
-          "title": "(SSG) SSG 상품권 5만원권 2% 할인",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F6442839809",
-          "price": 49000,
-          "face": 50000
+          "seller": "지마켓",
+          "rate": 2.3,
+          "title": "(신세계/이마트) 선택교환 상품권 50만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4740840102",
+          "price": 488500,
+          "face": 500000
         },
         {
-          "seller": "11번가",
-          "rate": 1.0,
-          "title": "[10만원권]신세계백화점 상품권 교환권 99,000원 카드결제가능! 이마트 사용가능! ID당 10매까지 구매가능!",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1493359734",
-          "price": 99000,
+          "seller": "지마켓",
+          "rate": 2.3,
+          "title": "(신세계/이마트) 선택교환 상품권 30만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4740840123",
+          "price": 293100,
+          "face": 300000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.3,
+          "title": "(신세계/이마트) 선택교환 상품권 10만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4615665426",
+          "price": 97700,
           "face": 100000
         },
         {
-          "seller": "11번가",
-          "rate": 0.7,
-          "title": "신세계상품권(100,000원)",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F5917614041",
-          "price": 99300,
+          "seller": "옥션",
+          "rate": 2.1,
+          "title": "(신세계/이마트) 선택교환 상품권 50만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF543795643",
+          "price": 489500,
+          "face": 500000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.1,
+          "title": "(신세계/이마트) 선택교환 상품권 30만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF543797251",
+          "price": 293700,
+          "face": 300000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.1,
+          "title": "(신세계/이마트) 선택교환 상품권 10만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF427629350",
+          "price": 97900,
           "face": 100000
         }
       ]
@@ -232,6 +328,22 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805680463",
           "price": 97000,
           "face": 100000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 3.0,
+          "title": "(Google Play 기프트코드) 10만원권 / 구글 기프트카드",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541988860",
+          "price": 97000,
+          "face": 100000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 3.0,
+          "title": "(Google Play 기프트코드) 5만원권 / 구글 기프트카드",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541986385",
+          "price": 48500,
+          "face": 50000
         },
         {
           "seller": "지마켓",
@@ -271,6 +383,30 @@
           "face": 50000
         },
         {
+          "seller": "옥션",
+          "rate": 10.0,
+          "title": "(특가) (에그머니) 온라인게임상품권 50만원",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356729004",
+          "price": 450000,
+          "face": 500000
+        },
+        {
+          "seller": "옥션",
+          "rate": 10.0,
+          "title": "(특가) (에그머니) 온라인게임상품권 30만원",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356728338",
+          "price": 270000,
+          "face": 300000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 10.0,
+          "title": "(특가) (에그머니) 온라인게임상품권 30만원",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551556863",
+          "price": 270000,
+          "face": 300000
+        },
+        {
           "seller": "11번가",
           "rate": 8.0,
           "title": "[기프티콘] 에그머니 10000원(8%할인)",
@@ -285,12 +421,156 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F4213530651",
           "price": 27600,
           "face": 30000
+        },
+        {
+          "seller": "옥션",
+          "rate": 5.0,
+          "title": "(에그머니) 온라인 선불카드 50만원",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356730943",
+          "price": 475000,
+          "face": 500000
+        },
+        {
+          "seller": "옥션",
+          "rate": 5.0,
+          "title": "(에그머니) 온라인 선불카드 30만원",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356729876",
+          "price": 285000,
+          "face": 300000
         }
       ]
     },
     {
       "category": "이마트 상품권",
       "items": [
+        {
+          "seller": "옥션",
+          "rate": 3.1,
+          "title": "(이마트/트레이더스) 모바일 금액권 5만원 (잔액관리형)",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF560420527",
+          "price": 48450,
+          "face": 50000
+        },
+        {
+          "seller": "옥션",
+          "rate": 3.1,
+          "title": "(이마트/트레이더스) 모바일 금액권 3만원 (잔액관리형)",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF560465588",
+          "price": 29070,
+          "face": 30000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 3.1,
+          "title": "(이마트/트레이더스) 모바일 금액권 5만원 (잔액관리형)",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4659107485",
+          "price": 48450,
+          "face": 50000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 3.1,
+          "title": "(이마트/트레이더스) 모바일 금액권 3만원 (잔액관리형)",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4659107541",
+          "price": 29070,
+          "face": 30000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 3.1,
+          "title": "(이마트/트레이더스) 모바일 금액권 5만원 (전액사용형)",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4626974363",
+          "price": 48450,
+          "face": 50000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 50만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF320806479",
+          "price": 487500,
+          "face": 500000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 50만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4517027512",
+          "price": 487500,
+          "face": 500000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 30만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4812271762",
+          "price": 292500,
+          "face": 300000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 30만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF619852078",
+          "price": 292500,
+          "face": 300000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 20만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4812269953",
+          "price": 195000,
+          "face": 200000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 20만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF619850053",
+          "price": 195000,
+          "face": 200000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 10만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF320805289",
+          "price": 97500,
+          "face": 100000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.0,
+          "title": "(이마트) 신세계상품권 10만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4741614509",
+          "price": 98000,
+          "face": 100000
+        },
+        {
+          "seller": "11번가",
+          "rate": 1.5,
+          "title": "모바일 금액권 (이마트) 1만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F7087770019",
+          "price": 9850,
+          "face": 10000
+        },
+        {
+          "seller": "11번가",
+          "rate": 1.5,
+          "title": "모바일 금액권 (이마트) 3만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F7087409355",
+          "price": 29550,
+          "face": 30000
+        },
+        {
+          "seller": "11번가",
+          "rate": 1.5,
+          "title": "모바일 금액권 (이마트) 5만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F7087419542",
+          "price": 49250,
+          "face": 50000
+        },
         {
           "seller": "11번가",
           "rate": 0.4,
