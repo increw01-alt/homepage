@@ -56,6 +56,13 @@ class HappytalkMigrationTest(unittest.TestCase):
         self.assertIn("'4000004895'", text)
         self.assertIn("data-ht-page", text)
 
+    def test_custom_chat_switch(self):
+        # 자체 상담챗 시험 운영(2026-12-08): 상담 링크와 window.ht.open() 직접 호출이 자체 챗으로 가야 한다
+        text = (HTML / "js" / "happytalk.js").read_text(encoding="utf-8")
+        self.assertIn("CUSTOM_CHAT_URL = 'https://chat-test.koreagift.cc/'", text)
+        self.assertIn("installCustomShim", text)
+        self.assertIn("noopener", text)
+
     def test_chat_track_js_hooks(self):
         text = (HTML / "js" / "chat-track.js").read_text(encoding="utf-8")
         self.assertIn("data-ht-page", text)
