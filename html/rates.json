@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-08 12:17",
+  "updated_at": "2026-12-08 12:47",
   "note": "한국상품권협회가 공시 가격을 모아 검증한 참고 정보이며, 실제 거래 가격은 수량·권종·상품권 상태에 따라 다를 수 있습니다. 거래 전에 조건을 꼭 확인하시기 바랍니다.",
   "face": 100000,
   "collect_health": {
@@ -39,7 +39,7 @@
       "bestSell": {
         "price": 96150,
         "rate": 3.85,
-        "shop": "미래상품권"
+        "shop": "고고상품권"
       },
       "dir": "flat"
     },
@@ -138,8 +138,8 @@
           "brand": "롯데",
           "buy": 96300,
           "buyRate": 3.7,
-          "sell": 96000,
-          "sellRate": 4.0
+          "sell": 96050,
+          "sellRate": 3.95
         },
         {
           "brand": "신세계",
@@ -198,13 +198,6 @@
       "area": "명동",
       "rows": [
         {
-          "brand": "롯데",
-          "buy": 96180,
-          "buyRate": 3.82,
-          "sell": 96150,
-          "sellRate": 3.85
-        },
-        {
           "brand": "신세계",
           "buy": 96200,
           "buyRate": 3.8,
@@ -224,6 +217,13 @@
           "buyRate": 3.5,
           "sell": 96400,
           "sellRate": 3.6
+        },
+        {
+          "brand": "롯데",
+          "buy": null,
+          "buyRate": 0.0,
+          "sell": 95500,
+          "sellRate": 4.5
         }
       ]
     },
