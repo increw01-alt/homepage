@@ -920,6 +920,9 @@ def build_prerender(data):
         "롯데": "mark-lotte", "현대백화점": "mark-hyundai", "신세계": "mark-shinsegae",
         "구글플레이": "mark-googleplay", "에그머니": "mark-eggmoney",
         "AK플라자": "mark-ak", "갤러리아": "mark-galleria",
+        "파스쿠찌": "mark-pascucci", "배스킨라빈스": "mark-baskinrobbins",
+        "파리바게뜨": "mark-parisbaguette", "PSN": "mark-playstation",
+        "틴캐시": "mark-teencash", "빕스·이디야": "mark-pays",
     }
     # 표에 없는 종류(올리브영·외식 금액권 등)는 "life" 탭으로 간다.
     category_tabs = {
