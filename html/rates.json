@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-09 15:47",
+  "updated_at": "2026-12-09 16:47",
   "note": "한국상품권협회가 공시 가격을 모아 검증한 참고 정보이며, 실제 거래 가격은 수량·권종·상품권 상태에 따라 다를 수 있습니다. 거래 전에 조건을 꼭 확인하시기 바랍니다.",
   "face": 100000,
   "collect_health": {
@@ -18,22 +18,22 @@
     {
       "brand": "신세계",
       "bestBuy": {
-        "price": 96400,
-        "rate": 3.6,
-        "shop": "엑스이상품권"
+        "price": 96300,
+        "rate": 3.7,
+        "shop": "미래상품권"
       },
       "bestSell": {
         "price": 96420,
         "rate": 3.58,
         "shop": "고고상품권"
       },
-      "dir": "flat"
+      "dir": "down"
     },
     {
       "brand": "롯데",
       "bestBuy": {
-        "price": 96150,
-        "rate": 3.85,
+        "price": 96100,
+        "rate": 3.9,
         "shop": "미래상품권"
       },
       "bestSell": {
@@ -41,13 +41,13 @@
         "rate": 3.85,
         "shop": "고고상품권"
       },
-      "dir": "flat"
+      "dir": "down"
     },
     {
       "brand": "현대",
       "bestBuy": {
-        "price": 96200,
-        "rate": 3.8,
+        "price": 96300,
+        "rate": 3.7,
         "shop": "미래상품권"
       },
       "bestSell": {
@@ -55,7 +55,7 @@
         "rate": 3.54,
         "shop": "고고상품권"
       },
-      "dir": "flat"
+      "dir": "up"
     },
     {
       "brand": "갤러리아",
@@ -199,22 +199,22 @@
       "rows": [
         {
           "brand": "롯데",
-          "buy": 96150,
-          "buyRate": 3.85,
-          "sell": 96100,
-          "sellRate": 3.9
+          "buy": 96100,
+          "buyRate": 3.9,
+          "sell": 96000,
+          "sellRate": 4.0
         },
         {
           "brand": "신세계",
-          "buy": 96400,
-          "buyRate": 3.6,
-          "sell": 96300,
-          "sellRate": 3.7
+          "buy": 96300,
+          "buyRate": 3.7,
+          "sell": 96200,
+          "sellRate": 3.8
         },
         {
           "brand": "현대",
-          "buy": 96200,
-          "buyRate": 3.8,
+          "buy": 96300,
+          "buyRate": 3.7,
           "sell": 96100,
           "sellRate": 3.9
         },
