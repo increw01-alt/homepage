@@ -1,8 +1,8 @@
 {
-  "updated_at": "2026-12-09 13:47",
+  "updated_at": "2026-12-09 14:02",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
-    "live_items": 29,
+    "live_items": 34,
     "live_zero_streak": 0,
     "auto_items": 0,
     "naver_shop_api": "disabled",
@@ -234,14 +234,6 @@
         {
           "seller": "지마켓",
           "rate": 2.9,
-          "title": "현대백화점 상품권 교환권 50만원",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4576203123",
-          "price": 485500,
-          "face": 500000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 2.9,
           "title": "현대백화점 상품권 교환권 10만원",
           "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4576204166",
           "price": 97100,
@@ -332,26 +324,34 @@
         {
           "seller": "지마켓",
           "rate": 3.0,
-          "title": "(Google Play 기프트코드) 10만원권 / 구글 기프트카드",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541988860",
-          "price": 97000,
-          "face": 100000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 3.0,
-          "title": "(Google Play 기프트코드) 5만원권 / 구글 기프트카드",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541986385",
-          "price": 48500,
-          "face": 50000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 3.0,
           "title": "(Google Play 기프트코드) 3만원권 / 구글 기프트카드",
           "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541984448",
           "price": 29100,
           "face": 30000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 1.0,
+          "title": "(Google Play 기프트코드) 10만원권 / 구글 기프트카드",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541988860",
+          "price": 99000,
+          "face": 100000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 1.0,
+          "title": "(Google Play 기프트코드) 5만원권 / 구글 기프트카드",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541986385",
+          "price": 49500,
+          "face": 50000
+        },
+        {
+          "seller": "옥션",
+          "rate": 1.0,
+          "title": "Google Play 기프트코드 5천원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356674607",
+          "price": 4950,
+          "face": 5000
         }
       ]
     },
@@ -444,19 +444,35 @@
       "category": "이마트 상품권",
       "items": [
         {
-          "seller": "옥션",
-          "rate": 3.1,
-          "title": "(이마트/트레이더스) 모바일 금액권 5만원 (잔액관리형)",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF560420527",
-          "price": 48450,
+          "seller": "지마켓",
+          "rate": 3.5,
+          "title": "(이마트/트레이더스) 모바일 금액권 3만원 (잔액관리형)",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4659107541",
+          "price": 28950,
+          "face": 30000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 3.5,
+          "title": "(이마트/트레이더스) 모바일 금액권 5만원 (전액사용형)",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4626974363",
+          "price": 48250,
           "face": 50000
         },
         {
           "seller": "옥션",
-          "rate": 3.1,
+          "rate": 3.4,
+          "title": "(이마트/트레이더스) 모바일 금액권 5만원 (잔액관리형)",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF560420527",
+          "price": 48300,
+          "face": 50000
+        },
+        {
+          "seller": "옥션",
+          "rate": 3.4,
           "title": "(이마트/트레이더스) 모바일 금액권 3만원 (잔액관리형)",
           "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF560465588",
-          "price": 29070,
+          "price": 28980,
           "face": 30000
         },
         {
@@ -464,22 +480,6 @@
           "rate": 3.1,
           "title": "(이마트/트레이더스) 모바일 금액권 5만원 (잔액관리형)",
           "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4659107485",
-          "price": 48450,
-          "face": 50000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 3.1,
-          "title": "(이마트/트레이더스) 모바일 금액권 3만원 (잔액관리형)",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4659107541",
-          "price": 29070,
-          "face": 30000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 3.1,
-          "title": "(이마트/트레이더스) 모바일 금액권 5만원 (전액사용형)",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4626974363",
           "price": 48450,
           "face": 50000
         },
@@ -665,6 +665,14 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9799508004",
           "price": 8200,
           "face": 10000
+        },
+        {
+          "seller": "11번가",
+          "rate": 4.0,
+          "title": "배스킨라빈스 모바일3만원권/금액권 e쿠폰/4%할인/기프티콘",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9220658687",
+          "price": 28800,
+          "face": 30000
         }
       ]
     },
@@ -678,6 +686,22 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9793717739",
           "price": 25500,
           "face": 30000
+        },
+        {
+          "seller": "11번가",
+          "rate": 7.0,
+          "title": "파리바게트 모바일3만원권/7%할인/일시사용형/파리바게트 금액권/상품권/기프티콘",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F8647722962",
+          "price": 27900,
+          "face": 30000
+        },
+        {
+          "seller": "11번가",
+          "rate": 4.0,
+          "title": "파리바게트 모바일2만원권/4%할인/일시사용형/파리바게트 금액권/상품권/기프티콘",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9730543204",
+          "price": 19200,
+          "face": 20000
         }
       ]
     },
@@ -789,6 +813,14 @@
           "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF404230194",
           "price": 9700,
           "face": 10000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 1.0,
+          "title": "PlayStation Store 기프트 카드 5만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551254223",
+          "price": 49500,
+          "face": 50000
         }
       ]
     },
