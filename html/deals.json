@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-09 16:47",
+  "updated_at": "2026-12-09 17:21",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
     "live_items": 34,
     "live_zero_streak": 0,
     "auto_items": 0,
     "naver_shop_api": "disabled",
-    "new_alerts": 0,
+    "new_alerts": 1,
     "live_cached": 0,
     "manual_expiring": [],
     "manual_expired": 0
@@ -27,7 +27,7 @@
           6.9,
           2.6,
           2.9,
-          2.1
+          2.5
         ]
       },
       {
@@ -37,7 +37,7 @@
           6.9,
           2.6,
           2.9,
-          2.3
+          2.5
         ]
       },
       {
@@ -253,52 +253,52 @@
       "category": "신세계 상품권",
       "items": [
         {
-          "seller": "지마켓",
-          "rate": 2.3,
-          "title": "(신세계/이마트) 선택교환 상품권 50만원권",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4740840102",
-          "price": 488500,
+          "seller": "옥션",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 50만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF320806479",
+          "price": 487500,
           "face": 500000
         },
         {
           "seller": "지마켓",
-          "rate": 2.3,
-          "title": "(신세계/이마트) 선택교환 상품권 30만원권",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4740840123",
-          "price": 293100,
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 50만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4517027512",
+          "price": 487500,
+          "face": 500000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 30만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4812271762",
+          "price": 292500,
+          "face": 300000
+        },
+        {
+          "seller": "옥션",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 30만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF619852078",
+          "price": 292500,
           "face": 300000
         },
         {
           "seller": "지마켓",
-          "rate": 2.3,
-          "title": "(신세계/이마트) 선택교환 상품권 10만원권",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4615665426",
-          "price": 97700,
-          "face": 100000
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 20만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4812269953",
+          "price": 195000,
+          "face": 200000
         },
         {
           "seller": "옥션",
-          "rate": 2.1,
-          "title": "(신세계/이마트) 선택교환 상품권 50만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF543795643",
-          "price": 489500,
-          "face": 500000
-        },
-        {
-          "seller": "옥션",
-          "rate": 2.1,
-          "title": "(신세계/이마트) 선택교환 상품권 30만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF543797251",
-          "price": 293700,
-          "face": 300000
-        },
-        {
-          "seller": "옥션",
-          "rate": 2.1,
-          "title": "(신세계/이마트) 선택교환 상품권 10만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF427629350",
-          "price": 97900,
-          "face": 100000
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 20만원 / 이마트 교환전용",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF619850053",
+          "price": 195000,
+          "face": 200000
         }
       ]
     },
@@ -482,70 +482,6 @@
           "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4659107485",
           "price": 48450,
           "face": 50000
-        },
-        {
-          "seller": "옥션",
-          "rate": 2.5,
-          "title": "(이마트) 신세계상품권 50만원 / 이마트 교환전용",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF320806479",
-          "price": 487500,
-          "face": 500000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 2.5,
-          "title": "(이마트) 신세계상품권 50만원 / 이마트 교환전용",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4517027512",
-          "price": 487500,
-          "face": 500000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 2.5,
-          "title": "(이마트) 신세계상품권 30만원 / 이마트 교환전용",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4812271762",
-          "price": 292500,
-          "face": 300000
-        },
-        {
-          "seller": "옥션",
-          "rate": 2.5,
-          "title": "(이마트) 신세계상품권 30만원 / 이마트 교환전용",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF619852078",
-          "price": 292500,
-          "face": 300000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 2.5,
-          "title": "(이마트) 신세계상품권 20만원 / 이마트 교환전용",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4812269953",
-          "price": 195000,
-          "face": 200000
-        },
-        {
-          "seller": "옥션",
-          "rate": 2.5,
-          "title": "(이마트) 신세계상품권 20만원 / 이마트 교환전용",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF619850053",
-          "price": 195000,
-          "face": 200000
-        },
-        {
-          "seller": "옥션",
-          "rate": 2.5,
-          "title": "(이마트) 신세계상품권 10만원 / 이마트 교환전용",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF320805289",
-          "price": 97500,
-          "face": 100000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 2.0,
-          "title": "(이마트) 신세계상품권 10만원 / 이마트 교환전용",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4741614509",
-          "price": 98000,
-          "face": 100000
         },
         {
           "seller": "11번가",
@@ -938,6 +874,19 @@
           "title": "배달의민족 모바일 교환권 3만원권",
           "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4615663102",
           "price": 29700,
+          "face": 30000
+        }
+      ]
+    },
+    {
+      "category": "커피빈 모바일교환권",
+      "items": [
+        {
+          "seller": "옥션",
+          "rate": 11.0,
+          "title": "커피빈 모바일교환권 3만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DB902805553",
+          "price": 26700,
           "face": 30000
         }
       ]
