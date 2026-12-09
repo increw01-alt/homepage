@@ -354,7 +354,7 @@
       "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F388851433"
     },
     {
-      "category": "이마트 상품권",
+      "category": "신세계 상품권",
       "seller": "옥션",
       "rate": 2.5,
       "face": 500000,
@@ -614,7 +614,7 @@
       "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F427629350"
     },
     {
-      "category": "이마트 상품권",
+      "category": "신세계 상품권",
       "seller": "지마켓",
       "rate": 2.5,
       "face": 500000,
@@ -624,7 +624,7 @@
       "url": "https://item.gmarket.co.kr/Item?goodscode=4517027512"
     },
     {
-      "category": "이마트 상품권",
+      "category": "신세계 상품권",
       "seller": "지마켓",
       "rate": 2.5,
       "face": 300000,
@@ -634,7 +634,7 @@
       "url": "https://item.gmarket.co.kr/Item?goodscode=4812271762"
     },
     {
-      "category": "이마트 상품권",
+      "category": "신세계 상품권",
       "seller": "옥션",
       "rate": 2.5,
       "face": 300000,
@@ -644,7 +644,7 @@
       "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F619852078"
     },
     {
-      "category": "이마트 상품권",
+      "category": "신세계 상품권",
       "seller": "지마켓",
       "rate": 2.5,
       "face": 200000,
@@ -654,7 +654,7 @@
       "url": "https://item.gmarket.co.kr/Item?goodscode=4812269953"
     },
     {
-      "category": "이마트 상품권",
+      "category": "신세계 상품권",
       "seller": "옥션",
       "rate": 2.5,
       "face": 200000,
@@ -664,7 +664,7 @@
       "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F619850053"
     },
     {
-      "category": "이마트 상품권",
+      "category": "신세계 상품권",
       "seller": "지마켓",
       "rate": 2.0,
       "face": 100000,
@@ -674,7 +674,7 @@
       "url": "https://item.gmarket.co.kr/Item?goodscode=4741614509"
     },
     {
-      "category": "이마트 상품권",
+      "category": "신세계 상품권",
       "seller": "옥션",
       "rate": 2.5,
       "face": 100000,
@@ -1100,6 +1100,16 @@
       "checked": "2026-12-09",
       "title": "PlayStation Store 기프트 카드 5만원권",
       "url": "https://item.gmarket.co.kr/Item?goodscode=4551254223"
+    },
+    {
+      "category": "커피빈 모바일교환권",
+      "seller": "옥션",
+      "rate": 11.0,
+      "face": 30000,
+      "price": 26700,
+      "checked": "2026-12-09",
+      "title": "커피빈 모바일교환권 3만원권",
+      "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=B902805553"
     }
   ]
 }
