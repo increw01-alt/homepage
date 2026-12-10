@@ -724,9 +724,9 @@
     {
       "category": "틴캐시",
       "seller": "지마켓",
-      "rate": 3.6,
+      "rate": 3.3,
       "face": 50000,
-      "price": 48200,
+      "price": 48350,
       "checked": "2026-12-10",
       "title": "(특가) 틴캐시 5만원권 / 0.5% 추가충전",
       "url": "https://item.gmarket.co.kr/Item?goodscode=4551589833"
@@ -993,16 +993,6 @@
     },
     {
       "category": "컬쳐랜드 문화상품권",
-      "seller": "롯데온",
-      "rate": 3.0,
-      "face": 20000,
-      "price": 19400,
-      "checked": "2026-12-10",
-      "title": "컬쳐랜드 모바일 문화상품권 2만원권",
-      "url": "https://www.lotteon.com/m/product/LO2444854210?sitmNo=LO2444854210_2444854211&mall_no=1"
-    },
-    {
-      "category": "컬쳐랜드 문화상품권",
       "seller": "SSG닷컴",
       "rate": 3.0,
       "face": 10000,
@@ -1150,6 +1140,20 @@
       "checked": "2026-12-10",
       "title": "Google Play 기프트코드 5만원권",
       "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000518912774"
+    },
+    {
+      "category": "컬쳐랜드 문화상품권",
+      "seller": "롯데온",
+      "rate": 3.0,
+      "face": 50000,
+      "price": 48500,
+      "checked": "2026-12-10",
+      "title": "컬쳐랜드 모바일 문화상품권 5만원권",
+      "url": "https://www.lotteon.com/m/product/LO2444850985?sitmNo=LO2444850985_2444850986&mall_no=1"
+    },
+    {
+      "category": "뚜레쥬르 제품교환권",
+      "url": "https://www.11st.co.kr/products/9793593306"
     }
   ]
 }
