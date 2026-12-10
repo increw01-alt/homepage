@@ -87,5 +87,5 @@
 
     </div><!-- gnb -->
 
-    <script src="/js/happytalk.js?v=20261208chat2" defer></script>
+    <script src="/js/happytalk.js?v=20261210chat" defer></script>
 </header>

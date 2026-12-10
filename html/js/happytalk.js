@@ -9,7 +9,7 @@
 (function () {
     'use strict';
 
-    var CUSTOM_CHAT_URL = 'https://chat-test.koreagift.cc/';
+    var CUSTOM_CHAT_URL = 'https://chat.koreagiftcard.co.kr/';
 
     var SDK_ID = 'happytalkSDK';
     var SDK_SRC = 'https://chat-static.happytalkio.com/sdk/happytalk.chat.v2.min.js';
