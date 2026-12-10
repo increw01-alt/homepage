@@ -1154,6 +1154,16 @@
     {
       "category": "뚜레쥬르 제품교환권",
       "url": "https://www.11st.co.kr/products/9793593306"
+    },
+    {
+      "category": "컬쳐랜드 문화상품권",
+      "seller": "롯데온",
+      "rate": 3.0,
+      "face": 20000,
+      "price": 19400,
+      "checked": "2026-12-10",
+      "title": "컬쳐랜드 모바일 문화상품권 2만원권",
+      "url": "https://www.lotteon.com/m/product/LO2444854210?sitmNo=LO2444854210_2444854211&mall_no=1"
     }
   ]
 }
