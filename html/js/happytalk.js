@@ -23,14 +23,46 @@
     var ready = false;
     var pendingPage = null; /* SDK 준비 전에 클릭된 상담 링크의 구분값 */
     var lastOpenAt = 0;
+    var visitKey = 'koreagift-first-visit';
+    var campaignSources = ['google', 'naver', 'daum', 'bing', 'kakao', 'instagram', 'facebook', 'youtube'];
+    var campaignMedia = ['organic', 'cpc', 'ppc', 'paid', 'paidsearch', 'paid-search', 'paid_social', 'display', 'social', 'referral'];
+
+    function firstVisit() {
+        var current = new URL(window.location.href);
+        var visit = { entry: current.origin + current.pathname };
+        try {
+            var previous = JSON.parse(sessionStorage.getItem(visitKey) || 'null');
+            if (previous && typeof previous.entry === 'string' && new URL(previous.entry).origin === current.origin) return previous;
+        } catch (e) { /* Storage may be unavailable. */ }
+        try {
+            var referrer = new URL(document.referrer);
+            if (referrer.protocol === 'https:' && referrer.origin !== current.origin) visit.referrer = referrer.origin;
+        } catch (e) { /* No referrer was supplied. */ }
+        var source = (current.searchParams.get('utm_source') || '').trim().toLowerCase();
+        var medium = (current.searchParams.get('utm_medium') || '').trim().toLowerCase();
+        if (campaignSources.indexOf(source) !== -1) visit.source = source;
+        if (campaignMedia.indexOf(medium) !== -1) visit.medium = medium;
+        visit.googleAd = ['gclid', 'gbraid', 'wbraid'].some(function (key) { return current.searchParams.has(key); });
+        try { sessionStorage.setItem(visitKey, JSON.stringify(visit)); } catch (e) { /* Current page remains available. */ }
+        return visit;
+    }
+
+    var consultationVisit = CUSTOM_CHAT_URL ? firstVisit() : null;
 
     /* 같은 클릭에서 링크 위임 처리와 onclick의 window.ht.open()이 겹쳐도 새 탭은 한 번만 연다 */
     function openCustomChat(page) {
         var now = new Date().getTime();
         if (now - lastOpenAt < 1000) return;
         lastOpenAt = now;
-        var url = CUSTOM_CHAT_URL + (page ? '?from=' + encodeURIComponent(page) : '');
-        window.open(url, '_blank', 'noopener');
+        var url = new URL(CUSTOM_CHAT_URL);
+        if (page) url.searchParams.set('from', page);
+        var visit = consultationVisit;
+        url.searchParams.set('site_entry', visit.entry);
+        if (visit.referrer) url.searchParams.set('site_ref', visit.referrer);
+        if (visit.source) url.searchParams.set('site_src', visit.source);
+        if (visit.medium) url.searchParams.set('site_medium', visit.medium);
+        if (visit.googleAd) url.searchParams.set('site_google_ad', '1');
+        window.open(url.href, '_blank', 'noopener');
     }
 
     /* 기존 코드가 window.ht.setParams()/open()을 직접 부르는 페이지도 그대로 동작하게 하는 대체 객체 */
