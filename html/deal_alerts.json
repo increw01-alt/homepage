@@ -1,6 +1,16 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-11 10:50",
+   "category": "CJ푸드빌 기프트카드",
+   "seller": "11번가",
+   "title": "[CJ푸드빌 기프트카드] 5만원권 뚜레쥬르/빕스 등",
+   "rate": 10.0,
+   "price": 45000,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9796346596"
+  },
+  {
    "ts": "2026-12-10 14:34",
    "category": "파리바게뜨 금액권",
    "seller": "11번가",
