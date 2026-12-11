@@ -254,16 +254,6 @@
       "url": "https://item.gmarket.co.kr/Item?goodscode=4541986385"
     },
     {
-      "category": "구글플레이 기프트카드",
-      "seller": "지마켓",
-      "rate": 3.0,
-      "face": 30000,
-      "price": 29100,
-      "checked": "2026-12-08",
-      "title": "(Google Play 기프트코드) 3만원권 / 구글 기프트카드",
-      "url": "https://item.gmarket.co.kr/Item?goodscode=4541984448"
-    },
-    {
       "category": "에그머니",
       "seller": "지마켓",
       "rate": 6.5,
@@ -564,16 +554,6 @@
       "url": "https://item.gmarket.co.kr/Item?goodscode=4741614509"
     },
     {
-      "category": "이마트 상품권",
-      "seller": "지마켓",
-      "rate": 3.1,
-      "face": 50000,
-      "price": 48450,
-      "checked": "2026-12-08",
-      "title": "(이마트/트레이더스) 모바일 금액권 5만원 (잔액관리형)",
-      "url": "https://item.gmarket.co.kr/Item?goodscode=4659107485"
-    },
-    {
       "category": "에그머니",
       "seller": "지마켓",
       "rate": 10.0,
@@ -812,16 +792,6 @@
       "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F356718833"
     },
     {
-      "category": "로블록스 기프트카드",
-      "seller": "옥션",
-      "rate": 2.0,
-      "face": 8000,
-      "price": 7840,
-      "checked": "2026-12-08",
-      "title": "로블록스 기프트카드 8천원권",
-      "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F356718434"
-    },
-    {
       "category": "AK플라자 상품권",
       "seller": "지마켓",
       "rate": 2.0,
@@ -1027,7 +997,7 @@
       "rate": 7.0,
       "face": 50000,
       "price": 46500,
-      "checked": "2026-12-10",
+      "checked": "2026-12-11",
       "title": "에그머니 온라인 상품권 5만원권",
       "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000553061151"
     },
@@ -1174,6 +1144,84 @@
       "checked": "2026-12-10",
       "title": "푸디 통합 교환권 5만원권",
       "url": "https://itempage3.auction.co.kr/DetailView.aspx?itemno=F593034697"
+    },
+    {
+      "category": "신세계 상품권",
+      "url": "https://www.11st.co.kr/products/4087374622"
+    },
+    {
+      "category": "신세계 상품권",
+      "url": "https://www.11st.co.kr/products/9450140601"
+    },
+    {
+      "category": "신세계 상품권",
+      "url": "https://www.11st.co.kr/products/9450134337"
+    },
+    {
+      "category": "롯데 상품권",
+      "url": "https://www.11st.co.kr/products/9497448945"
+    },
+    {
+      "category": "롯데 상품권",
+      "url": "https://www.11st.co.kr/products/9497447215"
+    },
+    {
+      "category": "롯데 상품권",
+      "url": "https://www.11st.co.kr/products/9497443012"
+    },
+    {
+      "category": "CJ푸드빌 기프트카드",
+      "url": "https://www.11st.co.kr/products/9796346596"
+    },
+    {
+      "category": "CJ푸드빌 기프트카드",
+      "url": "https://www.11st.co.kr/products/9796345309"
+    },
+    {
+      "category": "메가MGC커피 모바일금액권",
+      "url": "https://www.11st.co.kr/products/8043701547"
+    },
+    {
+      "category": "메가MGC커피 모바일금액권",
+      "url": "https://www.11st.co.kr/products/8043701103"
+    },
+    {
+      "category": "배달의민족 상품권",
+      "url": "https://www.11st.co.kr/products/8942757123"
+    },
+    {
+      "category": "에그머니",
+      "url": "https://www.11st.co.kr/products/9066457165"
+    },
+    {
+      "category": "에그머니",
+      "seller": "SSG닷컴",
+      "rate": 7.0,
+      "face": 30000,
+      "price": 27900,
+      "checked": "2026-12-11",
+      "title": "에그머니 온라인 상품권 3만원권",
+      "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000553060236"
+    },
+    {
+      "category": "구글플레이 기프트카드",
+      "url": "https://www.11st.co.kr/products/1805681719"
+    },
+    {
+      "category": "구글플레이 기프트카드",
+      "url": "https://www.11st.co.kr/products/1805681256"
+    },
+    {
+      "category": "구글플레이 기프트카드",
+      "url": "https://www.11st.co.kr/products/1805676029"
+    },
+    {
+      "category": "구글플레이 기프트카드",
+      "url": "https://www.11st.co.kr/products/1805642668"
+    },
+    {
+      "category": "구글플레이 기프트카드",
+      "url": "https://www.11st.co.kr/products/3039806321"
     }
   ]
 }
