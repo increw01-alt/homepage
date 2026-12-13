@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-13 22:47",
+  "updated_at": "2026-12-13 23:47",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
-    "live_items": 47,
+    "live_items": 51,
     "live_zero_streak": 0,
     "auto_items": 0,
     "naver_shop_api": "disabled",
-    "new_alerts": 0,
+    "new_alerts": 1,
     "live_cached": 0,
     "manual_expiring": [],
     "manual_expired": 0
@@ -307,6 +307,147 @@
       ]
     },
     {
+      "category": "구글플레이 기프트카드",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 8.0,
+          "title": "[5만원권] Google Play 구글플레이 기프트코드_8% 할인_실시간 발송",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805679704",
+          "price": 46000,
+          "face": 50000
+        },
+        {
+          "seller": "11번가",
+          "rate": 8.0,
+          "title": "[10만원권] Google Play 구글플레이 기프트코드 8% 할인_실시간 발송",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805680463",
+          "price": 92000,
+          "face": 100000
+        },
+        {
+          "seller": "11번가",
+          "rate": 8.0,
+          "title": "[3만원권] Google Play 구글플레이 기프트코드 8% 할인_실시간 발송",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805676029",
+          "price": 27600,
+          "face": 30000
+        },
+        {
+          "seller": "11번가",
+          "rate": 8.0,
+          "title": "[1만원권] Google Play 구글플레이 기프트코드 8% 할인_실시간 발송",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F3039806321",
+          "price": 9200,
+          "face": 10000
+        },
+        {
+          "seller": "옥션",
+          "rate": 3.0,
+          "title": "Google Play 기프트코드 20만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356682774",
+          "price": 194000,
+          "face": 200000
+        },
+        {
+          "seller": "옥션",
+          "rate": 3.0,
+          "title": "Google Play 기프트코드 15만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356682170",
+          "price": 145500,
+          "face": 150000
+        },
+        {
+          "seller": "옥션",
+          "rate": 3.0,
+          "title": "Google Play 기프트코드 10만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356681371",
+          "price": 97000,
+          "face": 100000
+        },
+        {
+          "seller": "옥션",
+          "rate": 3.0,
+          "title": "Google Play 기프트코드 5만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356680767",
+          "price": 48500,
+          "face": 50000
+        },
+        {
+          "seller": "옥션",
+          "rate": 3.0,
+          "title": "Google Play 기프트코드 3만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356679435",
+          "price": 29100,
+          "face": 30000
+        },
+        {
+          "seller": "옥션",
+          "rate": 3.0,
+          "title": "Google Play 기프트코드 1만원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356677585",
+          "price": 9700,
+          "face": 10000
+        },
+        {
+          "seller": "11번가",
+          "rate": 3.0,
+          "title": "[20만원권] Google Play 구글플레이 기프트코드 3% 할인_실시간 발송",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805681719",
+          "price": 194000,
+          "face": 200000
+        },
+        {
+          "seller": "11번가",
+          "rate": 3.0,
+          "title": "[15만원권] Google Play 구글플레이 기프트코드 3% 할인_실시간 발송",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805681256",
+          "price": 145500,
+          "face": 150000
+        },
+        {
+          "seller": "SSG닷컴",
+          "rate": 2.0,
+          "title": "Google Play 기프트코드 10만원권",
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000613632998",
+          "price": 98000,
+          "face": 100000
+        },
+        {
+          "seller": "SSG닷컴",
+          "rate": 2.0,
+          "title": "Google Play 기프트코드 5만원권",
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000518912774",
+          "price": 49000,
+          "face": 50000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 1.0,
+          "title": "(Google Play 기프트코드) 10만원권 / 구글 기프트카드",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541988860",
+          "price": 99000,
+          "face": 100000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 1.0,
+          "title": "(Google Play 기프트코드) 5만원권 / 구글 기프트카드",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541986385",
+          "price": 49500,
+          "face": 50000
+        },
+        {
+          "seller": "옥션",
+          "rate": 1.0,
+          "title": "Google Play 기프트코드 5천원권",
+          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356674607",
+          "price": 4950,
+          "face": 5000
+        }
+      ]
+    },
+    {
       "category": "에그머니",
       "items": [
         {
@@ -465,115 +606,6 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F5030973221",
           "price": 49800,
           "face": 50000
-        }
-      ]
-    },
-    {
-      "category": "구글플레이 기프트카드",
-      "items": [
-        {
-          "seller": "옥션",
-          "rate": 3.0,
-          "title": "Google Play 기프트코드 20만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356682774",
-          "price": 194000,
-          "face": 200000
-        },
-        {
-          "seller": "옥션",
-          "rate": 3.0,
-          "title": "Google Play 기프트코드 15만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356682170",
-          "price": 145500,
-          "face": 150000
-        },
-        {
-          "seller": "옥션",
-          "rate": 3.0,
-          "title": "Google Play 기프트코드 10만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356681371",
-          "price": 97000,
-          "face": 100000
-        },
-        {
-          "seller": "옥션",
-          "rate": 3.0,
-          "title": "Google Play 기프트코드 5만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356680767",
-          "price": 48500,
-          "face": 50000
-        },
-        {
-          "seller": "옥션",
-          "rate": 3.0,
-          "title": "Google Play 기프트코드 3만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356679435",
-          "price": 29100,
-          "face": 30000
-        },
-        {
-          "seller": "옥션",
-          "rate": 3.0,
-          "title": "Google Play 기프트코드 1만원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356677585",
-          "price": 9700,
-          "face": 10000
-        },
-        {
-          "seller": "11번가",
-          "rate": 3.0,
-          "title": "[20만원권] Google Play 구글플레이 기프트코드 3% 할인_실시간 발송",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805681719",
-          "price": 194000,
-          "face": 200000
-        },
-        {
-          "seller": "11번가",
-          "rate": 3.0,
-          "title": "[15만원권] Google Play 구글플레이 기프트코드 3% 할인_실시간 발송",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805681256",
-          "price": 145500,
-          "face": 150000
-        },
-        {
-          "seller": "SSG닷컴",
-          "rate": 2.0,
-          "title": "Google Play 기프트코드 10만원권",
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000613632998",
-          "price": 98000,
-          "face": 100000
-        },
-        {
-          "seller": "SSG닷컴",
-          "rate": 2.0,
-          "title": "Google Play 기프트코드 5만원권",
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000518912774",
-          "price": 49000,
-          "face": 50000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 1.0,
-          "title": "(Google Play 기프트코드) 10만원권 / 구글 기프트카드",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541988860",
-          "price": 99000,
-          "face": 100000
-        },
-        {
-          "seller": "지마켓",
-          "rate": 1.0,
-          "title": "(Google Play 기프트코드) 5만원권 / 구글 기프트카드",
-          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541986385",
-          "price": 49500,
-          "face": 50000
-        },
-        {
-          "seller": "옥션",
-          "rate": 1.0,
-          "title": "Google Play 기프트코드 5천원권",
-          "url": "https://click.linkprice.com/click.php?m=auction&a=A100706248&l=9999&tu=https%3A%2F%2Fitempage3.auction.co.kr%2FDetailView.aspx%3Fitemno%3DF356674607",
-          "price": 4950,
-          "face": 5000
         }
       ]
     },
