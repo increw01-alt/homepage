@@ -1,6 +1,16 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-18 12:47",
+   "category": "뚜레쥬르 제품교환권",
+   "seller": "카카오 선물하기",
+   "title": "뚜레쥬르 EVENT 잔액관리교환권 5만원권",
+   "rate": 15.0,
+   "price": 42500,
+   "face": 50000,
+   "url": "https://gift.kakao.com/product/11467276"
+  },
+  {
    "ts": "2026-12-18 10:48",
    "category": "파리바게뜨 금액권",
    "seller": "11번가",
