@@ -320,6 +320,9 @@ def best_deals_for(query, face, include, deny, must):
 # 수동 등록 딜의 유효 기간(일) — 가격 자동 갱신이 불가능한 판매처(지마켓·옥션)는
 # 등록일이 오래되면 시세가 틀어질 수 있으므로 자동으로 노출에서 제외한다.
 MANUAL_STALE_DAYS = 14
+# 11번가 조회가 막혔을 때(2026-12-15부터 Cloudflare 차단) 핫딜 메일에서 옮겨 적은 가격을 대신 쓰는 기한(일).
+# 메일은 2시간마다 오므로 짧게 둔다 — 메일 반영이 멈추면 낡은 가격이 계속 보이지 않게.
+MANUAL_11ST_FALLBACK_DAYS = 3
 
 
 def days_since_checked(checked):
@@ -474,6 +477,13 @@ def load_manual_deals(live_cache=None, path=None):
                     print(f"[캐시] 11번가 직전 성공값 사용({cached['fetched_at']}): {title[:30]}")
                 elif not rate or not title:
                     continue  # 등록 정보도 없으면 건너뜀
+                else:
+                    # 핫딜 메일에서 옮겨 적은 가격: 확인일이 기한 안일 때만 쓴다
+                    days = days_since_checked(d.get("checked"))
+                    if days is None or days > MANUAL_11ST_FALLBACK_DAYS:
+                        print(f"[만료] 11번가 메일 가격 기한 지남(checked={d.get('checked') or '없음'}): {title[:30]}")
+                        continue
+                    seller = seller or "11번가"
             time.sleep(0.3)
 
         else:

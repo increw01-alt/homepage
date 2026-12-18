@@ -87,6 +87,40 @@ class LiveCacheTest(unittest.TestCase):
         self.assertEqual(list(cd.load_live_cache(path)), [URL])
 
 
+class MailPriceFallbackTest(unittest.TestCase):
+    """11번가가 막히고 캐시도 없을 때 핫딜 메일 가격(checked 포함)으로 노출한다.
+    2026-12-15부터 11번가가 Cloudflare 챌린지로 막혀 실시간 조회가 0건이 됐다.
+    메일 반영이 멈추면 낡은 가격이 계속 보이지 않도록 확인일 기한을 둔다."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.manual = os.path.join(self.tmp.name, "manual_deals.json")
+        self.sleep = patch.object(cd.time, "sleep", lambda *_: None)
+        self.sleep.start()
+
+    def tearDown(self):
+        self.sleep.stop()
+        self.tmp.cleanup()
+
+    def load_with(self, days_ago):
+        checked = (datetime.now(cd.KST) - timedelta(days=days_ago)).strftime("%Y-%m-%d")
+        deal = {"category": "문화상품권", "url": URL, "seller": "11번가", "rate": 5.2, "face": 50000,
+                "price": 47400, "checked": checked, "title": "테스트 문화상품권 5만원권"}
+        with open(self.manual, "w", encoding="utf-8") as f:
+            json.dump({"deals": [deal]}, f)
+        with patch.object(cd, "fetch_11st_live", http_502):
+            return cd.load_manual_deals({}, path=self.manual)[0]
+
+    def test_recent_mail_price_is_shown(self):
+        by_cat = self.load_with(days_ago=0)
+        item = by_cat["문화상품권"][0]
+        self.assertEqual((item["seller"], item["rate"], item["price"]), ("11번가", 5.2, 47400))
+
+    def test_old_mail_price_is_hidden(self):
+        by_cat = self.load_with(days_ago=cd.MANUAL_11ST_FALLBACK_DAYS + 1)
+        self.assertEqual(by_cat, {})
+
+
 class WorkflowCommitsCacheTest(unittest.TestCase):
     def test_both_workflows_stage_cache_file(self):
         # 수집기가 갱신한 캐시를 커밋 대상에서 빠뜨리면 unstaged 로 남아
