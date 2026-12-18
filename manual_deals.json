@@ -542,6 +542,36 @@
       "checked": "2026-12-18",
       "title": "대한항공 SKY SHOP 10만원권",
       "url": "https://www.11st.co.kr/products/8505405622"
+    },
+    {
+      "category": "뚜레쥬르 제품교환권",
+      "seller": "카카오 선물하기",
+      "rate": 15.0,
+      "face": 50000,
+      "price": 42500,
+      "checked": "2026-12-18",
+      "title": "뚜레쥬르 EVENT 잔액관리교환권 5만원권",
+      "url": "https://gift.kakao.com/product/11467276"
+    },
+    {
+      "category": "뚜레쥬르 제품교환권",
+      "seller": "카카오 선물하기",
+      "rate": 15.0,
+      "face": 30000,
+      "price": 25500,
+      "checked": "2026-12-18",
+      "title": "뚜레쥬르 EVENT 잔액관리교환권 3만원권",
+      "url": "https://gift.kakao.com/product/11467273"
+    },
+    {
+      "category": "파리바게뜨 금액권",
+      "seller": "카카오 선물하기",
+      "rate": 15.2,
+      "face": 40000,
+      "price": 33900,
+      "checked": "2026-12-18",
+      "title": "파리바게뜨 EVENT 제품교환권 4만원권",
+      "url": "https://gift.kakao.com/product/14693402"
     }
   ]
 }
