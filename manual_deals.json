@@ -532,6 +532,16 @@
       "checked": "2026-12-18",
       "title": "로블록스 기프트 카드 5만원권",
       "url": "https://www.11st.co.kr/products/6848116948"
+    },
+    {
+      "category": "대한항공 SKY SHOP 모바일 상품권",
+      "seller": "11번가",
+      "rate": 10.0,
+      "face": 100000,
+      "price": 90000,
+      "checked": "2026-12-18",
+      "title": "대한항공 SKY SHOP 10만원권",
+      "url": "https://www.11st.co.kr/products/8505405622"
     }
   ]
 }
