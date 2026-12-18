@@ -1,6 +1,46 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-18 10:48",
+   "category": "파리바게뜨 금액권",
+   "seller": "11번가",
+   "title": "파리바게뜨 3만원 금액권 (잔액관리형) 3만원권",
+   "rate": 15.3,
+   "price": 25400,
+   "face": 30000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9793717739"
+  },
+  {
+   "ts": "2026-12-18 10:48",
+   "category": "노브랜드버거 금액권",
+   "seller": "11번가",
+   "title": "노브랜드버거 금액권 (잔액관리형) 3만원권",
+   "rate": 7.0,
+   "price": 27900,
+   "face": 30000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9501191733"
+  },
+  {
+   "ts": "2026-12-18 10:48",
+   "category": "매드포갈릭 상품권",
+   "seller": "11번가",
+   "title": "매드포갈릭 상품권 5만원권",
+   "rate": 7.0,
+   "price": 46500,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9395743190"
+  },
+  {
+   "ts": "2026-12-18 10:48",
+   "category": "대한항공 SKY SHOP 모바일 상품권",
+   "seller": "11번가",
+   "title": "대한항공 SKY SHOP 모바일 상품권 30만원권",
+   "rate": 11.0,
+   "price": 267000,
+   "face": 300000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9004013124"
+  },
+  {
    "ts": "2026-12-13 23:47",
    "category": "구글플레이 기프트카드",
    "seller": "11번가",
