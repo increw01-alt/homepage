@@ -620,6 +620,7 @@ MALL_LOGO = {
     "롯데온": "img/mall/lotteon.png",
     "롯데on": "img/mall/lotteon.png",
     "네이버": "img/mall/naver.png",
+    "카카오 선물하기": "img/mall/kakaogift.png",
 }
 LOGO_FALLBACK = "this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"
 NAVER_STORE_RE = re.compile(r"(smartstore|brand|shopping)\.naver\.com")
