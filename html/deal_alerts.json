@@ -1,6 +1,26 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-21 10:50",
+   "category": "스카이샵 모바일 상품권",
+   "seller": "11번가",
+   "title": "스카이샵 10만원 모바일 상품권 (진에어/이스타/에어프레미아/파라타) 10만원권",
+   "rate": 15.0,
+   "price": 85000,
+   "face": 100000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F8505421276"
+  },
+  {
+   "ts": "2026-12-21 10:50",
+   "category": "아이파킹 EV충전 기프트카드",
+   "seller": "11번가",
+   "title": "아이파킹 기프트카드 (전기차 충전 전용) 5만원권",
+   "rate": 6.0,
+   "price": 47000,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9201101063"
+  },
+  {
    "ts": "2026-12-18 12:47",
    "category": "뚜레쥬르 제품교환권",
    "seller": "카카오 선물하기",

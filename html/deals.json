@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-21 10:47",
+  "updated_at": "2026-12-21 10:50",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
     "live_items": 0,
-    "live_zero_streak": 158,
+    "live_zero_streak": 159,
     "auto_items": 0,
     "naver_shop_api": "disabled",
-    "new_alerts": 0,
+    "new_alerts": 2,
     "live_cached": 0,
     "manual_expiring": [],
     "manual_expired": 0
@@ -155,6 +155,30 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9508108639",
           "price": 49350,
           "face": 50000
+        },
+        {
+          "seller": "11번가",
+          "rate": 1.3,
+          "title": "현대백화점 상품권 교환권 (모바일) 1만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9508093207",
+          "price": 9870,
+          "face": 10000
+        },
+        {
+          "seller": "11번가",
+          "rate": 1.3,
+          "title": "현대백화점 상품권 교환권 (모바일) 50만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9508117526",
+          "price": 493500,
+          "face": 500000
+        },
+        {
+          "seller": "11번가",
+          "rate": 1.3,
+          "title": "현대백화점 상품권 교환권 (모바일) 10만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9508110579",
+          "price": 98700,
+          "face": 100000
         }
       ]
     },
@@ -221,6 +245,14 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F1805681719",
           "price": 194000,
           "face": 200000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 1.0,
+          "title": "Google Play 기프트코드 (G마켓 공식) 10만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4541988860",
+          "price": 99000,
+          "face": 100000
         }
       ]
     },
@@ -441,6 +473,14 @@
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F8505405622",
           "price": 90000,
           "face": 100000
+        },
+        {
+          "seller": "11번가",
+          "rate": 10.0,
+          "title": "대한항공 SKY SHOP 모바일 상품권 20만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F8505402588",
+          "price": 180000,
+          "face": 200000
         }
       ]
     },
@@ -504,6 +544,48 @@
           "url": "https://gift.kakao.com/product/11467273",
           "price": 25500,
           "face": 30000
+        }
+      ]
+    },
+    {
+      "category": "스카이샵 모바일 상품권",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 15.0,
+          "title": "스카이샵 10만원 모바일 상품권 (진에어/이스타/에어프레미아/파라타) 10만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F8505421276",
+          "price": 85000,
+          "face": 100000
+        },
+        {
+          "seller": "11번가",
+          "rate": 15.0,
+          "title": "스카이샵 20만원 모바일 상품권 (진에어/이스타/에어프레미아/파라타) 20만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F8505419052",
+          "price": 170000,
+          "face": 200000
+        },
+        {
+          "seller": "11번가",
+          "rate": 15.0,
+          "title": "스카이샵 30만원 모바일 상품권 (진에어/이스타/에어프레미아/파라타) 30만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F8505416268",
+          "price": 255000,
+          "face": 300000
+        }
+      ]
+    },
+    {
+      "category": "아이파킹 EV충전 기프트카드",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 6.0,
+          "title": "아이파킹 기프트카드 (전기차 충전 전용) 5만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9201101063",
+          "price": 47000,
+          "face": 50000
         }
       ]
     }
