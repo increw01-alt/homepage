@@ -575,7 +575,13 @@
     },
     {
       "category": "현대백화점 상품권",
-      "url": "https://www.11st.co.kr/products/9508093207"
+      "url": "https://www.11st.co.kr/products/9508093207",
+      "price": 9870,
+      "rate": 1.3,
+      "face": 10000,
+      "checked": "2026-12-21",
+      "seller": "11번가",
+      "title": "현대백화점 상품권 교환권 (모바일) 1만원권"
     },
     {
       "category": "도서문화상품권 (북앤라이프)",
@@ -606,6 +612,86 @@
       "checked": "2026-12-21",
       "title": "컬쳐랜드 모바일 문화상품권 50만원권",
       "url": "https://item.gmarket.co.kr/Item?goodscode=4763904098"
+    },
+    {
+      "category": "현대백화점 상품권",
+      "seller": "11번가",
+      "rate": 1.3,
+      "face": 500000,
+      "price": 493500,
+      "checked": "2026-12-21",
+      "title": "현대백화점 상품권 교환권 (모바일) 50만원권",
+      "url": "https://www.11st.co.kr/products/9508117526"
+    },
+    {
+      "category": "현대백화점 상품권",
+      "seller": "11번가",
+      "rate": 1.3,
+      "face": 100000,
+      "price": 98700,
+      "checked": "2026-12-21",
+      "title": "현대백화점 상품권 교환권 (모바일) 10만원권",
+      "url": "https://www.11st.co.kr/products/9508110579"
+    },
+    {
+      "category": "스카이샵 모바일 상품권",
+      "seller": "11번가",
+      "rate": 15.0,
+      "face": 100000,
+      "price": 85000,
+      "checked": "2026-12-21",
+      "title": "스카이샵 10만원 모바일 상품권 (진에어/이스타/에어프레미아/파라타) 10만원권",
+      "url": "https://www.11st.co.kr/products/8505421276"
+    },
+    {
+      "category": "스카이샵 모바일 상품권",
+      "seller": "11번가",
+      "rate": 15.0,
+      "face": 200000,
+      "price": 170000,
+      "checked": "2026-12-21",
+      "title": "스카이샵 20만원 모바일 상품권 (진에어/이스타/에어프레미아/파라타) 20만원권",
+      "url": "https://www.11st.co.kr/products/8505419052"
+    },
+    {
+      "category": "스카이샵 모바일 상품권",
+      "seller": "11번가",
+      "rate": 15.0,
+      "face": 300000,
+      "price": 255000,
+      "checked": "2026-12-21",
+      "title": "스카이샵 30만원 모바일 상품권 (진에어/이스타/에어프레미아/파라타) 30만원권",
+      "url": "https://www.11st.co.kr/products/8505416268"
+    },
+    {
+      "category": "대한항공 SKY SHOP 모바일 상품권",
+      "seller": "11번가",
+      "rate": 10.0,
+      "face": 200000,
+      "price": 180000,
+      "checked": "2026-12-21",
+      "title": "대한항공 SKY SHOP 모바일 상품권 20만원권",
+      "url": "https://www.11st.co.kr/products/8505402588"
+    },
+    {
+      "category": "아이파킹 EV충전 기프트카드",
+      "seller": "11번가",
+      "rate": 6.0,
+      "face": 50000,
+      "price": 47000,
+      "checked": "2026-12-21",
+      "title": "아이파킹 기프트카드 (전기차 충전 전용) 5만원권",
+      "url": "https://www.11st.co.kr/products/9201101063"
+    },
+    {
+      "category": "구글플레이 기프트카드",
+      "seller": "지마켓",
+      "rate": 1.0,
+      "face": 100000,
+      "price": 99000,
+      "checked": "2026-12-21",
+      "title": "Google Play 기프트코드 (G마켓 공식) 10만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4541988860"
     }
   ]
 }
