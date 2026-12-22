@@ -2072,6 +2072,29 @@
             byTarget.forEach((_, t) => io.observe(t));
         }
 
+        // ===== 판매처 링크 클릭 측정 (GA4 deal_link_click) =====
+        // 딜 영역은 데이터 갱신 때 다시 그려지므로 document 에서 한 번에 받는다. 상담 클릭은 chat-track.js 담당.
+        const DEAL_CLICK_AREAS = [
+            ['sc-row', 'TOP3'], ['d-card', '딜목록'], ['vou_card', '서점'], ['deal_item', '추천특가']
+        ];
+        function trackDealLink(ev) {
+            if (ev.type === 'auxclick' && ev.button !== 1) return;
+            const a = ev.target.closest && ev.target.closest('a[rel~="sponsored"]');
+            if (!a || typeof window.gtag !== 'function') return;
+            const area = DEAL_CLICK_AREAS.find(([cls]) => a.classList.contains(cls));
+            const block = a.closest('.cat-block');
+            const name = a.querySelector('.d-name, .sc-info b, h3');
+            const url = new URL(a.href);
+            window.gtag('event', 'deal_link_click', {
+                deal_area: area ? area[1] : '기타',
+                deal_seller: url.searchParams.get('m') || url.hostname,
+                deal_category: block ? block.dataset.category : '',
+                deal_name: (name || a).textContent.replace(/\s+/g, ' ').trim().slice(0, 100)
+            });
+        }
+        document.addEventListener('click', trackDealLink, true);
+        document.addEventListener('auxclick', trackDealLink, true);
+
         // ===== 추천 특가(제휴) 렌더링 =====
         // promos.json 은 수동 큐레이션 파일 (자동수집 대상 아님).
         // 유효한 제휴 링크(url이 '#'가 아닌 것)만 노출하며, 없으면 섹션 자체를 숨깁니다.
