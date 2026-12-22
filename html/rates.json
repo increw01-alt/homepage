@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-22 23:47",
+  "updated_at": "2026-12-23 00:47",
   "note": "한국상품권협회가 공시 가격을 모아 검증한 참고 정보이며, 실제 거래 가격은 수량·권종·상품권 상태에 따라 다를 수 있습니다. 거래 전에 조건을 꼭 확인하시기 바랍니다.",
   "face": 100000,
   "collect_health": {
-    "shops_ok": 7,
+    "shops_ok": 8,
     "shops_total": 8,
     "shop_low_streak": 0
   },
@@ -23,9 +23,9 @@
         "shop": "월드티켓상품권"
       },
       "bestSell": {
-        "price": 96600,
-        "rate": 3.4,
-        "shop": "월드티켓상품권"
+        "price": 96650,
+        "rate": 3.35,
+        "shop": "고고상품권"
       },
       "dir": "flat"
     },
@@ -65,9 +65,9 @@
         "shop": "미래상품권"
       },
       "bestSell": {
-        "price": 96400,
-        "rate": 3.6,
-        "shop": "미래상품권"
+        "price": 96450,
+        "rate": 3.55,
+        "shop": "고고상품권"
       },
       "dir": "flat"
     },
@@ -329,6 +329,41 @@
           "buyRate": null,
           "sell": 96400,
           "sellRate": null
+        }
+      ]
+    },
+    {
+      "name": "고고상품권",
+      "url": "https://xn--299aa03ct82dtjik1sz2c.com/",
+      "area": "명동",
+      "rows": [
+        {
+          "brand": "롯데",
+          "buy": 96500,
+          "buyRate": 3.5,
+          "sell": 96450,
+          "sellRate": 3.55
+        },
+        {
+          "brand": "신세계",
+          "buy": 96700,
+          "buyRate": 3.3,
+          "sell": 96650,
+          "sellRate": 3.35
+        },
+        {
+          "brand": "현대",
+          "buy": 96550,
+          "buyRate": 3.45,
+          "sell": 96500,
+          "sellRate": 3.5
+        },
+        {
+          "brand": "갤러리아",
+          "buy": 96500,
+          "buyRate": 3.5,
+          "sell": 96450,
+          "sellRate": 3.55
         }
       ]
     }
