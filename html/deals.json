@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-23 09:47",
+  "updated_at": "2026-12-23 10:33",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
     "live_items": 0,
-    "live_zero_streak": 218,
+    "live_zero_streak": 219,
     "auto_items": 0,
     "naver_shop_api": "disabled",
     "new_alerts": 0,
@@ -473,14 +473,6 @@
           "url": "https://gift.kakao.com/product/14783761",
           "price": 40000,
           "face": 50000
-        },
-        {
-          "seller": "카카오 선물하기",
-          "rate": 20.0,
-          "title": "뚜레쥬르 EVENT 잔액관리교환권 ★19시 라이브 특가 3만원권",
-          "url": "https://gift.kakao.com/product/14783760",
-          "price": 24000,
-          "face": 30000
         },
         {
           "seller": "카카오 선물하기",
