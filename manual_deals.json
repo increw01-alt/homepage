@@ -678,6 +678,26 @@
       "checked": "2026-12-27",
       "title": "백미당 모바일 금액권 (쇼킹딜) 1만원권",
       "url": "https://www.11st.co.kr/products/9830589122"
+    },
+    {
+      "category": "뚜레쥬르 제품교환권",
+      "seller": "11번가",
+      "rate": 17.0,
+      "face": 20000,
+      "price": 16600,
+      "checked": "2026-12-27",
+      "title": "뚜레쥬르 제품교환권 2만원권",
+      "url": "https://www.11st.co.kr/products/9837285081"
+    },
+    {
+      "category": "뚜레쥬르 제품교환권",
+      "seller": "11번가",
+      "rate": 17.0,
+      "face": 10000,
+      "price": 8300,
+      "checked": "2026-12-27",
+      "title": "뚜레쥬르 제품교환권 1만원권",
+      "url": "https://www.11st.co.kr/products/9837278611"
     }
   ]
 }
