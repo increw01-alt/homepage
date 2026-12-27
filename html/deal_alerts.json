@@ -1,6 +1,16 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-27 22:33",
+   "category": "백미당 모바일 금액권",
+   "seller": "11번가",
+   "title": "백미당 모바일 금액권 (쇼킹딜) 1만원권",
+   "rate": 15.0,
+   "price": 8500,
+   "face": 10000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9830589122"
+  },
+  {
    "ts": "2026-12-27 20:33",
    "category": "파스쿠찌 모바일상품권",
    "seller": "11번가",
