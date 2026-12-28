@@ -1,6 +1,36 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-28 16:33",
+   "category": "올리브영 기프트카드",
+   "seller": "지마켓",
+   "title": "올리브영 기프트카드 5만원권",
+   "rate": 6.0,
+   "price": 47000,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4948596645"
+  },
+  {
+   "ts": "2026-12-28 16:33",
+   "category": "노브랜드버거 금액권",
+   "seller": "지마켓",
+   "title": "노브랜드버거 모바일금액권 (신규 특가) 2만원권",
+   "rate": 20.0,
+   "price": 16000,
+   "face": 20000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4921451526"
+  },
+  {
+   "ts": "2026-12-28 16:33",
+   "category": "CJ푸드빌 기프트카드",
+   "seller": "지마켓",
+   "title": "CJ푸드빌 통합 기프트카드 5만원권",
+   "rate": 10.0,
+   "price": 45000,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4926895050"
+  },
+  {
    "ts": "2026-12-28 00:33",
    "category": "뚜레쥬르 제품교환권",
    "seller": "11번가",
