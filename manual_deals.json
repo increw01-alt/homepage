@@ -680,6 +680,66 @@
       "checked": "2026-12-28",
       "title": "뚜레쥬르 제품교환권 1만원권",
       "url": "https://www.11st.co.kr/products/9837278611"
+    },
+    {
+      "category": "노브랜드버거 금액권",
+      "seller": "지마켓",
+      "rate": 20.0,
+      "face": 20000,
+      "price": 16000,
+      "checked": "2026-12-28",
+      "title": "노브랜드버거 모바일금액권 (신규 특가) 2만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4921451526"
+    },
+    {
+      "category": "CJ푸드빌 기프트카드",
+      "seller": "지마켓",
+      "rate": 10.0,
+      "face": 50000,
+      "price": 45000,
+      "checked": "2026-12-28",
+      "title": "CJ푸드빌 통합 기프트카드 5만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4926895050"
+    },
+    {
+      "category": "CJ푸드빌 기프트카드",
+      "seller": "지마켓",
+      "rate": 10.0,
+      "face": 30000,
+      "price": 27000,
+      "checked": "2026-12-28",
+      "title": "CJ푸드빌 통합 기프트카드 3만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4926900111"
+    },
+    {
+      "category": "올리브영 기프트카드",
+      "seller": "지마켓",
+      "rate": 6.0,
+      "face": 50000,
+      "price": 47000,
+      "checked": "2026-12-28",
+      "title": "올리브영 기프트카드 5만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4948596645"
+    },
+    {
+      "category": "올리브영 기프트카드",
+      "seller": "지마켓",
+      "rate": 6.0,
+      "face": 30000,
+      "price": 28200,
+      "checked": "2026-12-28",
+      "title": "올리브영 기프트카드 (연말선물) 3만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4948595587"
+    },
+    {
+      "category": "올리브영 기프트카드",
+      "seller": "지마켓",
+      "rate": 6.0,
+      "face": 10000,
+      "price": 9400,
+      "checked": "2026-12-28",
+      "title": "올리브영 기프트카드 (연말선물) 1만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4948593982"
     }
   ]
 }
