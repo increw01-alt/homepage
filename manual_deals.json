@@ -343,11 +343,23 @@
     },
     {
       "category": "구글플레이 기프트카드",
-      "url": "https://www.11st.co.kr/products/1805681256"
+      "url": "https://www.11st.co.kr/products/1805681256",
+      "price": 145500,
+      "rate": 3.0,
+      "face": 150000,
+      "checked": "2026-12-30",
+      "seller": "11번가",
+      "title": "Google Play 구글플레이 기프트코드 15만원권"
     },
     {
       "category": "구글플레이 기프트카드",
-      "url": "https://www.11st.co.kr/products/1805676029"
+      "url": "https://www.11st.co.kr/products/1805676029",
+      "price": 29100,
+      "rate": 3.0,
+      "face": 30000,
+      "checked": "2026-12-30",
+      "seller": "11번가",
+      "title": "Google Play 구글플레이 기프트코드 3만원권"
     },
     {
       "category": "구글플레이 기프트카드",
@@ -355,7 +367,13 @@
     },
     {
       "category": "구글플레이 기프트카드",
-      "url": "https://www.11st.co.kr/products/3039806321"
+      "url": "https://www.11st.co.kr/products/3039806321",
+      "price": 9700,
+      "rate": 3.0,
+      "face": 10000,
+      "checked": "2026-12-30",
+      "seller": "11번가",
+      "title": "Google Play 구글플레이 기프트코드 1만원권"
     },
     {
       "category": "도서문화상품권 (북앤라이프)",
@@ -1090,6 +1108,16 @@
       "checked": "2026-12-30",
       "title": "도서문화상품권 (북앤라이프) 1만원권",
       "url": "https://www.lotteon.com/p/product/LO2280489624"
+    },
+    {
+      "category": "구글플레이 기프트카드",
+      "seller": "11번가",
+      "rate": 3.0,
+      "face": 5000,
+      "price": 4850,
+      "checked": "2026-12-30",
+      "title": "Google Play 구글플레이 기프트코드 5천원권",
+      "url": "https://www.11st.co.kr/products/2620252768"
     }
   ]
 }
