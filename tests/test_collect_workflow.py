@@ -43,6 +43,15 @@ class CollectWorkflowFailureHandlingTest(unittest.TestCase):
         # 커밋 스텝은 조건 없이(앞 스텝 성공 기준) 실행돼야 한다
         self.assertNotIn("if", commit)
 
+    def test_commit_adds_every_collected_file(self):
+        # 하나라도 빠지면 git pull --rebase 가 실패해 그 회차 저장을 건너뛴다(2026-12-30 csv 누락)
+        run = self.step("commit")["run"]
+        for name in ["deals.json", "상품권딜.html", "sitemap.xml", "rates_history.json", "deal_alerts.json",
+                     "deals_rss.xml", "rates.json", "rates_market_history.json", "rates_daily_history.json",
+                     "rates_daily_history.csv", "상품권시세.html"]:
+            self.assertIn("html/" + name, run)
+        self.assertIn("live_11st_cache.json", run)
+
     def test_deal_failure_marks_run_failed_at_end(self):
         mark = self.step(name="딜 수집 실패 처리")
         self.assertIn("steps.deals.outcome == 'failure'", mark["if"])
