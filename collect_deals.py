@@ -625,22 +625,13 @@ MALL_LOGO = {
 LOGO_FALLBACK = "this.parentNode.classList.remove('has_logo');this.outerHTML=this.alt;"
 NAVER_STORE_RE = re.compile(r"(smartstore|brand|shopping)\.naver\.com")
 
-# 라이브 시세 스트림 티커 — 카테고리(첫 단어) → 브랜드 로고 / 폴백 칩 색상
-# JS 렌더러의 TICKER_LOGO/TICKER_CHIP 과 동일해야 함.
-TICKER_LOGO = {
-    # 파일명은 ASCII 로 유지 — 한글 파일명은 URL 인코딩·캐시 키 문제를 일으킬 수 있음
-    "컬쳐랜드": "img/1/ticker-cultureland.png",
-    "도서문화상품권": "img/1/ticker-booknlife.png",
-    "롯데": "img/1/ticker-lotte.png",
-    "신세계": "img/1/ticker-shinsegae.png",
-}
-TICKER_CHIP = {
-    "컬쳐랜드": "#7A5AF8",
-    "도서문화상품권": "#0FA47F",
-    "롯데": "#E60013",
-    "신세계": "#1F2937",
-    "현대백화점": "#0B4A32",
-}
+# 종류 목록의 기본 순서(많이 찾는 순, 2026-12-30 검색량 기준). 카테고리 첫 단어로 적는다.
+# JS 렌더러의 CATEGORY_ORDER 와 동일해야 함. 표에 없는 종류는 뒤에 할인율 순으로 붙는다.
+CATEGORY_ORDER = [
+    "컬쳐랜드", "신세계", "도서문화상품권", "구글플레이", "올리브영", "이마트", "로블록스", "현대백화점",
+    "CJ푸드빌", "투썸플레이스", "틴캐시", "에그머니", "롯데마트", "뚜레쥬르", "샤브올데이", "노브랜드버거",
+    "게임온패스", "트리아", "아이파킹",
+]
 
 
 def esc(s):
@@ -740,159 +731,11 @@ def append_history(result):
         print(f"::warning::시세 이력 기록 실패: {e}")
 
 
-TREND_EMPTY = '<p class="trend_empty">시세 이력을 수집하는 중입니다. 잠시 후 다시 확인해 주세요.</p>'
-
-
-def build_trend():
-    """rates_history.json → 최근 7일 최고 할인율 스파크라인 SVG + 전일 대비 요약.
-    프리렌더 전용 구간 — JS 렌더러는 이 영역을 다시 그리지 않는다.
-    이력이 어떻게 오염돼 있어도 수집 잡을 죽이지 않는다 (실패 시 안내 문구)."""
-    try:
-        return _build_trend_inner()
-    except Exception as e:
-        print(f"::warning::트렌드 차트 생성 실패: {e}")
-        return TREND_EMPTY
-
-
-def _median3(vals):
-    """3점 중앙값 필터 — 단일 포인트 결측 스파이크 제거 (표시 전용, 원본 미변경)."""
-    if len(vals) < 3:
-        return list(vals)
-    out = [vals[0]]
-    for i in range(1, len(vals) - 1):
-        out.append(sorted(vals[i - 1:i + 2])[1])
-    out.append(vals[-1])
-    return out
-
-
-def _smooth_path(coords):
-    """Catmull-Rom → Bezier 변환으로 부드러운 곡선 경로 생성."""
-    if len(coords) < 3:
-        return "M" + " L".join(f"{x},{y}" for x, y in coords)
-    d = f"M{coords[0][0]},{coords[0][1]}"
-    for i in range(len(coords) - 1):
-        p0 = coords[i - 1] if i else coords[i]
-        p1, p2 = coords[i], coords[i + 1]
-        p3 = coords[i + 2] if i + 2 < len(coords) else p2
-        c1x = round(p1[0] + (p2[0] - p0[0]) / 6, 1)
-        c1y = round(p1[1] + (p2[1] - p0[1]) / 6, 1)
-        c2x = round(p2[0] - (p3[0] - p1[0]) / 6, 1)
-        c2y = round(p2[1] - (p3[1] - p1[1]) / 6, 1)
-        d += f" C{c1x},{c1y} {c2x},{c2y} {p2[0]},{p2[1]}"
-    return d
-
-
-def _build_trend_inner():
-    try:
-        with open(HISTORY_PATH, encoding="utf-8") as f:
-            pts = json.load(f).get("points", [])
-    except Exception:
-        pts = []
-    kst_now = datetime.now(timezone(timedelta(hours=9)))
-    cutoff = (kst_now - timedelta(days=7)).strftime("%Y-%m-%d %H:%M")
-    # 항목 형태를 엄격히 검증 — dict 아님·t 문자열 아님·best 숫자 아님(bool 포함)은 제외
-    pts = [p for p in pts
-           if isinstance(p, dict)
-           and isinstance(p.get("t"), str)
-           and isinstance(p.get("best"), (int, float))
-           and not isinstance(p.get("best"), bool)
-           and p["t"] >= cutoff]
-    if len(pts) < 2:
-        return TREND_EMPTY
-
-    # 표시용 보정: 단일 포인트 수집 결측 스파이크는 3점 중앙값으로 제거 (원본 이력은 그대로 보존)
-    best_raw = [p["best"] for p in pts]
-    best_vals = _median3(best_raw)
-    lo, hi = min(best_raw), max(best_raw)  # 문구 표기는 원본 기준
-    avg_raw = [p.get("avg") for p in pts]
-    has_avg = all(isinstance(a, (int, float)) and not isinstance(a, bool) for a in avg_raw)
-    avg_vals = _median3(avg_raw) if has_avg else None
-
-    series_all = best_vals + (avg_vals or [])
-    s_lo, s_hi = min(series_all), max(series_all)
-    pad = max(0.3, (s_hi - s_lo) * 0.15)
-    vmin, vmax = s_lo - pad, s_hi + pad
-
-    W, H = 280, 100
-    PL, PR, PT, PB = 30, 10, 8, 6
-    n = len(pts)
-
-    def xy(i, v):
-        x = round(PL + (W - PL - PR) * (i / (n - 1)), 1)
-        y = round(PT + (H - PT - PB) * (1 - (v - vmin) / (vmax - vmin)), 1)
-        return x, y
-
-    # 가로 그리드 + % 눈금 (상·중·하)
-    grid_parts = []
-    for gv in (s_hi, (s_hi + s_lo) / 2, s_lo):
-        gy = xy(0, gv)[1]
-        grid_parts.append(
-            f'<line x1="{PL}" y1="{gy}" x2="{W - PR}" y2="{gy}" stroke="#e7edf6"'
-            f' stroke-width="1" stroke-dasharray="3 3"/>'
-            f'<text x="{PL - 4}" y="{gy + 3}" font-size="8.5" fill="#a6adba"'
-            f' text-anchor="end">{round(gv, 1)}%</text>')
-
-    best_c = [xy(i, v) for i, v in enumerate(best_vals)]
-    line_best = _smooth_path(best_c)
-    area = line_best + f" L{best_c[-1][0]},{H - PB} L{best_c[0][0]},{H - PB} Z"
-    bx, by = best_c[-1]
-
-    avg_svg = ""
-    if avg_vals:
-        avg_c = [xy(i, v) for i, v in enumerate(avg_vals)]
-        ax, ay = avg_c[-1]
-        avg_svg = (f'<path class="t_avg" d="{_smooth_path(avg_c)}" fill="none" stroke="#9dc4f2"'
-                   f' stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/>'
-                   f'<circle class="t_avg_dot" cx="{ax}" cy="{ay}" r="2.4" fill="#9dc4f2"/>')
-
-    svg = (f'<svg class="trend_svg" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg"'
-           f' role="img" aria-label="최근 7일 상품권 할인율 추이 (최고·평균)">'
-           f'<defs><linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">'
-           f'<stop offset="0" stop-color="#097cff" stop-opacity="0.16"/>'
-           f'<stop offset="1" stop-color="#097cff" stop-opacity="0"/></linearGradient></defs>'
-           f'{"".join(grid_parts)}'
-           f'<path class="t_area" d="{area}" fill="url(#trendFill)"/>'
-           f'{avg_svg}'
-           f'<path class="t_line" d="{line_best}" pathLength="100" fill="none" stroke="#097cff"'
-           f' stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>'
-           f'<circle class="t_halo" cx="{bx}" cy="{by}" r="7" fill="#097cff" opacity="0"/>'
-           f'<circle class="t_dot" cx="{bx}" cy="{by}" r="3.4" fill="#097cff"/></svg>')
-    legend = ('<div class="trend_legend"><span class="lg b">최고 할인율</span>'
-              '<span class="lg a">평균 할인율</span></div>' if avg_vals else "")
-    svg = legend + svg
-    # 마지막 포인트가 오늘이 아닐 수도 있으므로 (이력 갱신 지연 등) 날짜를 정직하게 표기
-    today = kst_now.strftime("%Y-%m-%d")
-    last_t = pts[-1]["t"]
-    last_label = (f"오늘 {last_t[11:]}" if last_t[:10] == today
-                  else f'{last_t[5:10].replace("-", ".")} {last_t[11:]}')
-    axis = (f'<div class="trend_axis"><span>{pts[0]["t"][5:10].replace("-", ".")}</span>'
-            f'<span>{last_label}</span></div>')
-
-    yday = (kst_now - timedelta(days=1)).strftime("%Y-%m-%d")
-    t_vals = [p["best"] for p in pts if p["t"][:10] == today]
-    y_vals = [p["best"] for p in pts if p["t"][:10] == yday]
-    if t_vals and y_vals:
-        diff = round(sum(t_vals) / len(t_vals) - sum(y_vals) / len(y_vals), 2)
-        if diff >= 0.05:
-            delta = f'<div class="trend_delta up">▲ 할인율 전일 대비 평균 +{diff}%p</div>'
-        elif diff <= -0.05:
-            delta = f'<div class="trend_delta down">▼ 할인율 전일 대비 평균 {diff}%p</div>'
-        else:
-            delta = '<div class="trend_delta">전일과 비슷한 수준입니다</div>'
-    else:
-        delta = f'<div class="trend_delta">7일 최고 {fmt_rate(hi)}% · 최저 {fmt_rate(lo)}%</div>'
-    return svg + axis + delta
-
-
 def build_hero_stats(data):
-    """실측 가능한 숫자만 사용하는 통계 타일 3개 (허수 금지 — 협회 신뢰 원칙).
-    모든 수치는 지금 페이지에 실제 노출되는 데이터에서 계산한다 (설정 개수 하드코딩 금지)."""
+    """상단에 보이는 종류·딜 수. 지금 페이지에 실제 노출되는 데이터에서만 계산한다."""
     deals = data.get("deals", [])
     n_items = sum(len(g.get("items", [])) for g in deals)
-    sellers = {it.get("seller") for g in deals for it in g.get("items", []) if it.get("seller")}
-    return (f'<div class="stat"><b>{len(sellers)}곳</b><span>오늘 딜 노출 판매처 · 신뢰 필터 통과</span></div>'
-            f'<div class="stat"><b>{len(deals)}종 · {n_items}건</b><span>오늘의 상품권 종류 · 등록 딜</span></div>'
-            f'<div class="stat"><b>24회</b><span>매일 자동 갱신 · 매시간 집계</span></div>')
+    return f'<span>상품권 <b>{len(deals)}종</b></span><span>딜 <b>{n_items}건</b></span>'
 
 
 def iso_modified_date(value):
@@ -937,28 +780,29 @@ def build_prerender(data):
         "올리브영": "mark-oliveyoung",
         "배달의민족": "mark-baemin", "아이파킹": "mark-iparking", "로블록스": "mark-roblox", "게임온패스": "mark-gameonpass", "이마트": "mark-emart", "커피빈": "mark-coffeebean", "스카이샵": "mark-skyshop", "대한항공": "mark-koreanair-skyshop", "뚜레쥬르": "mark-touslesjours",
     }
-    # 표에 없는 종류(올리브영·외식 금액권 등)는 "life" 탭으로 간다.
+    # 표에 없는 종류(올리브영·아이파킹 등)는 "life" 탭으로 간다.
     category_tabs = {
         "컬쳐랜드": "culture", "도서문화상품권": "culture", "에그머니": "culture",
         "게임온패스": "culture", "틴캐시": "culture", "PSN": "culture", "로블록스": "culture",
+        "구글플레이": "culture",
         "롯데": "dept", "현대백화점": "dept", "신세계": "dept", "이마트": "dept",
-        "AK플라자": "dept", "갤러리아": "dept",
+        "AK플라자": "dept", "갤러리아": "dept", "롯데마트": "dept",
+        "뚜레쥬르": "food", "CJ푸드빌": "food", "투썸플레이스": "food", "노브랜드버거": "food",
+        "샤브올데이": "food", "빕스·이디야": "food", "파리바게뜨": "food", "파스쿠찌": "food",
+        "배스킨라빈스": "food", "메가MGC커피": "food", "커피빈": "food", "배달의민족": "food",
+        "매드포갈릭": "food", "백미당": "food",
     }
 
-    def brand_mark(cat, css_class, size, *, eager=False, ticker=False, decorative=False):
+    def brand_mark(cat, css_class, size, *, eager=False, decorative=False):
         icon = brand_icons.get(cat)
-        legacy = TICKER_LOGO.get(cat) if ticker else None
         chip = f'<i class="brand-letter" aria-hidden="true">{esc(cat[:1])}</i>'
         image = ""
-        if icon or legacy:
-            webp = f"img/seo/brands/{icon}.webp" if icon else legacy
+        if icon:
             loading = "" if eager else ' loading="lazy"'
             alt = "" if decorative else esc(cat)
-            image = (f'<img width="{size}" height="{size}"{loading} src="{legacy or webp}"'
-                     f' alt="{alt}" onerror="this.closest(\'.brand-media\').remove()">')
-            if legacy and webp != legacy:
-                image = f'<picture><source srcset="{webp}">{image}</picture>'
-            image = f'<span class="brand-media">{image}</span>'
+            image = (f'<span class="brand-media"><img width="{size}" height="{size}"{loading}'
+                     f' src="img/seo/brands/{icon}.webp" alt="{alt}"'
+                     f' onerror="this.closest(\'.brand-media\').remove()"></span>')
         return f'<span class="{css_class}">{image}{chip}</span>'
 
     def seller_label(name, *, eager=False):
@@ -976,54 +820,35 @@ def build_prerender(data):
         f'한국상품권협회 집계 {updated_at}</span>'
         f'<span id="existingDealNote">{esc(data.get("note") or "")}</span>')
 
-    # 카테고리별 대표(최고) 딜 중 할인율 상위 3건. 동률일 때는 앞선 항목을 유지한다.
-    cat_best = []
-    for g in groups:
-        if g.get("items"):
-            best_it = max(g["items"], key=lambda d: d["rate"])
-            cat_best.append((g["category"].split(" ")[0], best_it))
-    cat_best.sort(key=lambda t: t[1]["rate"], reverse=True)
-    rows = []
-    for i, (cat, it) in enumerate(cat_best[:3]):
-        face = f'<span class="sc-face">{fmt_face(it["face"])}</span>' if it.get("face") else ""
-        price = f'<small>{it["price"]:,}원</small>' if it.get("price") else ""
-        rows.append(
-            f'<a class="sc-row" href="{esc(it["url"])}" target="_blank"'
-            f' rel="nofollow sponsored noopener" title="{esc(it["title"])}">'
-            f'<span class="sc-medal m{i + 1}">{i + 1}</span>'
-            f'{brand_mark(cat, "sc-brand-thumb", 30, eager=True)}'
-            f'<div class="sc-info"><b>{esc(cat)}{face}</b>'
-            f'<div class="sc-meta">{seller_label(it["seller"], eager=True)}<small>판매가 기준</small></div></div>'
-            f'<div class="sc-val"><b>{fmt_rate(it["rate"])}%↓</b>{price}</div></a>')
-    parts["bestStrip"] = "".join(rows)
-
-    # 티커는 같은 행을 한 번 더 그려 끊김 없이 이어서 표시한다.
-    cards = []
-    for cat, it in cat_best:
-        if it.get("price"):
-            sub = f'{it["price"]:,}원'
-        elif it.get("face"):
-            sub = fmt_face(it["face"])
-        else:
-            sub = esc(it["seller"])
-        cards.append(
-            f'<div class="t-item">{brand_mark(cat, "t-logo", 22, eager=True, ticker=True)}'
-            f'<span class="t-cat">{esc(cat)}</span><span class="t-rate">{fmt_rate(it["rate"])}%↓</span>'
-            f'<span class="t-price">{sub}</span><span class="t-mall">({esc(it["seller"])})</span></div>')
-    ticker_items = "".join(cards)
-    parts["tickerCards"] = (f'<div class="ticker-row">{ticker_items}</div>'
-                            f'<div class="ticker-row" aria-hidden="true">{ticker_items}</div>')
-
-    # 시세 트렌드 · 통계 (프리렌더 전용 — JS 는 이 구간을 다시 그리지 않음)
-    parts["trendChart"] = build_trend()
     parts["heroStats"] = build_hero_stats(data)
+    # 2026-12-30 개편으로 화면에서 빠진 구간. 표식은 남겨 두므로 빈 값으로 채운다.
+    parts["bestStrip"] = parts["tickerCards"] = parts["trendChart"] = ""
 
-    # 카테고리 바로가기 칩 (sticky) — 딜 그룹 id 와 1:1 대응
-    parts["catChips"] = "".join(
-        f'<a class="chip" href="#dealcat-{i}">'
-        f'{brand_mark(g["category"].split(" ")[0], "chip-logo", 22, eager=True, decorative=True)}'
-        f'{esc(g["category"].split(" ")[0])}</a>'
-        for i, g in enumerate(data.get("deals", [])))
+    # 종류 목록 — 많이 찾는 순. 딜 묶음 id(dealcat-N)와 1:1 대응
+    best_items = [max(g["items"], key=lambda d: d["rate"]) for g in groups]
+
+    def order_key(i):
+        cat = groups[i]["category"].split(" ")[0]
+        at = CATEGORY_ORDER.index(cat) if cat in CATEGORY_ORDER else len(CATEGORY_ORDER)
+        return (at, -best_items[i]["rate"], i)
+
+    order = sorted(range(len(groups)), key=order_key)
+    nav = []
+    for pos, gi in enumerate(order):
+        category, it, count = groups[gi]["category"], best_items[gi], len(groups[gi]["items"])
+        cat = category.split(" ")[0]
+        price = ""
+        if it.get("price"):
+            face = f' <s>{it["face"]:,}원</s>' if it.get("face") else ""
+            price = f'{it["price"]:,}원{face}'
+        nav.append(
+            f'<a class="cat{" on" if pos == 0 else ""}" href="#dealcat-{gi}"'
+            f' data-tab="{category_tabs.get(cat, "life")}" data-pop="{len(order) - pos}"'
+            f' data-rate="{fmt_rate(it["rate"])}" data-cnt="{count}">'
+            f'{brand_mark(cat, "c-logo", 28, eager=True, decorative=True)}'
+            f'<span class="c-name">{esc(category)}</span><span class="c-cnt">딜 {count}개</span>'
+            f'<b class="c-rate">{fmt_rate(it["rate"])}%</b><span class="c-price">{price}</span></a>')
+    parts["catChips"] = "".join(nav)
 
     # 마켓별 최고 할인율 요약표
     cols = data.get("summary", {}).get("columns", [])
@@ -1048,7 +873,7 @@ def build_prerender(data):
             f'{sized_seller_mark(row["seller"])}</span></th>{"".join(tds)}</tr>')
     parts["summaryBody"] = "".join(body_rows)
 
-    # 카테고리별 딜 목록. 집계 시각은 개별 판매처 표시와 분리한다.
+    # 카테고리별 딜 목록. 집계 시각은 종류마다 한 번만 적는다.
     groups_html = []
     for gi, group in enumerate(groups):
         category = group["category"]
@@ -1068,18 +893,21 @@ def build_prerender(data):
                 f' target="_blank" rel="nofollow sponsored noopener">'
                 f'<span class="d-rank">{idx + 1}</span>{brand_mark(cat, "d-brand-thumb", 34)}'
                 f'<div class="d-info"><div class="d-name">{esc(it["title"])}</div>'
-                f'<div class="d-badges">{seller_label(it["seller"])}{best_tag}'
-                f'<span class="d-sub">판매가 기준 · 협회 집계 {updated_at}</span></div></div>'
+                f'<div class="d-badges">{seller_label(it["seller"])}{best_tag}</div></div>'
                 f'<span class="rate-pill">{fmt_rate(it["rate"])}%</span>'
                 f'<div class="d-price-box">{price_html}{savings_html}{face_html}</div>'
                 f'<span class="d-move-btn">딜 보러가기 {CHEVRON_SVG}</span></a>')
         intro = CATEGORY_INTRO.get(category)
         intro_html = f'<p class="cat-desc">{esc(intro)}</p>' if intro else ""
         groups_html.append(
-            f'<div class="cat-block" id="dealcat-{gi}" data-category="{esc(category)}"'
+            f'<div class="cat-block{" on" if gi == order[0] else ""}" id="dealcat-{gi}" data-category="{esc(category)}"'
             f' data-deal-tab="{category_tabs.get(cat, "life")}">'
             f'<div class="cat-title-row">{brand_mark(cat, "cat-brand-box", 42)}'
-            f'<h3>{esc(cat_heading(category))}</h3></div>{intro_html}'
+            f'<h3>{esc(cat_heading(category))}</h3>'
+            f'<dl class="p-stat"><div><dt>최고 할인율</dt><dd>{fmt_rate(best_items[gi]["rate"])}%</dd></div>'
+            f'<div><dt>확인된 딜</dt><dd>{len(sorted_items)}건</dd></div></dl></div>{intro_html}'
+            f'<div class="p-bar"><div class="faces" role="group" aria-label="금액권 고르기"></div>'
+            f'<p class="p-note">판매가 기준 · 협회 집계 {updated_at} · 할인율 높은 순</p></div>'
             f'<div class="deal-list">{"".join(items_html)}</div></div>')
     parts["dealGroups"] = "".join(groups_html)
 
