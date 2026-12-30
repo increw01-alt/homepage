@@ -1,6 +1,16 @@
 {
  "alerts": [
   {
+   "ts": "2026-12-30 16:20",
+   "category": "대한항공 SKY SHOP 모바일 상품권",
+   "seller": "지마켓",
+   "title": "대한항공 SKY SHOP 모바일 상품권 30만원권",
+   "rate": 11.2,
+   "price": 266500,
+   "face": 300000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4909804219"
+  },
+  {
    "ts": "2026-12-28 16:33",
    "category": "올리브영 기프트카드",
    "seller": "지마켓",
