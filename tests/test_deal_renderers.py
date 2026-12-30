@@ -42,6 +42,23 @@ class DealRenderersTest(unittest.TestCase):
         self.assertIn("99,000원 <s>100,000원</s>", nav)
         self.assertEqual(re.findall(r'class="cat-block on" id="dealcat-(\d)"', parts["dealGroups"]), ["3"])
 
+    def test_every_known_category_has_logo_file(self):
+        icons = pairs(re.search(r"const BRAND_ICON = (.*?)\}\);", PAGE, re.S).group(1))
+        for name in cd.CATEGORY_ORDER:
+            self.assertIn(name, icons)
+        for icon in icons.values():
+            self.assertTrue((ROOT / "html/img/seo/brands" / (icon + ".webp")).is_file(), icon)
+
+    def test_regular_price_items_are_marked_and_kept_out_of_stats(self):
+        parts = cd.build_prerender({"updated_at": "2026-12-30 16:00", "deals": [
+            deal("컬쳐랜드 문화상품권", 5, price=47500, face=50000),
+            deal("CGV 교환권", 33.3, price=6000, face=9000, regular=True)]})
+        self.assertIn("<div>정가 9,000원</div>", parts["dealGroups"])
+        self.assertIn("<div>액면가 50,000원</div>", parts["dealGroups"])
+        self.assertEqual(parts["catChips"].count(" data-regular"), 1)
+        self.assertNotIn("33.3", parts["metaDesc"])
+        self.assertNotIn("CGV", parts["jsonld"])
+
     def test_every_marker_exists_once(self):
         for name in cd.build_prerender({}):
             self.assertEqual(PAGE.count("<!--PR:%s-->" % name), 1, name)

@@ -1,9 +1,9 @@
 {
-  "updated_at": "2026-12-30 16:26",
+  "updated_at": "2026-12-30 16:32",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
     "live_items": 0,
-    "live_zero_streak": 433,
+    "live_zero_streak": 434,
     "auto_items": 0,
     "naver_shop_api": "disabled",
     "new_alerts": 0,
@@ -589,6 +589,205 @@
           "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4338041668",
           "price": 48000,
           "face": 50000
+        }
+      ]
+    },
+    {
+      "category": "CU 모바일금액권",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 4.0,
+          "title": "CU 모바일금액상품권 3만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9218044214",
+          "price": 28800,
+          "face": 30000
+        },
+        {
+          "seller": "11번가",
+          "rate": 4.0,
+          "title": "CU 모바일금액상품권 2만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9218069642",
+          "price": 19200,
+          "face": 20000
+        },
+        {
+          "seller": "11번가",
+          "rate": 1.0,
+          "title": "CU 모바일금액권 5만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9182227793",
+          "price": 49500,
+          "face": 50000
+        }
+      ]
+    },
+    {
+      "category": "GS25 모바일금액권",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 4.0,
+          "title": "GS25 모바일금액상품권 3만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9218130748",
+          "price": 28800,
+          "face": 30000
+        },
+        {
+          "seller": "11번가",
+          "rate": 1.0,
+          "title": "GS25 모바일금액권 5만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9182794352",
+          "price": 49500,
+          "face": 50000
+        }
+      ]
+    },
+    {
+      "category": "채빛퀴진 식사권",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 12.0,
+          "title": "채빛퀴진 주말/공휴일 1인",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9195294245",
+          "price": 69520,
+          "face": 79000,
+          "regular": true
+        }
+      ]
+    },
+    {
+      "category": "세븐일레븐 모바일금액권",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 4.0,
+          "title": "세븐일레븐 모바일금액 상품권 2만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9261922617",
+          "price": 19200,
+          "face": 20000
+        },
+        {
+          "seller": "11번가",
+          "rate": 4.0,
+          "title": "세븐일레븐 모바일금액 상품권 5만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9261926417",
+          "price": 48000,
+          "face": 50000
+        }
+      ]
+    },
+    {
+      "category": "스타벅스 e카드 교환권",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 4.0,
+          "title": "스타벅스 e카드 교환권 10만원권",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9487578777",
+          "price": 96000,
+          "face": 100000
+        }
+      ]
+    },
+    {
+      "category": "롯데리아 교환권",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 10.0,
+          "title": "롯데리아 데리버거 (단품 교환권)",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9488263797",
+          "price": 3330,
+          "face": 3700,
+          "regular": true
+        }
+      ]
+    },
+    {
+      "category": "멕시카나치킨 교환권",
+      "items": [
+        {
+          "seller": "11번가",
+          "rate": 28.3,
+          "title": "멕시카나치킨 1989오리진후라이드+콜라1.25L",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9833309892",
+          "price": 14700,
+          "face": 20500,
+          "regular": true
+        },
+        {
+          "seller": "11번가",
+          "rate": 27.0,
+          "title": "멕시카나치킨 후라이드+콜라1.25L",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9833315114",
+          "price": 15700,
+          "face": 21500,
+          "regular": true
+        },
+        {
+          "seller": "11번가",
+          "rate": 24.7,
+          "title": "멕시카나치킨 양념치킨+콜라1.25L",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9833342483",
+          "price": 17700,
+          "face": 23500,
+          "regular": true
+        },
+        {
+          "seller": "11번가",
+          "rate": 23.7,
+          "title": "멕시카나치킨 치토스치킨+콜라1.25",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9833323553",
+          "price": 18700,
+          "face": 24500,
+          "regular": true
+        },
+        {
+          "seller": "11번가",
+          "rate": 22.7,
+          "title": "멕시카나치킨 치필링+콜라1.25L",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9833349534",
+          "price": 19700,
+          "face": 25500,
+          "regular": true
+        },
+        {
+          "seller": "11번가",
+          "rate": 21.9,
+          "title": "멕시카나치킨 고추화삭+콜라1.25L",
+          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9833346396",
+          "price": 20700,
+          "face": 26500,
+          "regular": true
+        }
+      ]
+    },
+    {
+      "category": "CGV 교환권",
+      "items": [
+        {
+          "seller": "카카오 선물하기",
+          "rate": 33.3,
+          "title": "CGV EVENT 싱글세트 (팝콘L 1개 + 탄산M 1개)",
+          "url": "https://gift.kakao.com/product/14700657",
+          "price": 6000,
+          "face": 9000,
+          "regular": true
+        }
+      ]
+    },
+    {
+      "category": "메가박스 교환권",
+      "items": [
+        {
+          "seller": "카카오 선물하기",
+          "rate": 18.9,
+          "title": "메가박스 데이트 2인세트 (관람권 2매 + 팝콘L + 음료R 2)",
+          "url": "https://gift.kakao.com/product/11849679",
+          "price": 34000,
+          "face": 41900,
+          "regular": true
         }
       ]
     }

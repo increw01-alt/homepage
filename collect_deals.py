@@ -512,6 +512,8 @@ def load_manual_deals(live_cache=None, path=None):
             "title": title,
             "url": to_deeplink(url),
             "manual": True,
+            # 정가 대비 할인인 교환권(치킨·영화 등). 금액 상품권의 할인율 통계에는 섞지 않는다.
+            "regular": True if d.get("regular") else None,
         })
 
     # 경고는 건당이 아니라 요약 한 줄로 — GitHub Actions 애너테이션은 스텝당
@@ -628,9 +630,10 @@ NAVER_STORE_RE = re.compile(r"(smartstore|brand|shopping)\.naver\.com")
 # 종류 목록의 기본 순서(많이 찾는 순, 2026-12-30 검색량 기준). 카테고리 첫 단어로 적는다.
 # JS 렌더러의 CATEGORY_ORDER 와 동일해야 함. 표에 없는 종류는 뒤에 할인율 순으로 붙는다.
 CATEGORY_ORDER = [
-    "컬쳐랜드", "신세계", "도서문화상품권", "구글플레이", "올리브영", "이마트", "로블록스", "현대백화점",
-    "CJ푸드빌", "투썸플레이스", "틴캐시", "에그머니", "롯데마트", "뚜레쥬르", "샤브올데이", "노브랜드버거",
-    "게임온패스", "트리아", "아이파킹",
+    "컬쳐랜드", "신세계", "도서문화상품권", "구글플레이", "올리브영", "이마트", "스타벅스", "로블록스",
+    "현대백화점", "CJ푸드빌", "투썸플레이스", "틴캐시", "CGV", "CU", "메가박스", "GS25",
+    "에그머니", "롯데리아", "롯데마트", "뚜레쥬르", "샤브올데이", "세븐일레븐", "노브랜드버거", "멕시카나치킨",
+    "게임온패스", "트리아", "채빛퀴진", "아이파킹",
 ]
 
 
@@ -700,7 +703,7 @@ def append_history(result):
     """매시간 최고 할인율 1점을 rates_history.json 에 기록 (트렌드 차트용, 14일 보관).
     이력 기록 실패가 수집 자체를 막지는 않는다."""
     try:
-        rates = [it["rate"] for g in result.get("deals", []) for it in g.get("items", [])]
+        rates = [it["rate"] for g in result.get("deals", []) for it in face_items(g)]
         if not rates:
             return
         if os.path.exists(HISTORY_PATH):
@@ -729,6 +732,11 @@ def append_history(result):
         os.replace(tmp, HISTORY_PATH)
     except Exception as e:
         print(f"::warning::시세 이력 기록 실패: {e}")
+
+
+def face_items(group):
+    """액면가가 있는 금액 상품권만. 정가 대비 할인인 교환권(regular)은 최고 할인율·알림 집계에서 뺀다."""
+    return [it for it in group.get("items") or [] if not it.get("regular")]
 
 
 def build_hero_stats(data):
@@ -779,6 +787,10 @@ def build_prerender(data):
         "틴캐시": "mark-teencash", "빕스·이디야": "mark-pays",
         "올리브영": "mark-oliveyoung",
         "배달의민족": "mark-baemin", "아이파킹": "mark-iparking", "로블록스": "mark-roblox", "게임온패스": "mark-gameonpass", "이마트": "mark-emart", "커피빈": "mark-coffeebean", "스카이샵": "mark-skyshop", "대한항공": "mark-koreanair-skyshop", "뚜레쥬르": "mark-touslesjours",
+        "트리아": "mark-trinity", "투썸플레이스": "mark-twosome", "노브랜드버거": "mark-nobrandburger", "샤브올데이": "mark-shaballday",
+        "CJ푸드빌": "mark-cjfoodville", "롯데마트": "mark-lottemart", "세븐일레븐": "mark-seveneleven", "GS25": "mark-gs25",
+        "CU": "mark-cu", "스타벅스": "mark-starbucks", "멕시카나치킨": "mark-mexicana", "롯데리아": "mark-lotteria",
+        "채빛퀴진": "mark-sevit", "CGV": "mark-cgv", "메가박스": "mark-megabox",
     }
     # 표에 없는 종류(올리브영·아이파킹 등)는 "life" 탭으로 간다.
     category_tabs = {
@@ -791,6 +803,7 @@ def build_prerender(data):
         "샤브올데이": "food", "빕스·이디야": "food", "파리바게뜨": "food", "파스쿠찌": "food",
         "배스킨라빈스": "food", "메가MGC커피": "food", "커피빈": "food", "배달의민족": "food",
         "매드포갈릭": "food", "백미당": "food",
+        "세븐일레븐": "food", "GS25": "food", "CU": "food", "스타벅스": "food", "멕시카나치킨": "food", "롯데리아": "food", "채빛퀴진": "food",
     }
 
     def brand_mark(cat, css_class, size, *, eager=False, decorative=False):
@@ -844,7 +857,7 @@ def build_prerender(data):
         nav.append(
             f'<a class="cat{" on" if pos == 0 else ""}" href="#dealcat-{gi}"'
             f' data-tab="{category_tabs.get(cat, "life")}" data-pop="{len(order) - pos}"'
-            f' data-rate="{fmt_rate(it["rate"])}" data-cnt="{count}">'
+            f' data-rate="{fmt_rate(it["rate"])}" data-cnt="{count}"{" data-regular" if it.get("regular") else ""}>'
             f'{brand_mark(cat, "c-logo", 28, eager=True, decorative=True)}'
             f'<span class="c-name">{esc(category)}</span><span class="c-cnt">딜 {count}개</span>'
             f'<b class="c-rate">{fmt_rate(it["rate"])}%</b><span class="c-price">{price}</span></a>')
@@ -887,7 +900,7 @@ def build_prerender(data):
             face = it.get("face")
             price_html = f'<div class="p-now">{price:,}원</div>' if price else ""
             savings_html = f'<div class="p-save">−{face - price:,}원 절약</div>' if face and price and face > price else ""
-            face_html = f'<div>액면가 {face:,}원</div>' if face else ""
+            face_html = f'<div>{"정가" if it.get("regular") else "액면가"} {face:,}원</div>' if face else ""
             items_html.append(
                 f'<a class="d-card{" is-top" if is_top else ""}" href="{esc(it["url"])}"'
                 f' target="_blank" rel="nofollow sponsored noopener">'
@@ -914,8 +927,8 @@ def build_prerender(data):
     # meta description — 카테고리별 최고 할인율을 담아 검색 스니펫 품질을 높인다
     cat_best = []
     for g in data.get("deals", []):
-        if g.get("items"):
-            top = max(g["items"], key=lambda d: d["rate"])
+        if face_items(g):
+            top = max(face_items(g), key=lambda d: d["rate"])
             cat_best.append((g["category"].split(" ")[0], top["rate"]))
     cat_best.sort(key=lambda t: t[1], reverse=True)
     # 종류명은 연관검색어에 쓰이는 표기 그대로 나열한다(문화상품권·백화점 상품권 등).
@@ -928,7 +941,7 @@ def build_prerender(data):
     parts["metaDesc"] = f'<meta name="description" content="{esc(desc)}">'
 
     # ItemList 구조화 데이터 — 상위 딜 10개 (제휴 URL 은 넣지 않는다)
-    top10 = sorted(all_items, key=lambda d: d["rate"], reverse=True)[:10]
+    top10 = sorted([it for g in groups for it in face_items(g)], key=lambda d: d["rate"], reverse=True)[:10]
     ld = {
         "@context": "https://schema.org",
         "@type": "ItemList",
@@ -1073,7 +1086,7 @@ def update_deal_alerts(deals, prev_data):
 
     new = []
     for g in deals:
-        items = g.get("items") or []
+        items = face_items(g)
         if not items:
             continue
         best = max(items, key=lambda i: i.get("rate") or 0)
@@ -1224,6 +1237,7 @@ def main():
             {k: v for k, v in {
                 "seller": d["seller"], "rate": d["rate"], "title": d["title"],
                 "url": d["url"], "price": d.get("price"), "face": d.get("face"),
+                "regular": d.get("regular"),
             }.items() if v is not None}
             for d in items
         ]})
