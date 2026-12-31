@@ -162,7 +162,7 @@ class TestVisibleSeo(unittest.TestCase):
     def test_rate_intro_precedes_hero_picture_and_note_is_not_overwritten(self):
         source = (ROOT / 'html/상품권시세.html').read_text(encoding='utf-8')
         self.assertRegex(source, r'</h1>\s*<p class="kgc-market-intro">백화점 상품권 시세는')
-        self.assertLess(source.index('<p class="kgc-market-intro">'), source.index('<div class="kgc-vouchers"'))
+        self.assertLess(source.index('<p class="kgc-market-intro">'), source.index('id="heroBoard"'))
         self.assertNotIn('document.getElementById("ratesNote").innerHTML', source)
 
     def test_stale_collection_notice_script_present(self):

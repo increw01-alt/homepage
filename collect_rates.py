@@ -147,7 +147,7 @@ CSV_URL = "https://koreagiftcard.co.kr/rates_daily_history.csv"
 
 
 def append_history(result):
-    """브랜드별 최저 살때를 시각별로 기록한다(히어로 트렌드 차트용, 14일 보관).
+    """브랜드별 최저 살때를 시각별로 기록한다(직전 대비 방향 계산용, 14일 보관).
 
     이력 기록이 실패해도 수집 자체를 막지 않는다.
     파일이 있는데 못 읽으면 덮어쓰지 않는다 — 조용한 이력 소실 방지.
@@ -473,45 +473,6 @@ def write_rates_csv():
     return True
 
 
-def build_trend(max_points=24):
-    """이력에서 최근 N점을 뽑아 히어로 차트용 폴리라인 좌표를 만든다.
-
-    점이 3개 미만이면 None 을 반환한다 — 선 하나로는 '동향'이 되지 않으므로
-    화면에서 차트 영역을 통째로 숨긴다(빈 차트를 그리지 않는다).
-    """
-    try:
-        with open(HISTORY_PATH, encoding="utf-8") as f:
-            pts = json.load(f).get("points", [])
-    except Exception:
-        return None
-    if len(pts) < 3:
-        return None
-
-    pts = pts[-max_points:]
-    # 브랜드별로 있으나 없으나, '전체 최저 살때'의 흐름을 한 선으로 보여준다
-    series = []
-    for p in pts:
-        vals = [v for k, v in p.items() if k != "t" and isinstance(v, (int, float))]
-        if vals:
-            series.append({"t": p["t"], "v": min(vals)})
-    if len(series) < 3:
-        return None
-
-    lo = min(s["v"] for s in series)
-    hi = max(s["v"] for s in series)
-    span = (hi - lo) or 1
-    # 좌표계는 배너 SVG 의 viewBox(0 0 360 180) 및 그리드선 위치에 맞춘다.
-    # 그리드가 x=20~340, y=25~139 에 그려져 있으므로 그 안쪽에 선을 둔다.
-    X0, X1, Y0, Y1 = 20.0, 340.0, 22.0, 145.0
-    coords = []
-    for i, s in enumerate(series):
-        x = X0 + (X1 - X0) * (i / max(len(series) - 1, 1))
-        y = Y0 + (Y1 - Y0) * (1 - (s["v"] - lo) / span)
-        coords.append((round(x, 1), round(y, 1)))
-    return {"coords": coords, "series": series, "lo": lo, "hi": hi,
-            "first": series[0]["t"][-5:], "last": series[-1]["t"][-5:]}
-
-
 def annotate_direction(result):
     """직전 기록 대비 최저 살때의 방향을 summary[].dir 에 넣는다.
 
@@ -583,68 +544,135 @@ BRAND_LOGO = {"신세계": "shinsegae", "롯데": "lotte", "현대": "hyundai",
               "갤러리아": "galleria", "AK": "ak"}
 
 
-def brand_logo(brand, *, lazy=True):
+def brand_logo(brand):
     """브랜드명 앞에 붙는 작은 로고. 로고가 없는 브랜드는 빈 문자열."""
     key = BRAND_LOGO.get(brand)
     if not key:
         return ""
-    loading = ' loading="lazy"' if lazy else ""
     return (f'<span class="brand-logo"><img src="img/seo/brands/mark-{key}.webp" alt=""'
-            f' width="52" height="26"{loading}></span>')
+            f' width="52" height="26"></span>')
 
 
-def build_hero_table(data):
-    """히어로 우측 '주요 백화점 시세 비교' 표.
-
-    종류별 최저 살때 / 최고 팔때를 한 줄에 담고, 직전 기록 대비 방향을
-    화살표로 표시한다(이력이 없으면 화살표를 생략한다 — 추측하지 않는다).
-    """
-    ARROWS = {"down": '<span class="kgc-trend kgc-trend--down" aria-label="하락">↓</span>',
-              "up": '<span class="kgc-trend kgc-trend--up" aria-label="상승">↑</span>',
-              "flat": '<span class="kgc-trend kgc-trend--flat" aria-label="보합">–</span>'}
-    rows = []
-    for s in data.get("summary", []):
-        buy, sell = s.get("bestBuy"), s.get("bestSell")
-        if not buy and not sell:
-            continue
-        # 방향은 rates.json 의 summary[].dir 에 담겨 있다(JS 렌더러도 같은 값을 쓴다).
-        arrow = ARROWS.get(s.get("dir") or "", '<span class="kgc-trend"></span>')
-        b, sl = won((buy or {}).get("price")), won((sell or {}).get("price"))
-        # role="table" 흉내 대신 aria-label 로 열 의미를 준다 — 헤더 행이 없는
-        # 표 role 은 스크린리더가 열을 읽지 못한다.
-        rows.append(
-            f'<div class="kgc-market-row">'
-            f'<strong>{brand_logo(s["brand"], lazy=False)}{esc(s["brand"])}</strong>'
-            f'<span class="kgc-row-buy" aria-label="살 때 최저 {b}">{b}</span>'
-            f'<span class="kgc-row-sell" aria-label="팔 때 최고 {sl}">{sl}</span>'
-            f'{arrow}</div>')
-    return "".join(rows)
+BRAND_FULL = {"신세계": "신세계 상품권", "롯데": "롯데 상품권", "현대": "현대백화점 상품권",
+              "갤러리아": "갤러리아백화점 상품권", "AK": "AK플라자 상품권"}
 
 
-def build_hero_chart():
-    """배너 차트의 면적·선·점. 이력이 3점 미만이면 빈 문자열(그리드만 남는다)."""
-    t = build_trend()
-    if not t:
-        return ""
-    pts = t["coords"]
-    line = "M" + " L".join(f"{x} {y}" for x, y in pts)
-    area = line + f" L{pts[-1][0]} 150 L{pts[0][0]} 150 Z"
-    dots = "".join(f'<circle class="kgc-chart-point" cx="{x}" cy="{y}" r="3.5"/>'
-                   for x, y in pts)
-    return (f'<path class="kgc-chart-area" d="{area}" />'
-            f'<path class="kgc-chart-line" d="{line}" />'
-            f'<g>{dots}</g>')
+def shop_rows(data, brand):
+    """거래소별 {name, buy, sell}. 해당 상품권을 공시하지 않은 거래소는 값이 None."""
+    out = []
+    for sh in data.get("shops", []):
+        r = next((x for x in sh["rows"] if x["brand"] == brand), {})
+        out.append({"name": sh["name"], "buy": r.get("buy"), "sell": r.get("sell")})
+    return out
 
 
-def build_hero_chart_time():
-    """차트 아래 시간 축 라벨. 점이 많으면 균등 간격으로 6개만 고른다."""
-    t = build_trend()
-    if not t:
-        return ""
-    series = t["series"]
-    n = min(6, len(series))
-    idx = [round(i * (len(series) - 1) / max(n - 1, 1)) for i in range(n)]
-    return "".join(f"<span>{esc(series[i]['t'][-5:])}</span>" for i in idx)
+def best_price(data, brand, side):
+    s = next((x for x in data.get("summary", []) if x["brand"] == brand), {})
+    v = s.get("bestBuy" if side == "buy" else "bestSell")
+    return v["price"] if v else None
+
+
+def median(values):
+    v = sorted(values)
+    n = len(v)
+    return v[n // 2] if n % 2 else (v[n // 2 - 1] + v[n // 2]) // 2
+
+
+def build_brand_list(data, brand="신세계"):
+    """왼쪽 상품권 목록. 살 때·팔 때 값을 모두 담고 화면은 고른 쪽만 보여준다."""
+    out = []
+    for b in data.get("brands", []):
+        n = sum(r["buy"] is not None or r["sell"] is not None for r in shop_rows(data, b))
+        out.append(
+            f'<button type="button" class="brand" data-brand="{esc(b)}" '
+            f'aria-pressed="{"true" if b == brand else "false"}">{brand_logo(b)}'
+            f'<span>{esc(b)}{"<small>1곳만 공시</small>" if n == 1 else ""}</span>'
+            f'<b class="p-buy"><i class="sr">살 때 최저 </i>{won(best_price(data, b, "buy"))}</b>'
+            f'<b class="p-sell"><i class="sr">팔 때 최고 </i>{won(best_price(data, b, "sell"))}</b></button>')
+    return "".join(out)
+
+
+def load_days():
+    try:
+        with open(DAILY_HISTORY_PATH, encoding="utf-8") as f:
+            return json.load(f).get("days", [])
+    except Exception:
+        return []
+
+
+def rate_stats(days, brand, side, period):
+    """최근 period 일(0이면 전체)의 최저·최고와 '오늘보다 유리했던 날' 수. 기록이 없으면 None."""
+    if not days:
+        return None
+    start = ""
+    if period:
+        last = datetime.strptime(days[-1]["d"], "%Y-%m-%d")
+        start = (last - timedelta(days=period - 1)).strftime("%Y-%m-%d")
+    vals = [e[brand][side] for e in days
+            if e["d"] >= start and e.get(brand) and e[brand].get(side)]
+    if not vals:
+        return None
+    now = vals[-1]
+    return {"n": len(vals), "lo": min(vals), "hi": max(vals),
+            "better": sum(v < now if side == "buy" else v > now for v in vals)}
+
+
+def _half_up(numerator, denominator):
+    """JS Math.round 와 같은 반올림(0 이상 정수 나눗셈)."""
+    return (2 * numerator + denominator) // (2 * denominator)
+
+
+def build_rate_detail(data, days, brand="신세계", side="buy", period=30):
+    """고른 상품권의 최저가·가격 위치·거래소별 표. 페이지 JS 의 rateDetail() 과 같은 마크업."""
+    buy = side == "buy"
+    act = "살 때" if buy else "팔 때"
+    label = act + (" 최저가" if buy else " 최고가")
+    rows, v = shop_rows(data, brand), best_price(data, brand, side)
+    face = data.get("face") or FACE
+    quoted = sum(r["buy"] is not None or r["sell"] is not None for r in rows)
+    out = (f'<div class="row"><div class="identity">{brand_logo(brand)}'
+           f'<h2>{esc(BRAND_FULL.get(brand, brand + " 상품권"))}</h2></div>'
+           f'<small>{len(rows)}곳 중 {quoted}곳 공시</small></div>')
+    if v is None:
+        return out + (f'<p class="note">지금은 {act} 공시 가격이 없습니다. '
+                      '추정값으로 채우지 않고 비워 둡니다.</p>')
+    out += (f'<div class="summary"><div><strong class="accent">{label}</strong>'
+            f'<div class="money">{v:,}<em>원</em></div>'
+            f'<span class="saving">{won(face - v)} {"할인" if buy else "차감"} · '
+            f'{rate_txt(_half_up((face - v) * 10000, face) / 100)}</span></div>')
+    s = rate_stats(days, brand, side, period)
+    if s:
+        pct = 50 if s["hi"] == s["lo"] else _half_up(
+            max(0, min(v, s["hi"]) - s["lo"]) * 100, s["hi"] - s["lo"])
+        out += (f'<div class="range"><div class="row"><b>오늘 가격의 위치</b>'
+                f'<small>{f"최근 {period}일" if period else "전체 기간"} 기준</small></div>'
+                f'<div class="track" aria-hidden="true"><i style="width:{pct}%"></i>'
+                f'<b style="left:{pct}%"></b></div>'
+                f'<div class="row"><small>최저 {won(s["lo"])}</small><small>최고 {won(s["hi"])}</small></div>'
+                f'<p>{"기간 내 가격이 같습니다. " if s["lo"] == s["hi"] else ""}기록된 {s["n"]}일 중 오늘보다 '
+                f'<strong>{"더 싸게 산" if buy else "더 비싸게 판"} 날 {s["better"]}일</strong></p></div>')
+    out += '</div>'
+    prices = [r[side] for r in rows if r[side] is not None]
+    other = "sell" if buy else "buy"
+    trs = []
+    for r in sorted(rows, key=lambda r: (r[side] is None, (r[side] or 0) * (1 if buy else -1))):
+        p = r[side]
+        rank = "—" if p is None else sum(x < p if buy else x > p for x in prices) + 1
+        gap = "—" if r["buy"] is None or r["sell"] is None else won(r["buy"] - r["sell"])
+        best = ' class="best"' if p == v else ""
+        trs.append(f'<tr{best}><td><span class="rank">{rank}</span>{esc(r["name"])}</td>'
+                   f'<td>{won(p)}</td><td>{won(r[other])}</td><td>{gap}</td></tr>')
+    single = "<br><strong>1곳만 공시해 거래소 간 비교가 어렵습니다.</strong>" if quoted == 1 else ""
+    return out + (
+        f'<section class="block"><div class="row"><h3>거래소별 가격 비교</h3>'
+        f'<small class="accent">{act}{" 낮은" if buy else " 높은"} 순</small></div>'
+        f'<p class="note">거래소 중앙값 <b>{won(median(prices))}</b> · 범위 {won(min(prices))} ~ {won(max(prices))}'
+        f'{single}</p>'
+        f'<table><thead><tr><th scope="col">거래소</th><th scope="col" class="accent">{act}</th>'
+        f'<th scope="col">{"팔 때" if buy else "살 때"}</th><th scope="col">가격 차이</th></tr></thead>'
+        f'<tbody>{"".join(trs)}</tbody></table>'
+        '<p class="note">가격 차이는 같은 거래소의 살 때 가격과 팔 때 가격의 차이입니다. '
+        '— 표시는 공시 가격이 없는 경우입니다.</p></section>')
 
 
 def iso_modified_date(value):
@@ -666,27 +694,11 @@ def build_prerender(data):
     # "기준"까지 한 노드에 담는다 — 텍스트를 <time> 밖에 두면 inline-flex 가
     # 공백을 줄바꿈으로 렌더해 두 줄이 된다(JS 렌더러도 같은 형태로 넣는다).
     parts["ratesUpdatedAt"] = esc(data.get("updated_at", "-")) + " 기준"
-    parts["heroBoard"] = build_hero_table(data)
-    parts["heroChart"] = build_hero_chart()
-    parts["heroChartTime"] = build_hero_chart_time()
+    parts["heroBoard"] = build_brand_list(data)
+    parts["rateDetail"] = build_rate_detail(data, load_days())
     parts["histChart"] = build_history_chart()  # 30일 추이 (서버 렌더 전용 — JS 파리티 불필요)
-
-    cards = []
-    for s in data.get("summary", []):
-        buy, sell = s.get("bestBuy"), s.get("bestSell")
-        if not buy and not sell:
-            continue
-        cards.append(
-            f'<div class="rate_card">'
-            f'<div class="rc_brand">{brand_logo(s["brand"])}{esc(s["brand"])} 상품권</div>'
-            f'<div class="rc_row"><span class="rc_label buy">살때</span>'
-            f'<b>{won((buy or {}).get("price"))}</b>'
-            f'<span class="rc_shop">{esc((buy or {}).get("shop") or "-")}</span></div>'
-            f'<div class="rc_row"><span class="rc_label sell">팔때</span>'
-            f'<b>{won((sell or {}).get("price"))}</b>'
-            f'<span class="rc_shop">{esc((sell or {}).get("shop") or "-")}</span></div>'
-            f'</div>')
-    parts["ratesSummary"] = "".join(cards)
+    # 2026-12-31 개편으로 화면에서 뺀 구간. 표식은 남겨 두고 내용만 비운다.
+    parts["ratesSummary"] = parts["heroChart"] = parts["heroChartTime"] = ""
 
     brands = data.get("brands", BRANDS)
     head = "".join(f"<th>{esc(b)}</th>" for b in brands)
@@ -846,7 +858,7 @@ def main():
 
     # 순서 주의: 이력 기록 → 방향 주입 → rates.json 저장 → 프리렌더.
     # 방향(dir)을 저장 뒤에 넣으면 rates.json 에 빠져 JS 렌더러만 화살표를 못 그린다.
-    append_history(result)      # 히어로 트렌드 차트용 이력 (시간별, 14일)
+    append_history(result)      # 직전 대비 방향 계산용 이력 (시간별, 14일)
     update_daily_history(result)  # 30일 추이 차트용 이력 (일별, 무기한)
     write_rates_csv()           # 일별 이력 → 내려받기용 CSV
     annotate_direction(result)  # 직전 대비 방향 — 프리렌더와 JS 가 같은 값을 쓰도록 데이터에 담는다
