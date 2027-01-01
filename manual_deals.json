@@ -1170,6 +1170,136 @@
       "checked": "2027-01-01",
       "title": "신세계/이마트 선택교환 상품권 50만원권",
       "url": "https://item.gmarket.co.kr/Item?goodscode=4740840102"
+    },
+    {
+      "category": "에그머니",
+      "seller": "지마켓",
+      "rate": 9.5,
+      "face": 300000,
+      "price": 271500,
+      "checked": "2027-01-01",
+      "title": "에그머니 온라인게임상품권 30만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4551556863"
+    },
+    {
+      "category": "에그머니",
+      "seller": "지마켓",
+      "rate": 9.5,
+      "face": 500000,
+      "price": 452500,
+      "checked": "2027-01-01",
+      "title": "에그머니 온라인게임상품권 50만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4551559109"
+    },
+    {
+      "category": "신세계 상품권",
+      "seller": "지마켓",
+      "rate": 2.5,
+      "face": 100000,
+      "price": 97500,
+      "checked": "2027-01-01",
+      "title": "(이마트교환전용) 신세계상품권 10만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4616723630"
+    },
+    {
+      "category": "신세계 상품권",
+      "seller": "지마켓",
+      "rate": 2.5,
+      "face": 200000,
+      "price": 195000,
+      "checked": "2027-01-01",
+      "title": "(이마트) 신세계상품권 20만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4812269953"
+    },
+    {
+      "category": "신세계 상품권",
+      "seller": "지마켓",
+      "rate": 2.5,
+      "face": 300000,
+      "price": 292500,
+      "checked": "2027-01-01",
+      "title": "(이마트) 신세계상품권 30만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4812271762"
+    },
+    {
+      "category": "롯데 상품권",
+      "seller": "지마켓",
+      "rate": 2.6,
+      "face": 500000,
+      "price": 487000,
+      "checked": "2027-01-01",
+      "title": "(롯데) 롯데모바일교환권 50만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4774938785"
+    },
+    {
+      "category": "롯데 상품권",
+      "seller": "지마켓",
+      "rate": 2.6,
+      "face": 300000,
+      "price": 292200,
+      "checked": "2027-01-01",
+      "title": "(롯데) 롯데모바일교환권 30만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4774938756"
+    },
+    {
+      "category": "현대백화점 상품권",
+      "seller": "지마켓",
+      "rate": 2.8,
+      "face": 500000,
+      "price": 486000,
+      "checked": "2027-01-01",
+      "title": "(현대백화점) 상품권 교환권 50만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4576203123"
+    },
+    {
+      "category": "도서문화상품권 (북앤라이프)",
+      "seller": "SSG닷컴",
+      "rate": 4.5,
+      "face": 50000,
+      "price": 47750,
+      "checked": "2027-01-01",
+      "title": "도서문화상품권 (북앤라이프) 5만원권",
+      "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522444"
+    },
+    {
+      "category": "도서문화상품권 (북앤라이프)",
+      "seller": "SSG닷컴",
+      "rate": 4.5,
+      "face": 40000,
+      "price": 38200,
+      "checked": "2027-01-01",
+      "title": "도서문화상품권 (북앤라이프) 4만원권",
+      "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522461"
+    },
+    {
+      "category": "도서문화상품권 (북앤라이프)",
+      "seller": "SSG닷컴",
+      "rate": 4.5,
+      "face": 30000,
+      "price": 28650,
+      "checked": "2027-01-01",
+      "title": "도서문화상품권 (북앤라이프) 3만원권",
+      "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522467"
+    },
+    {
+      "category": "도서문화상품권 (북앤라이프)",
+      "seller": "SSG닷컴",
+      "rate": 4.5,
+      "face": 20000,
+      "price": 19100,
+      "checked": "2027-01-01",
+      "title": "도서문화상품권 (북앤라이프) 2만원권",
+      "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522478"
+    },
+    {
+      "category": "도서문화상품권 (북앤라이프)",
+      "seller": "SSG닷컴",
+      "rate": 4.5,
+      "face": 10000,
+      "price": 9550,
+      "checked": "2027-01-01",
+      "title": "도서문화상품권 (북앤라이프) 1만원권",
+      "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522484"
     }
   ]
 }
