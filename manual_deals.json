@@ -1300,6 +1300,26 @@
       "checked": "2027-01-01",
       "title": "도서문화상품권 (북앤라이프) 1만원권",
       "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522484"
+    },
+    {
+      "category": "신세계 상품권",
+      "seller": "지마켓",
+      "rate": 2.3,
+      "face": 300000,
+      "price": 293100,
+      "checked": "2027-01-01",
+      "title": "신세계/이마트 선택교환 상품권 30만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4740840123"
+    },
+    {
+      "category": "롯데 상품권",
+      "seller": "지마켓",
+      "rate": 2.6,
+      "face": 100000,
+      "price": 97400,
+      "checked": "2027-01-01",
+      "title": "(롯데) 롯데모바일교환권 10만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4774938697"
     }
   ]
 }
