@@ -5,8 +5,15 @@
     <link>https://koreagiftcard.co.kr/상품권딜</link>
     <description>컬쳐랜드·도서문화·백화점상품권 고할인 딜이 복귀하면 알려드립니다 (매시간 자동 감지)</description>
     <language>ko</language>
-    <lastBuildDate>Fri, 01 Jan 2027 13:47:00 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 14:34:00 +0900</lastBuildDate>
     <atom:link href="https://koreagiftcard.co.kr/deals_rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>[핫딜] 틴캐시 최고 7.0% (지마켓) — 46,500원</title>
+      <link>https://koreagiftcard.co.kr/상품권딜</link>
+      <description>(특가) 틴캐시 5만원권 / 0.5% 추가충전 / 할인율 7.0%로 복귀했습니다. 현재 가격과 전체 목록은 상품권 핫딜 페이지에서 확인하세요.</description>
+      <pubDate>Fri, 01 Jan 2027 14:34:00 +0900</pubDate>
+      <guid isPermaLink="false">https://koreagiftcard.co.kr/상품권딜#alert-2027-01-01T14:34-틴캐시</guid>
+    </item>
     <item>
       <title>[핫딜] 컬쳐랜드 문화상품권 최고 6.9% (지마켓) — 46,550원</title>
       <link>https://koreagiftcard.co.kr/상품권딜</link>
@@ -209,13 +216,6 @@
       <description>커피빈 모바일교환권 3만원권 / 할인율 11.0%로 복귀했습니다. 현재 가격과 전체 목록은 상품권 핫딜 페이지에서 확인하세요.</description>
       <pubDate>Wed, 09 Dec 2026 17:21:00 +0900</pubDate>
       <guid isPermaLink="false">https://koreagiftcard.co.kr/상품권딜#alert-2026-12-09T17:21-커피빈 모바일교환권</guid>
-    </item>
-    <item>
-      <title>[핫딜] 파스쿠찌 모바일상품권 최고 20.0% (11번가) — 40,000원</title>
-      <link>https://koreagiftcard.co.kr/상품권딜</link>
-      <description>파스쿠찌 모바일상품권 5만원권 (잔액관리형) / 할인율 20.0%로 복귀했습니다. 현재 가격과 전체 목록은 상품권 핫딜 페이지에서 확인하세요.</description>
-      <pubDate>Tue, 08 Dec 2026 11:58:00 +0900</pubDate>
-      <guid isPermaLink="false">https://koreagiftcard.co.kr/상품권딜#alert-2026-12-08T11:58-파스쿠찌 모바일상품권</guid>
     </item>
   </channel>
 </rss>

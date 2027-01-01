@@ -1,6 +1,16 @@
 {
  "alerts": [
   {
+   "ts": "2027-01-01 14:34",
+   "category": "틴캐시",
+   "seller": "지마켓",
+   "title": "(특가) 틴캐시 5만원권 / 0.5% 추가충전",
+   "rate": 7.0,
+   "price": 46500,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551589833"
+  },
+  {
    "ts": "2027-01-01 10:35",
    "category": "컬쳐랜드 문화상품권",
    "seller": "지마켓",
