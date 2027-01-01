@@ -1,6 +1,76 @@
 {
  "alerts": [
   {
+   "ts": "2027-01-01 10:35",
+   "category": "컬쳐랜드 문화상품권",
+   "seller": "지마켓",
+   "title": "(특가) 컬쳐랜드 모바일 문화상품권 5만원권 /컬쳐캐시 충전",
+   "rate": 6.9,
+   "price": 46550,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4339623390"
+  },
+  {
+   "ts": "2027-01-01 10:35",
+   "category": "에그머니",
+   "seller": "지마켓",
+   "title": "(특가) (에그머니) 온라인게임상품권 5만원",
+   "rate": 9.5,
+   "price": 45250,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043"
+  },
+  {
+   "ts": "2027-01-01 10:35",
+   "category": "게임온패스 기프트카드",
+   "seller": "지마켓",
+   "title": "(특판) 게임 온 패스 기프트카드 5만원권",
+   "rate": 7.0,
+   "price": 46500,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4845736441"
+  },
+  {
+   "ts": "2027-01-01 10:35",
+   "category": "틴캐시",
+   "seller": "지마켓",
+   "title": "(특가) 틴캐시 5만원권 / 0.5% 추가충전",
+   "rate": 6.9,
+   "price": 46550,
+   "face": 50000,
+   "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551589833"
+  },
+  {
+   "ts": "2027-01-01 10:35",
+   "category": "파리바게뜨 금액권",
+   "seller": "11번가",
+   "title": "파리바게뜨 3만원 금액권(잔액관리형) 3만원권",
+   "rate": 17.0,
+   "price": 24900,
+   "face": 30000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9869571206"
+  },
+  {
+   "ts": "2027-01-01 10:35",
+   "category": "던킨 모바일금액권",
+   "seller": "11번가",
+   "title": "던킨 모바일금액권 1만원권(일시교환권) 1만원권",
+   "rate": 15.0,
+   "price": 8500,
+   "face": 10000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9869654994"
+  },
+  {
+   "ts": "2027-01-01 10:35",
+   "category": "배스킨라빈스 모바일 금액권",
+   "seller": "11번가",
+   "title": "배스킨라빈스 1만원 금액권 (일시 사용권) 1만원권",
+   "rate": 10.0,
+   "price": 9000,
+   "face": 10000,
+   "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9869624307"
+  },
+  {
    "ts": "2026-12-30 16:20",
    "category": "대한항공 SKY SHOP 모바일 상품권",
    "seller": "지마켓",
