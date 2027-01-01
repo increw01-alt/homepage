@@ -1,9 +1,9 @@
 {
-  "updated_at": "2027-01-01 11:47",
+  "updated_at": "2027-01-01 12:34",
   "note": "본 페이지는 대형 오픈마켓·공식 스토어 등 신뢰할 수 있는 판매처의 가격만 선별해 자동 계산합니다. 일부 링크는 제휴마케팅이 포함된 광고로 커미션을 지급받을 수 있으며, 실제 구매 조건은 판매처에서 확인해 주세요.",
   "collect_health": {
     "live_items": 0,
-    "live_zero_streak": 490,
+    "live_zero_streak": 491,
     "auto_items": 0,
     "naver_shop_api": "disabled",
     "new_alerts": 0,
@@ -31,22 +31,12 @@
         ]
       },
       {
-        "seller": "롯데온",
-        "rates": [
-          null,
-          2.0,
-          null,
-          null,
-          null
-        ]
-      },
-      {
         "seller": "지마켓",
         "rates": [
           6.9,
           null,
-          null,
-          null,
+          2.6,
+          2.8,
           2.5
         ]
       },
@@ -54,7 +44,17 @@
         "seller": "SSG닷컴",
         "rates": [
           null,
-          3.0,
+          4.5,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "seller": "롯데온",
+        "rates": [
+          null,
+          2.0,
           null,
           null,
           null
@@ -129,49 +129,78 @@
         },
         {
           "seller": "SSG닷컴",
-          "rate": 3.0,
-          "title": "북앤라이프 온라인 도서문화상품권 5만원권",
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000640984667",
-          "price": 48500,
+          "rate": 4.5,
+          "title": "도서문화상품권 (북앤라이프) 5만원권",
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522444",
+          "price": 47750,
           "face": 50000
         },
         {
           "seller": "SSG닷컴",
-          "rate": 3.0,
-          "title": "북앤라이프 온라인 도서문화상품권 3만원권",
-          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000640982197",
-          "price": 29100,
-          "face": 30000
-        },
-        {
-          "seller": "롯데온",
-          "rate": 2.0,
-          "title": "북앤라이프 도서문화상품권 5만원권",
-          "url": "https://click.linkprice.com/click.php?m=lotteon&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2280487982",
-          "price": 49000,
-          "face": 50000
-        },
-        {
-          "seller": "롯데온",
-          "rate": 2.0,
+          "rate": 4.5,
           "title": "도서문화상품권 (북앤라이프) 4만원권",
-          "url": "https://click.linkprice.com/click.php?m=lotteon&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2280488229",
-          "price": 39200,
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522461",
+          "price": 38200,
           "face": 40000
         },
         {
-          "seller": "롯데온",
-          "rate": 2.0,
+          "seller": "SSG닷컴",
+          "rate": 4.5,
           "title": "도서문화상품권 (북앤라이프) 3만원권",
-          "url": "https://click.linkprice.com/click.php?m=lotteon&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.lotteon.com%2Fp%2Fproduct%2FLO2280488696",
-          "price": 29400,
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522467",
+          "price": 28650,
           "face": 30000
+        },
+        {
+          "seller": "SSG닷컴",
+          "rate": 4.5,
+          "title": "도서문화상품권 (북앤라이프) 2만원권",
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522478",
+          "price": 19100,
+          "face": 20000
+        },
+        {
+          "seller": "SSG닷컴",
+          "rate": 4.5,
+          "title": "도서문화상품권 (북앤라이프) 1만원권",
+          "url": "https://www.ssg.com/item/itemView.ssg?itemId=1000900522484",
+          "price": 9550,
+          "face": 10000
+        }
+      ]
+    },
+    {
+      "category": "롯데 상품권",
+      "items": [
+        {
+          "seller": "지마켓",
+          "rate": 2.6,
+          "title": "(롯데) 롯데모바일교환권 50만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4774938785",
+          "price": 487000,
+          "face": 500000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.6,
+          "title": "(롯데) 롯데모바일교환권 30만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4774938756",
+          "price": 292200,
+          "face": 300000
         }
       ]
     },
     {
       "category": "현대백화점 상품권",
       "items": [
+        {
+          "seller": "지마켓",
+          "rate": 2.8,
+          "title": "(현대백화점) 상품권 교환권 50만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4576203123",
+          "price": 486000,
+          "face": 500000
+        },
         {
           "seller": "11번가",
           "rate": 1.3,
@@ -219,6 +248,30 @@
         },
         {
           "seller": "지마켓",
+          "rate": 2.5,
+          "title": "(이마트교환전용) 신세계상품권 10만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4616723630",
+          "price": 97500,
+          "face": 100000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 20만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4812269953",
+          "price": 195000,
+          "face": 200000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 2.5,
+          "title": "(이마트) 신세계상품권 30만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4812271762",
+          "price": 292500,
+          "face": 300000
+        },
+        {
+          "seller": "지마켓",
           "rate": 2.3,
           "title": "신세계/이마트 선택교환 상품권 50만원권",
           "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4740840102",
@@ -231,30 +284,6 @@
           "title": "신세계상품권 (이마트 교환) 10만원권",
           "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F5917614041",
           "price": 99300,
-          "face": 100000
-        },
-        {
-          "seller": "11번가",
-          "rate": 0.7,
-          "title": "(이마트) 신세계상품권 50만원권",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9450140601",
-          "price": 496500,
-          "face": 500000
-        },
-        {
-          "seller": "11번가",
-          "rate": 0.7,
-          "title": "신세계상품권 (이마트 교환) 20만원권",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F5917626688",
-          "price": 198600,
-          "face": 200000
-        },
-        {
-          "seller": "11번가",
-          "rate": 0.5,
-          "title": "신세계백화점 상품권 10만원권",
-          "url": "https://click.linkprice.com/click.php?m=11st&a=A100706248&l=9999&tu=https%3A%2F%2Fwww.11st.co.kr%2Fproducts%2F9404973604",
-          "price": 99500,
           "face": 100000
         }
       ]
@@ -351,6 +380,22 @@
           "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551552043",
           "price": 45250,
           "face": 50000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 9.5,
+          "title": "에그머니 온라인게임상품권 30만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551556863",
+          "price": 271500,
+          "face": 300000
+        },
+        {
+          "seller": "지마켓",
+          "rate": 9.5,
+          "title": "에그머니 온라인게임상품권 50만원권",
+          "url": "https://click.linkprice.com/click.php?m=gmarket&a=A100706248&l=9999&tu=https%3A%2F%2Fitem.gmarket.co.kr%2FItem%3Fgoodscode%3D4551559109",
+          "price": 452500,
+          "face": 500000
         },
         {
           "seller": "11번가",
