@@ -1273,6 +1273,26 @@
       "checked": "2027-01-02",
       "title": "메가MGC커피 모바일금액권 2만원권",
       "url": "https://www.11st.co.kr/products/8043701336"
+    },
+    {
+      "category": "도서문화상품권 (북앤라이프)",
+      "seller": "지마켓",
+      "rate": 6.9,
+      "face": 50000,
+      "price": 46550,
+      "checked": "2027-01-02",
+      "title": "북앤라이프 도서문화상품권 (온라인전용) 5만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4551232530"
+    },
+    {
+      "category": "현대백화점 상품권",
+      "seller": "지마켓",
+      "rate": 2.8,
+      "face": 100000,
+      "price": 97200,
+      "checked": "2027-01-02",
+      "title": "(현대백화점) 상품권 교환권 10만원권",
+      "url": "https://item.gmarket.co.kr/Item?goodscode=4576204166"
     }
   ]
 }
